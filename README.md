@@ -10,13 +10,15 @@
 
 | 路径 | 内容 |
 |---|---|
-| `book/大模型时代的风控_教材.pdf` | 教材 PDF（v4.2.32，430 页） |
-| `book/大模型时代的风控_教材.docx` | 教材 Word 可编辑版（v4.2.32） |
-| `book/大模型时代的风控_配套代码_v4.2.32.zip` | 配套代码压缩包（76 个文件，不含 `.git` 与测试缓存） |
-| `code/` | 配套代码源目录：公共库 `risklab`、18 个编号实验、41 项测试与报告输出 |
-| `code/README.md` | 配套代码使用说明、目录结构、安全与合规声明 |
-| `code/ERRATA.md` | 版本修订摘要与已知问题 |
-| `code/AI_GENERATION_DISCLOSURE.md` | 仓库完整 AI 披露与审阅说明 |
+| [`book/大模型时代的风控_教材.pdf`](book/大模型时代的风控_教材.pdf) | 教材 PDF（v4.2.32，430 页） |
+| [`book/大模型时代的风控_教材.docx`](book/大模型时代的风控_教材.docx) | 教材 Word 可编辑版（v4.2.32） |
+| [`book/大模型时代的风控_配套代码_v4.2.32.zip`](book/大模型时代的风控_配套代码_v4.2.32.zip) | 配套代码压缩包（76 个文件，不含 `.git` 与测试缓存） |
+| [`code/`](code/) | 配套代码源目录：公共库 `risklab`、18 个编号实验、41 项测试与报告输出 |
+| [`code/README.md`](code/README.md) | 配套代码使用说明、目录结构、安全与合规声明 |
+| [`code/ERRATA.md`](code/ERRATA.md) | 版本修订摘要与已知问题 |
+| [`code/AI_GENERATION_DISCLOSURE.md`](code/AI_GENERATION_DISCLOSURE.md) | 仓库完整 AI 披露与审阅说明 |
+| [`LICENSE.md`](LICENSE.md) | 教材与配套代码的分流许可说明 |
+| [`SHA256SUMS`](SHA256SUMS) | PDF、Word、配套代码 zip 的 SHA-256 校验值 |
 
 ## 快速开始
 
@@ -32,16 +34,17 @@ python run_all.py --no-tests     # 只跑实验
 pytest -q tests/test_labs.py     # 只跑测试
 ```
 
-全部必跑实验可在普通 CPU 上运行，不依赖 GPU、不调用外部 API、不需要联网；所有数据为教学模拟或公开合成数据，不含真实个人信息。使用细节与实验说明见 `code/README.md`。
+全部必跑实验可在普通 CPU 上运行，不依赖 GPU、不调用外部 API、不需要联网；所有数据为教学模拟或公开合成数据，不含真实个人信息。使用细节与实验说明见 [`code/README.md`](code/README.md)。
 
 ## 版本与勘误
 
-当前版本为 v4.2.32，与教材和配套代码同步。主要修订摘要与已知问题见 `code/ERRATA.md`。引用教材时请注明书名与章节；二次分发代码请保留 `code/LICENSE`、代码 README 与“教学模拟、非真实数据”的说明。
+当前版本为 v4.2.32，与教材和配套代码同步。主要修订摘要与已知问题见 [`code/ERRATA.md`](code/ERRATA.md)。引用教材时请注明书名与章节；二次分发代码请保留 [`code/LICENSE`](code/LICENSE)、代码 README 与“教学模拟、非真实数据”的说明。
 
 ## 许可
 
 - **教材正文、PDF、Word 与图表**：© 2026 教材编写组，保留所有权利；未经书面许可，不得以任何形式复制、发行或用于商业培训。课堂使用与个人学习可引用并注明出处。
-- **配套代码**：采用 MIT License，完整条款见 `code/LICENSE`。教材正文与图表不在 MIT 许可范围内。
+- **配套代码**：采用 MIT License，完整条款见 [`code/LICENSE`](code/LICENSE)。教材正文与图表不在 MIT 许可范围内。
+- 完整分流许可说明见 [`LICENSE.md`](LICENSE.md)。
 
 ## 引用格式
 

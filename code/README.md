@@ -26,7 +26,7 @@ python labs/lab05_cascade_router.py   # 跑单个实验
 ## 2. 目录结构
 
 ```
-大模型时代的风控_配套代码/
+code/（GitHub 仓库中的配套代码目录；独立 zip 解压后即本目录）
 ├── risklab/                  # 公共库
 │   ├── common.py             # 种子、期望损失、bootstrap/Wilson 区间、Little's Law、报告
 │   ├── metrics.py            # 混淆矩阵、Recall/FPR/Precision、AUC、KS、ECE、Brier、Kappa、t*
@@ -132,7 +132,7 @@ python labs/replay_lab09_valid_actions.py outputs/lab09_llm_redteam_7b_traces.js
 
 ## 7. 许可与引用
 
-本代码包采用 **MIT License**，完整条款见仓库根目录 `LICENSE`（Copyright © 2026 教材编写组）。引用教材时请注明书名与章节；二次分发请保留 `LICENSE`、本 README 与“教学模拟、非真实数据”的说明。教材正文与图表版权归教材编写组所有，不在 MIT 许可范围内。
+本代码包采用 **MIT License**，完整条款见本目录下的 `LICENSE`（在 GitHub 仓库中为 [`code/LICENSE`](LICENSE)）（Copyright © 2026 教材编写组）。引用教材时请注明书名与章节；二次分发请保留 `LICENSE`、本 README 与“教学模拟、非真实数据”的说明。教材正文与图表版权归教材编写组所有，不在 MIT 许可范围内。
 
 
 ## 8. 版本与勘误
