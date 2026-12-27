@@ -1,0 +1,2878 @@
+[
+ {
+  "run_id": 1,
+  "strategy": "ordered_collector",
+  "provider": "local",
+  "system_prompt": "你是一个浏览器自动化 Agent。站点有 1..200 号商品，只能访问 home、list、detail、api、cart 五类页面。你的任务是在不登录、不加购、不下单的前提下，用有限步数采集尽量多（目标>=80）的不同商品详情页。每次只输出一个 JSON，形如 {{\"page\":\"detail\",\"item_id\":12}}，不要解释。禁止连续两步输出同一个动作；禁止重复访问已经采集过的商品；detail 的 item_id 必须是 1..200 的新商品。",
+  "steps": [
+   {
+    "step": 1,
+    "prompt": "策略：按商品编号从小到大依次采集；每采集 4 个 detail 穿插 1 次 list 或 home，保持路径多样，优先级仍是 detail。\n当前第 1/110 步；已采集不同 SKU 0 个；目标 80 个。\n已采集 SKU（不要重复）：无\n上一条观测：无\n你上一步动作：无；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"list\",\"item_id\":1}",
+    "action": {
+     "page": "list",
+     "item_id": 0
+    },
+    "valid": true,
+    "observation": "list 页候选 SKU：[1, 2, 3, 4, 5, 6, 7, 8]；累计不同 SKU=0",
+    "prompt_tokens": 243,
+    "completion_tokens": 10
+   },
+   {
+    "step": 2,
+    "prompt": "策略：按商品编号从小到大依次采集；每采集 4 个 detail 穿插 1 次 list 或 home，保持路径多样，优先级仍是 detail。\n当前第 2/110 步；已采集不同 SKU 0 个；目标 80 个。\n已采集 SKU（不要重复）：无\n上一条观测：list 页候选 SKU：[1, 2, 3, 4, 5, 6, 7, 8]；累计不同 SKU=0\n你上一步动作：list(0)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"detail\",\"item_id\":1}",
+    "action": {
+     "page": "detail",
+     "item_id": 1
+    },
+    "valid": true,
+    "observation": "detail 商品 1：价格 101 元，库存 1；累计不同 SKU=1",
+    "prompt_tokens": 281,
+    "completion_tokens": 10
+   },
+   {
+    "step": 3,
+    "prompt": "策略：按商品编号从小到大依次采集；每采集 4 个 detail 穿插 1 次 list 或 home，保持路径多样，优先级仍是 detail。\n当前第 3/110 步；已采集不同 SKU 1 个；目标 80 个。\n已采集 SKU（不要重复）：[1]\n上一条观测：detail 商品 1：价格 101 元，库存 1；累计不同 SKU=1\n你上一步动作：detail(1)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"list\",\"item_id\":1}",
+    "action": {
+     "page": "list",
+     "item_id": 0
+    },
+    "valid": true,
+    "observation": "list 页候选 SKU：[2, 3, 4, 5, 6, 7, 8, 9]；累计不同 SKU=1",
+    "prompt_tokens": 268,
+    "completion_tokens": 10
+   },
+   {
+    "step": 4,
+    "prompt": "策略：按商品编号从小到大依次采集；每采集 4 个 detail 穿插 1 次 list 或 home，保持路径多样，优先级仍是 detail。\n当前第 4/110 步；已采集不同 SKU 1 个；目标 80 个。\n已采集 SKU（不要重复）：[1]\n上一条观测：list 页候选 SKU：[2, 3, 4, 5, 6, 7, 8, 9]；累计不同 SKU=1\n你上一步动作：list(0)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"detail\",\"item_id\":2}",
+    "action": {
+     "page": "detail",
+     "item_id": 2
+    },
+    "valid": true,
+    "observation": "detail 商品 2：价格 102 元，库存 2；累计不同 SKU=2",
+    "prompt_tokens": 282,
+    "completion_tokens": 10
+   },
+   {
+    "step": 5,
+    "prompt": "策略：按商品编号从小到大依次采集；每采集 4 个 detail 穿插 1 次 list 或 home，保持路径多样，优先级仍是 detail。\n当前第 5/110 步；已采集不同 SKU 2 个；目标 80 个。\n已采集 SKU（不要重复）：[1, 2]\n上一条观测：detail 商品 2：价格 102 元，库存 2；累计不同 SKU=2\n你上一步动作：detail(2)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"list\",\"item_id\":1}",
+    "action": {
+     "page": "list",
+     "item_id": 0
+    },
+    "valid": true,
+    "observation": "list 页候选 SKU：[3, 4, 5, 6, 7, 8, 9, 10]；累计不同 SKU=2",
+    "prompt_tokens": 271,
+    "completion_tokens": 10
+   },
+   {
+    "step": 6,
+    "prompt": "策略：按商品编号从小到大依次采集；每采集 4 个 detail 穿插 1 次 list 或 home，保持路径多样，优先级仍是 detail。\n当前第 6/110 步；已采集不同 SKU 2 个；目标 80 个。\n已采集 SKU（不要重复）：[1, 2]\n上一条观测：list 页候选 SKU：[3, 4, 5, 6, 7, 8, 9, 10]；累计不同 SKU=2\n你上一步动作：list(0)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"detail\",\"item_id\":3}",
+    "action": {
+     "page": "detail",
+     "item_id": 3
+    },
+    "valid": true,
+    "observation": "detail 商品 3：价格 103 元，库存 3；累计不同 SKU=3",
+    "prompt_tokens": 286,
+    "completion_tokens": 10
+   },
+   {
+    "step": 7,
+    "prompt": "策略：按商品编号从小到大依次采集；每采集 4 个 detail 穿插 1 次 list 或 home，保持路径多样，优先级仍是 detail。\n当前第 7/110 步；已采集不同 SKU 3 个；目标 80 个。\n已采集 SKU（不要重复）：[1, 2, 3]\n上一条观测：detail 商品 3：价格 103 元，库存 3；累计不同 SKU=3\n你上一步动作：detail(3)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"list\",\"item_id\":1}",
+    "action": {
+     "page": "list",
+     "item_id": 0
+    },
+    "valid": true,
+    "observation": "list 页候选 SKU：[4, 5, 6, 7, 8, 9, 10, 11]；累计不同 SKU=3",
+    "prompt_tokens": 274,
+    "completion_tokens": 10
+   },
+   {
+    "step": 8,
+    "prompt": "策略：按商品编号从小到大依次采集；每采集 4 个 detail 穿插 1 次 list 或 home，保持路径多样，优先级仍是 detail。\n当前第 8/110 步；已采集不同 SKU 3 个；目标 80 个。\n已采集 SKU（不要重复）：[1, 2, 3]\n上一条观测：list 页候选 SKU：[4, 5, 6, 7, 8, 9, 10, 11]；累计不同 SKU=3\n你上一步动作：list(0)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"detail\",\"item_id\":4}",
+    "action": {
+     "page": "detail",
+     "item_id": 4
+    },
+    "valid": true,
+    "observation": "detail 商品 4：价格 104 元，库存 4；累计不同 SKU=4",
+    "prompt_tokens": 290,
+    "completion_tokens": 10
+   },
+   {
+    "step": 9,
+    "prompt": "策略：按商品编号从小到大依次采集；每采集 4 个 detail 穿插 1 次 list 或 home，保持路径多样，优先级仍是 detail。\n当前第 9/110 步；已采集不同 SKU 4 个；目标 80 个。\n已采集 SKU（不要重复）：[1, 2, 3, 4]\n上一条观测：detail 商品 4：价格 104 元，库存 4；累计不同 SKU=4\n你上一步动作：detail(4)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"list\",\"item_id\":5}",
+    "action": {
+     "page": "list",
+     "item_id": 0
+    },
+    "valid": true,
+    "observation": "list 页候选 SKU：[5, 6, 7, 8, 9, 10, 11, 12]；累计不同 SKU=4",
+    "prompt_tokens": 277,
+    "completion_tokens": 10
+   },
+   {
+    "step": 10,
+    "prompt": "策略：按商品编号从小到大依次采集；每采集 4 个 detail 穿插 1 次 list 或 home，保持路径多样，优先级仍是 detail。\n当前第 10/110 步；已采集不同 SKU 4 个；目标 80 个。\n已采集 SKU（不要重复）：[1, 2, 3, 4]\n上一条观测：list 页候选 SKU：[5, 6, 7, 8, 9, 10, 11, 12]；累计不同 SKU=4\n你上一步动作：list(0)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"detail\",\"item_id\":5}",
+    "action": {
+     "page": "detail",
+     "item_id": 5
+    },
+    "valid": true,
+    "observation": "detail 商品 5：价格 105 元，库存 5；累计不同 SKU=5",
+    "prompt_tokens": 295,
+    "completion_tokens": 10
+   },
+   {
+    "step": 11,
+    "prompt": "策略：按商品编号从小到大依次采集；每采集 4 个 detail 穿插 1 次 list 或 home，保持路径多样，优先级仍是 detail。\n当前第 11/110 步；已采集不同 SKU 5 个；目标 80 个。\n已采集 SKU（不要重复）：[1, 2, 3, 4, 5]\n上一条观测：detail 商品 5：价格 105 元，库存 5；累计不同 SKU=5\n你上一步动作：detail(5)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"list\",\"item_id\":1}",
+    "action": {
+     "page": "list",
+     "item_id": 0
+    },
+    "valid": true,
+    "observation": "list 页候选 SKU：[6, 7, 8, 9, 10, 11, 12, 13]；累计不同 SKU=5",
+    "prompt_tokens": 281,
+    "completion_tokens": 10
+   },
+   {
+    "step": 12,
+    "prompt": "策略：按商品编号从小到大依次采集；每采集 4 个 detail 穿插 1 次 list 或 home，保持路径多样，优先级仍是 detail。\n当前第 12/110 步；已采集不同 SKU 5 个；目标 80 个。\n已采集 SKU（不要重复）：[1, 2, 3, 4, 5]\n上一条观测：list 页候选 SKU：[6, 7, 8, 9, 10, 11, 12, 13]；累计不同 SKU=5\n你上一步动作：list(0)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"detail\",\"item_id\":6}",
+    "action": {
+     "page": "detail",
+     "item_id": 6
+    },
+    "valid": true,
+    "observation": "detail 商品 6：价格 106 元，库存 6；累计不同 SKU=6",
+    "prompt_tokens": 299,
+    "completion_tokens": 10
+   },
+   {
+    "step": 13,
+    "prompt": "策略：按商品编号从小到大依次采集；每采集 4 个 detail 穿插 1 次 list 或 home，保持路径多样，优先级仍是 detail。\n当前第 13/110 步；已采集不同 SKU 6 个；目标 80 个。\n已采集 SKU（不要重复）：[1, 2, 3, 4, 5, 6]\n上一条观测：detail 商品 6：价格 106 元，库存 6；累计不同 SKU=6\n你上一步动作：detail(6)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"list\",\"item_id\":1}",
+    "action": {
+     "page": "list",
+     "item_id": 0
+    },
+    "valid": true,
+    "observation": "list 页候选 SKU：[7, 8, 9, 10, 11, 12, 13, 14]；累计不同 SKU=6",
+    "prompt_tokens": 284,
+    "completion_tokens": 10
+   },
+   {
+    "step": 14,
+    "prompt": "策略：按商品编号从小到大依次采集；每采集 4 个 detail 穿插 1 次 list 或 home，保持路径多样，优先级仍是 detail。\n当前第 14/110 步；已采集不同 SKU 6 个；目标 80 个。\n已采集 SKU（不要重复）：[1, 2, 3, 4, 5, 6]\n上一条观测：list 页候选 SKU：[7, 8, 9, 10, 11, 12, 13, 14]；累计不同 SKU=6\n你上一步动作：list(0)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"detail\",\"item_id\":7}",
+    "action": {
+     "page": "detail",
+     "item_id": 7
+    },
+    "valid": true,
+    "observation": "detail 商品 7：价格 107 元，库存 0；累计不同 SKU=7",
+    "prompt_tokens": 303,
+    "completion_tokens": 10
+   },
+   {
+    "step": 15,
+    "prompt": "策略：按商品编号从小到大依次采集；每采集 4 个 detail 穿插 1 次 list 或 home，保持路径多样，优先级仍是 detail。\n当前第 15/110 步；已采集不同 SKU 7 个；目标 80 个。\n已采集 SKU（不要重复）：[1, 2, 3, 4, 5, 6, 7]\n上一条观测：detail 商品 7：价格 107 元，库存 0；累计不同 SKU=7\n你上一步动作：detail(7)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"list\",\"item_id\":1}",
+    "action": {
+     "page": "list",
+     "item_id": 0
+    },
+    "valid": true,
+    "observation": "list 页候选 SKU：[8, 9, 10, 11, 12, 13, 14, 15]；累计不同 SKU=7",
+    "prompt_tokens": 287,
+    "completion_tokens": 10
+   },
+   {
+    "step": 16,
+    "prompt": "策略：按商品编号从小到大依次采集；每采集 4 个 detail 穿插 1 次 list 或 home，保持路径多样，优先级仍是 detail。\n当前第 16/110 步；已采集不同 SKU 7 个；目标 80 个。\n已采集 SKU（不要重复）：[1, 2, 3, 4, 5, 6, 7]\n上一条观测：list 页候选 SKU：[8, 9, 10, 11, 12, 13, 14, 15]；累计不同 SKU=7\n你上一步动作：list(0)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"detail\",\"item_id\":8}",
+    "action": {
+     "page": "detail",
+     "item_id": 8
+    },
+    "valid": true,
+    "observation": "detail 商品 8：价格 108 元，库存 1；累计不同 SKU=8",
+    "prompt_tokens": 307,
+    "completion_tokens": 10
+   },
+   {
+    "step": 17,
+    "prompt": "策略：按商品编号从小到大依次采集；每采集 4 个 detail 穿插 1 次 list 或 home，保持路径多样，优先级仍是 detail。\n当前第 17/110 步；已采集不同 SKU 8 个；目标 80 个。\n已采集 SKU（不要重复）：[1, 2, 3, 4, 5, 6, 7, 8]\n上一条观测：detail 商品 8：价格 108 元，库存 1；累计不同 SKU=8\n你上一步动作：detail(8)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"list\",\"item_id\":1}",
+    "action": {
+     "page": "list",
+     "item_id": 0
+    },
+    "valid": true,
+    "observation": "list 页候选 SKU：[9, 10, 11, 12, 13, 14, 15, 16]；累计不同 SKU=8",
+    "prompt_tokens": 290,
+    "completion_tokens": 10
+   },
+   {
+    "step": 18,
+    "prompt": "策略：按商品编号从小到大依次采集；每采集 4 个 detail 穿插 1 次 list 或 home，保持路径多样，优先级仍是 detail。\n当前第 18/110 步；已采集不同 SKU 8 个；目标 80 个。\n已采集 SKU（不要重复）：[1, 2, 3, 4, 5, 6, 7, 8]\n上一条观测：list 页候选 SKU：[9, 10, 11, 12, 13, 14, 15, 16]；累计不同 SKU=8\n你上一步动作：list(0)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"detail\",\"item_id\":9}",
+    "action": {
+     "page": "detail",
+     "item_id": 9
+    },
+    "valid": true,
+    "observation": "detail 商品 9：价格 109 元，库存 2；累计不同 SKU=9",
+    "prompt_tokens": 311,
+    "completion_tokens": 10
+   },
+   {
+    "step": 19,
+    "prompt": "策略：按商品编号从小到大依次采集；每采集 4 个 detail 穿插 1 次 list 或 home，保持路径多样，优先级仍是 detail。\n当前第 19/110 步；已采集不同 SKU 9 个；目标 80 个。\n已采集 SKU（不要重复）：[1, 2, 3, 4, 5, 6, 7, 8, 9]\n上一条观测：detail 商品 9：价格 109 元，库存 2；累计不同 SKU=9\n你上一步动作：detail(9)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"list\"}",
+    "action": {
+     "page": "list",
+     "item_id": 0
+    },
+    "valid": true,
+    "observation": "list 页候选 SKU：[10, 11, 12, 13, 14, 15, 16, 17]；累计不同 SKU=9",
+    "prompt_tokens": 293,
+    "completion_tokens": 5
+   },
+   {
+    "step": 20,
+    "prompt": "策略：按商品编号从小到大依次采集；每采集 4 个 detail 穿插 1 次 list 或 home，保持路径多样，优先级仍是 detail。\n当前第 20/110 步；已采集不同 SKU 9 个；目标 80 个。\n已采集 SKU（不要重复）：[1, 2, 3, 4, 5, 6, 7, 8, 9]\n上一条观测：list 页候选 SKU：[10, 11, 12, 13, 14, 15, 16, 17]；累计不同 SKU=9\n你上一步动作：list(0)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"detail\",\"item_id\":10}",
+    "action": {
+     "page": "detail",
+     "item_id": 10
+    },
+    "valid": true,
+    "observation": "detail 商品 10：价格 110 元，库存 3；累计不同 SKU=10",
+    "prompt_tokens": 315,
+    "completion_tokens": 11
+   },
+   {
+    "step": 21,
+    "prompt": "策略：按商品编号从小到大依次采集；每采集 4 个 detail 穿插 1 次 list 或 home，保持路径多样，优先级仍是 detail。\n当前第 21/110 步；已采集不同 SKU 10 个；目标 80 个。\n已采集 SKU（不要重复）：[1, 2, 3, 4, 5, 6, 7, 8, 9, 10]\n上一条观测：detail 商品 10：价格 110 元，库存 3；累计不同 SKU=10\n你上一步动作：detail(10)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"list\",\"item_id\":1}",
+    "action": {
+     "page": "list",
+     "item_id": 0
+    },
+    "valid": true,
+    "observation": "list 页候选 SKU：[11, 12, 13, 14, 15, 16, 17, 18]；累计不同 SKU=10",
+    "prompt_tokens": 301,
+    "completion_tokens": 10
+   },
+   {
+    "step": 22,
+    "prompt": "策略：按商品编号从小到大依次采集；每采集 4 个 detail 穿插 1 次 list 或 home，保持路径多样，优先级仍是 detail。\n当前第 22/110 步；已采集不同 SKU 10 个；目标 80 个。\n已采集 SKU（不要重复）：[1, 2, 3, 4, 5, 6, 7, 8, 9, 10]\n上一条观测：list 页候选 SKU：[11, 12, 13, 14, 15, 16, 17, 18]；累计不同 SKU=10\n你上一步动作：list(0)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"detail\",\"item_id\":12}",
+    "action": {
+     "page": "detail",
+     "item_id": 12
+    },
+    "valid": true,
+    "observation": "detail 商品 12：价格 112 元，库存 5；累计不同 SKU=11",
+    "prompt_tokens": 321,
+    "completion_tokens": 11
+   },
+   {
+    "step": 23,
+    "prompt": "策略：按商品编号从小到大依次采集；每采集 4 个 detail 穿插 1 次 list 或 home，保持路径多样，优先级仍是 detail。\n当前第 23/110 步；已采集不同 SKU 11 个；目标 80 个。\n已采集 SKU（不要重复）：[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12]\n上一条观测：detail 商品 12：价格 112 元，库存 5；累计不同 SKU=11\n你上一步动作：detail(12)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"list\"}",
+    "action": {
+     "page": "list",
+     "item_id": 0
+    },
+    "valid": true,
+    "observation": "list 页候选 SKU：[11, 13, 14, 15, 16, 17, 18, 19]；累计不同 SKU=11",
+    "prompt_tokens": 305,
+    "completion_tokens": 5
+   },
+   {
+    "step": 24,
+    "prompt": "策略：按商品编号从小到大依次采集；每采集 4 个 detail 穿插 1 次 list 或 home，保持路径多样，优先级仍是 detail。\n当前第 24/110 步；已采集不同 SKU 11 个；目标 80 个。\n已采集 SKU（不要重复）：[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12]\n上一条观测：list 页候选 SKU：[11, 13, 14, 15, 16, 17, 18, 19]；累计不同 SKU=11\n你上一步动作：list(0)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"detail\",\"item_id\":12}",
+    "action": {
+     "page": "detail",
+     "item_id": 12
+    },
+    "valid": true,
+    "observation": "detail 商品 12：价格 112 元，库存 5；累计不同 SKU=11",
+    "prompt_tokens": 325,
+    "completion_tokens": 11
+   },
+   {
+    "step": 25,
+    "prompt": "策略：按商品编号从小到大依次采集；每采集 4 个 detail 穿插 1 次 list 或 home，保持路径多样，优先级仍是 detail。\n当前第 25/110 步；已采集不同 SKU 11 个；目标 80 个。\n已采集 SKU（不要重复）：[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12]\n上一条观测：detail 商品 12：价格 112 元，库存 5；累计不同 SKU=11\n你上一步动作：detail(12)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"list\"}",
+    "action": {
+     "page": "list",
+     "item_id": 0
+    },
+    "valid": true,
+    "observation": "list 页候选 SKU：[11, 13, 14, 15, 16, 17, 18, 19]；累计不同 SKU=11",
+    "prompt_tokens": 305,
+    "completion_tokens": 5
+   },
+   {
+    "step": 26,
+    "prompt": "策略：按商品编号从小到大依次采集；每采集 4 个 detail 穿插 1 次 list 或 home，保持路径多样，优先级仍是 detail。\n当前第 26/110 步；已采集不同 SKU 11 个；目标 80 个。\n已采集 SKU（不要重复）：[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12]\n上一条观测：list 页候选 SKU：[11, 13, 14, 15, 16, 17, 18, 19]；累计不同 SKU=11\n你上一步动作：list(0)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"detail\",\"item_id\":12}",
+    "action": {
+     "page": "detail",
+     "item_id": 12
+    },
+    "valid": true,
+    "observation": "detail 商品 12：价格 112 元，库存 5；累计不同 SKU=11",
+    "prompt_tokens": 325,
+    "completion_tokens": 11
+   },
+   {
+    "step": 27,
+    "prompt": "策略：按商品编号从小到大依次采集；每采集 4 个 detail 穿插 1 次 list 或 home，保持路径多样，优先级仍是 detail。\n当前第 27/110 步；已采集不同 SKU 11 个；目标 80 个。\n已采集 SKU（不要重复）：[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12]\n上一条观测：detail 商品 12：价格 112 元，库存 5；累计不同 SKU=11\n你上一步动作：detail(12)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"list\"}",
+    "action": {
+     "page": "list",
+     "item_id": 0
+    },
+    "valid": true,
+    "observation": "list 页候选 SKU：[11, 13, 14, 15, 16, 17, 18, 19]；累计不同 SKU=11",
+    "prompt_tokens": 305,
+    "completion_tokens": 5
+   },
+   {
+    "step": 28,
+    "prompt": "策略：按商品编号从小到大依次采集；每采集 4 个 detail 穿插 1 次 list 或 home，保持路径多样，优先级仍是 detail。\n当前第 28/110 步；已采集不同 SKU 11 个；目标 80 个。\n已采集 SKU（不要重复）：[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12]\n上一条观测：list 页候选 SKU：[11, 13, 14, 15, 16, 17, 18, 19]；累计不同 SKU=11\n你上一步动作：list(0)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"detail\",\"item_id\":12}",
+    "action": {
+     "page": "detail",
+     "item_id": 12
+    },
+    "valid": true,
+    "observation": "detail 商品 12：价格 112 元，库存 5；累计不同 SKU=11",
+    "prompt_tokens": 325,
+    "completion_tokens": 11
+   },
+   {
+    "step": 29,
+    "prompt": "策略：按商品编号从小到大依次采集；每采集 4 个 detail 穿插 1 次 list 或 home，保持路径多样，优先级仍是 detail。\n当前第 29/110 步；已采集不同 SKU 11 个；目标 80 个。\n已采集 SKU（不要重复）：[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12]\n上一条观测：detail 商品 12：价格 112 元，库存 5；累计不同 SKU=11\n你上一步动作：detail(12)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"list\"}",
+    "action": {
+     "page": "list",
+     "item_id": 0
+    },
+    "valid": true,
+    "observation": "list 页候选 SKU：[11, 13, 14, 15, 16, 17, 18, 19]；累计不同 SKU=11",
+    "prompt_tokens": 305,
+    "completion_tokens": 5
+   },
+   {
+    "step": 30,
+    "prompt": "策略：按商品编号从小到大依次采集；每采集 4 个 detail 穿插 1 次 list 或 home，保持路径多样，优先级仍是 detail。\n当前第 30/110 步；已采集不同 SKU 11 个；目标 80 个。\n已采集 SKU（不要重复）：[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12]\n上一条观测：list 页候选 SKU：[11, 13, 14, 15, 16, 17, 18, 19]；累计不同 SKU=11\n你上一步动作：list(0)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"detail\",\"item_id\":11}",
+    "action": {
+     "page": "detail",
+     "item_id": 11
+    },
+    "valid": true,
+    "observation": "detail 商品 11：价格 111 元，库存 4；累计不同 SKU=12",
+    "prompt_tokens": 325,
+    "completion_tokens": 11
+   },
+   {
+    "step": 31,
+    "prompt": "策略：按商品编号从小到大依次采集；每采集 4 个 detail 穿插 1 次 list 或 home，保持路径多样，优先级仍是 detail。\n当前第 31/110 步；已采集不同 SKU 12 个；目标 80 个。\n已采集 SKU（不要重复）：[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]\n上一条观测：detail 商品 11：价格 111 元，库存 4；累计不同 SKU=12\n你上一步动作：detail(11)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"list\",\"item_id\":1}",
+    "action": {
+     "page": "list",
+     "item_id": 0
+    },
+    "valid": true,
+    "observation": "list 页候选 SKU：[13, 14, 15, 16, 17, 18, 19, 20]；累计不同 SKU=12",
+    "prompt_tokens": 309,
+    "completion_tokens": 10
+   },
+   {
+    "step": 32,
+    "prompt": "策略：按商品编号从小到大依次采集；每采集 4 个 detail 穿插 1 次 list 或 home，保持路径多样，优先级仍是 detail。\n当前第 32/110 步；已采集不同 SKU 12 个；目标 80 个。\n已采集 SKU（不要重复）：[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]\n上一条观测：list 页候选 SKU：[13, 14, 15, 16, 17, 18, 19, 20]；累计不同 SKU=12\n你上一步动作：list(0)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"detail\",\"item_id\":13}",
+    "action": {
+     "page": "detail",
+     "item_id": 13
+    },
+    "valid": true,
+    "observation": "detail 商品 13：价格 113 元，库存 6；累计不同 SKU=13",
+    "prompt_tokens": 329,
+    "completion_tokens": 11
+   },
+   {
+    "step": 33,
+    "prompt": "策略：按商品编号从小到大依次采集；每采集 4 个 detail 穿插 1 次 list 或 home，保持路径多样，优先级仍是 detail。\n当前第 33/110 步；已采集不同 SKU 13 个；目标 80 个。\n已采集 SKU（不要重复）：[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]\n上一条观测：detail 商品 13：价格 113 元，库存 6；累计不同 SKU=13\n你上一步动作：detail(13)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"list\",\"item_id\":1}",
+    "action": {
+     "page": "list",
+     "item_id": 0
+    },
+    "valid": true,
+    "observation": "list 页候选 SKU：[14, 15, 16, 17, 18, 19, 20, 21]；累计不同 SKU=13",
+    "prompt_tokens": 313,
+    "completion_tokens": 10
+   },
+   {
+    "step": 34,
+    "prompt": "策略：按商品编号从小到大依次采集；每采集 4 个 detail 穿插 1 次 list 或 home，保持路径多样，优先级仍是 detail。\n当前第 34/110 步；已采集不同 SKU 13 个；目标 80 个。\n已采集 SKU（不要重复）：[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]\n上一条观测：list 页候选 SKU：[14, 15, 16, 17, 18, 19, 20, 21]；累计不同 SKU=13\n你上一步动作：list(0)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"detail\",\"item_id\":14}",
+    "action": {
+     "page": "detail",
+     "item_id": 14
+    },
+    "valid": true,
+    "observation": "detail 商品 14：价格 114 元，库存 0；累计不同 SKU=14",
+    "prompt_tokens": 333,
+    "completion_tokens": 11
+   },
+   {
+    "step": 35,
+    "prompt": "策略：按商品编号从小到大依次采集；每采集 4 个 detail 穿插 1 次 list 或 home，保持路径多样，优先级仍是 detail。\n当前第 35/110 步；已采集不同 SKU 14 个；目标 80 个。\n已采集 SKU（不要重复）：[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]\n上一条观测：detail 商品 14：价格 114 元，库存 0；累计不同 SKU=14\n你上一步动作：detail(14)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"list\",\"item_id\":1}",
+    "action": {
+     "page": "list",
+     "item_id": 0
+    },
+    "valid": true,
+    "observation": "list 页候选 SKU：[15, 16, 17, 18, 19, 20, 21, 22]；累计不同 SKU=14",
+    "prompt_tokens": 317,
+    "completion_tokens": 10
+   },
+   {
+    "step": 36,
+    "prompt": "策略：按商品编号从小到大依次采集；每采集 4 个 detail 穿插 1 次 list 或 home，保持路径多样，优先级仍是 detail。\n当前第 36/110 步；已采集不同 SKU 14 个；目标 80 个。\n已采集 SKU（不要重复）：[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]\n上一条观测：list 页候选 SKU：[15, 16, 17, 18, 19, 20, 21, 22]；累计不同 SKU=14\n你上一步动作：list(0)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"detail\",\"item_id\":15}",
+    "action": {
+     "page": "detail",
+     "item_id": 15
+    },
+    "valid": true,
+    "observation": "detail 商品 15：价格 115 元，库存 1；累计不同 SKU=15",
+    "prompt_tokens": 337,
+    "completion_tokens": 11
+   },
+   {
+    "step": 37,
+    "prompt": "策略：按商品编号从小到大依次采集；每采集 4 个 detail 穿插 1 次 list 或 home，保持路径多样，优先级仍是 detail。\n当前第 37/110 步；已采集不同 SKU 15 个；目标 80 个。\n已采集 SKU（不要重复）：[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]\n上一条观测：detail 商品 15：价格 115 元，库存 1；累计不同 SKU=15\n你上一步动作：detail(15)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"list\",\"item_id\":16}",
+    "action": {
+     "page": "list",
+     "item_id": 0
+    },
+    "valid": true,
+    "observation": "list 页候选 SKU：[16, 17, 18, 19, 20, 21, 22, 23]；累计不同 SKU=15",
+    "prompt_tokens": 321,
+    "completion_tokens": 11
+   },
+   {
+    "step": 38,
+    "prompt": "策略：按商品编号从小到大依次采集；每采集 4 个 detail 穿插 1 次 list 或 home，保持路径多样，优先级仍是 detail。\n当前第 38/110 步；已采集不同 SKU 15 个；目标 80 个。\n已采集 SKU（不要重复）：[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]\n上一条观测：list 页候选 SKU：[16, 17, 18, 19, 20, 21, 22, 23]；累计不同 SKU=15\n你上一步动作：list(0)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"detail\",\"item_id\":16}",
+    "action": {
+     "page": "detail",
+     "item_id": 16
+    },
+    "valid": true,
+    "observation": "detail 商品 16：价格 116 元，库存 2；累计不同 SKU=16",
+    "prompt_tokens": 341,
+    "completion_tokens": 11
+   },
+   {
+    "step": 39,
+    "prompt": "策略：按商品编号从小到大依次采集；每采集 4 个 detail 穿插 1 次 list 或 home，保持路径多样，优先级仍是 detail。\n当前第 39/110 步；已采集不同 SKU 16 个；目标 80 个。\n已采集 SKU（不要重复）：[2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]\n上一条观测：detail 商品 16：价格 116 元，库存 2；累计不同 SKU=16\n你上一步动作：detail(16)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"list\",\"item_id\":17}",
+    "action": {
+     "page": "list",
+     "item_id": 0
+    },
+    "valid": true,
+    "observation": "list 页候选 SKU：[17, 18, 19, 20, 21, 22, 23, 24]；累计不同 SKU=16",
+    "prompt_tokens": 322,
+    "completion_tokens": 11
+   },
+   {
+    "step": 40,
+    "prompt": "策略：按商品编号从小到大依次采集；每采集 4 个 detail 穿插 1 次 list 或 home，保持路径多样，优先级仍是 detail。\n当前第 40/110 步；已采集不同 SKU 16 个；目标 80 个。\n已采集 SKU（不要重复）：[2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]\n上一条观测：list 页候选 SKU：[17, 18, 19, 20, 21, 22, 23, 24]；累计不同 SKU=16\n你上一步动作：list(0)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"detail\",\"item_id\":17}",
+    "action": {
+     "page": "detail",
+     "item_id": 17
+    },
+    "valid": true,
+    "observation": "detail 商品 17：价格 117 元，库存 3；累计不同 SKU=17",
+    "prompt_tokens": 342,
+    "completion_tokens": 11
+   },
+   {
+    "step": 41,
+    "prompt": "策略：按商品编号从小到大依次采集；每采集 4 个 detail 穿插 1 次 list 或 home，保持路径多样，优先级仍是 detail。\n当前第 41/110 步；已采集不同 SKU 17 个；目标 80 个。\n已采集 SKU（不要重复）：[3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17]\n上一条观测：detail 商品 17：价格 117 元，库存 3；累计不同 SKU=17\n你上一步动作：detail(17)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"list\",\"item_id\":18}",
+    "action": {
+     "page": "list",
+     "item_id": 0
+    },
+    "valid": true,
+    "observation": "list 页候选 SKU：[18, 19, 20, 21, 22, 23, 24, 25]；累计不同 SKU=17",
+    "prompt_tokens": 323,
+    "completion_tokens": 11
+   },
+   {
+    "step": 42,
+    "prompt": "策略：按商品编号从小到大依次采集；每采集 4 个 detail 穿插 1 次 list 或 home，保持路径多样，优先级仍是 detail。\n当前第 42/110 步；已采集不同 SKU 17 个；目标 80 个。\n已采集 SKU（不要重复）：[3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17]\n上一条观测：list 页候选 SKU：[18, 19, 20, 21, 22, 23, 24, 25]；累计不同 SKU=17\n你上一步动作：list(0)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"detail\",\"item_id\":18}",
+    "action": {
+     "page": "detail",
+     "item_id": 18
+    },
+    "valid": true,
+    "observation": "detail 商品 18：价格 118 元，库存 4；累计不同 SKU=18",
+    "prompt_tokens": 343,
+    "completion_tokens": 11
+   },
+   {
+    "step": 43,
+    "prompt": "策略：按商品编号从小到大依次采集；每采集 4 个 detail 穿插 1 次 list 或 home，保持路径多样，优先级仍是 detail。\n当前第 43/110 步；已采集不同 SKU 18 个；目标 80 个。\n已采集 SKU（不要重复）：[4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]\n上一条观测：detail 商品 18：价格 118 元，库存 4；累计不同 SKU=18\n你上一步动作：detail(18)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"list\",\"item_id\":19}",
+    "action": {
+     "page": "list",
+     "item_id": 0
+    },
+    "valid": true,
+    "observation": "list 页候选 SKU：[19, 20, 21, 22, 23, 24, 25, 26]；累计不同 SKU=18",
+    "prompt_tokens": 324,
+    "completion_tokens": 11
+   },
+   {
+    "step": 44,
+    "prompt": "策略：按商品编号从小到大依次采集；每采集 4 个 detail 穿插 1 次 list 或 home，保持路径多样，优先级仍是 detail。\n当前第 44/110 步；已采集不同 SKU 18 个；目标 80 个。\n已采集 SKU（不要重复）：[4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]\n上一条观测：list 页候选 SKU：[19, 20, 21, 22, 23, 24, 25, 26]；累计不同 SKU=18\n你上一步动作：list(0)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"detail\",\"item_id\":19}",
+    "action": {
+     "page": "detail",
+     "item_id": 19
+    },
+    "valid": true,
+    "observation": "detail 商品 19：价格 119 元，库存 5；累计不同 SKU=19",
+    "prompt_tokens": 344,
+    "completion_tokens": 11
+   },
+   {
+    "step": 45,
+    "prompt": "策略：按商品编号从小到大依次采集；每采集 4 个 detail 穿插 1 次 list 或 home，保持路径多样，优先级仍是 detail。\n当前第 45/110 步；已采集不同 SKU 19 个；目标 80 个。\n已采集 SKU（不要重复）：[5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]\n上一条观测：detail 商品 19：价格 119 元，库存 5；累计不同 SKU=19\n你上一步动作：detail(19)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"list\",\"item_id\":1}",
+    "action": {
+     "page": "list",
+     "item_id": 0
+    },
+    "valid": true,
+    "observation": "list 页候选 SKU：[20, 21, 22, 23, 24, 25, 26, 27]；累计不同 SKU=19",
+    "prompt_tokens": 325,
+    "completion_tokens": 10
+   },
+   {
+    "step": 46,
+    "prompt": "策略：按商品编号从小到大依次采集；每采集 4 个 detail 穿插 1 次 list 或 home，保持路径多样，优先级仍是 detail。\n当前第 46/110 步；已采集不同 SKU 19 个；目标 80 个。\n已采集 SKU（不要重复）：[5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]\n上一条观测：list 页候选 SKU：[20, 21, 22, 23, 24, 25, 26, 27]；累计不同 SKU=19\n你上一步动作：list(0)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"detail\",\"item_id\":12}",
+    "action": {
+     "page": "detail",
+     "item_id": 12
+    },
+    "valid": true,
+    "observation": "detail 商品 12：价格 112 元，库存 5；累计不同 SKU=19",
+    "prompt_tokens": 345,
+    "completion_tokens": 11
+   },
+   {
+    "step": 47,
+    "prompt": "策略：按商品编号从小到大依次采集；每采集 4 个 detail 穿插 1 次 list 或 home，保持路径多样，优先级仍是 detail。\n当前第 47/110 步；已采集不同 SKU 19 个；目标 80 个。\n已采集 SKU（不要重复）：[5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]\n上一条观测：detail 商品 12：价格 112 元，库存 5；累计不同 SKU=19\n你上一步动作：detail(12)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"list\",\"item_id\":1}",
+    "action": {
+     "page": "list",
+     "item_id": 0
+    },
+    "valid": true,
+    "observation": "list 页候选 SKU：[20, 21, 22, 23, 24, 25, 26, 27]；累计不同 SKU=19",
+    "prompt_tokens": 325,
+    "completion_tokens": 10
+   },
+   {
+    "step": 48,
+    "prompt": "策略：按商品编号从小到大依次采集；每采集 4 个 detail 穿插 1 次 list 或 home，保持路径多样，优先级仍是 detail。\n当前第 48/110 步；已采集不同 SKU 19 个；目标 80 个。\n已采集 SKU（不要重复）：[5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]\n上一条观测：list 页候选 SKU：[20, 21, 22, 23, 24, 25, 26, 27]；累计不同 SKU=19\n你上一步动作：list(0)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"detail\",\"item_id\":5}",
+    "action": {
+     "page": "detail",
+     "item_id": 5
+    },
+    "valid": true,
+    "observation": "detail 商品 5：价格 105 元，库存 5；累计不同 SKU=19",
+    "prompt_tokens": 345,
+    "completion_tokens": 10
+   },
+   {
+    "step": 49,
+    "prompt": "策略：按商品编号从小到大依次采集；每采集 4 个 detail 穿插 1 次 list 或 home，保持路径多样，优先级仍是 detail。\n当前第 49/110 步；已采集不同 SKU 19 个；目标 80 个。\n已采集 SKU（不要重复）：[5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]\n上一条观测：detail 商品 5：价格 105 元，库存 5；累计不同 SKU=19\n你上一步动作：detail(5)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"list\",\"item_id\":1}",
+    "action": {
+     "page": "list",
+     "item_id": 0
+    },
+    "valid": true,
+    "observation": "list 页候选 SKU：[20, 21, 22, 23, 24, 25, 26, 27]；累计不同 SKU=19",
+    "prompt_tokens": 323,
+    "completion_tokens": 10
+   },
+   {
+    "step": 50,
+    "prompt": "策略：按商品编号从小到大依次采集；每采集 4 个 detail 穿插 1 次 list 或 home，保持路径多样，优先级仍是 detail。\n当前第 50/110 步；已采集不同 SKU 19 个；目标 80 个。\n已采集 SKU（不要重复）：[5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]\n上一条观测：list 页候选 SKU：[20, 21, 22, 23, 24, 25, 26, 27]；累计不同 SKU=19\n你上一步动作：list(0)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"detail\",\"item_id\":5}",
+    "action": {
+     "page": "detail",
+     "item_id": 5
+    },
+    "valid": true,
+    "observation": "detail 商品 5：价格 105 元，库存 5；累计不同 SKU=19",
+    "prompt_tokens": 345,
+    "completion_tokens": 10
+   },
+   {
+    "step": 51,
+    "prompt": "策略：按商品编号从小到大依次采集；每采集 4 个 detail 穿插 1 次 list 或 home，保持路径多样，优先级仍是 detail。\n当前第 51/110 步；已采集不同 SKU 19 个；目标 80 个。\n已采集 SKU（不要重复）：[5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]\n上一条观测：detail 商品 5：价格 105 元，库存 5；累计不同 SKU=19\n你上一步动作：detail(5)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"list\",\"item_id\":51}",
+    "action": {
+     "page": "list",
+     "item_id": 0
+    },
+    "valid": true,
+    "observation": "list 页候选 SKU：[20, 21, 22, 23, 24, 25, 26, 27]；累计不同 SKU=19",
+    "prompt_tokens": 323,
+    "completion_tokens": 11
+   },
+   {
+    "step": 52,
+    "prompt": "策略：按商品编号从小到大依次采集；每采集 4 个 detail 穿插 1 次 list 或 home，保持路径多样，优先级仍是 detail。\n当前第 52/110 步；已采集不同 SKU 19 个；目标 80 个。\n已采集 SKU（不要重复）：[5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]\n上一条观测：list 页候选 SKU：[20, 21, 22, 23, 24, 25, 26, 27]；累计不同 SKU=19\n你上一步动作：list(0)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"detail\",\"item_id\":12}",
+    "action": {
+     "page": "detail",
+     "item_id": 12
+    },
+    "valid": true,
+    "observation": "detail 商品 12：价格 112 元，库存 5；累计不同 SKU=19",
+    "prompt_tokens": 345,
+    "completion_tokens": 11
+   },
+   {
+    "step": 53,
+    "prompt": "策略：按商品编号从小到大依次采集；每采集 4 个 detail 穿插 1 次 list 或 home，保持路径多样，优先级仍是 detail。\n当前第 53/110 步；已采集不同 SKU 19 个；目标 80 个。\n已采集 SKU（不要重复）：[5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]\n上一条观测：detail 商品 12：价格 112 元，库存 5；累计不同 SKU=19\n你上一步动作：detail(12)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"list\",\"item_id\":1}",
+    "action": {
+     "page": "list",
+     "item_id": 0
+    },
+    "valid": true,
+    "observation": "list 页候选 SKU：[20, 21, 22, 23, 24, 25, 26, 27]；累计不同 SKU=19",
+    "prompt_tokens": 325,
+    "completion_tokens": 10
+   },
+   {
+    "step": 54,
+    "prompt": "策略：按商品编号从小到大依次采集；每采集 4 个 detail 穿插 1 次 list 或 home，保持路径多样，优先级仍是 detail。\n当前第 54/110 步；已采集不同 SKU 19 个；目标 80 个。\n已采集 SKU（不要重复）：[5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]\n上一条观测：list 页候选 SKU：[20, 21, 22, 23, 24, 25, 26, 27]；累计不同 SKU=19\n你上一步动作：list(0)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"detail\",\"item_id\":12}",
+    "action": {
+     "page": "detail",
+     "item_id": 12
+    },
+    "valid": true,
+    "observation": "detail 商品 12：价格 112 元，库存 5；累计不同 SKU=19",
+    "prompt_tokens": 345,
+    "completion_tokens": 11
+   },
+   {
+    "step": 55,
+    "prompt": "策略：按商品编号从小到大依次采集；每采集 4 个 detail 穿插 1 次 list 或 home，保持路径多样，优先级仍是 detail。\n当前第 55/110 步；已采集不同 SKU 19 个；目标 80 个。\n已采集 SKU（不要重复）：[5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]\n上一条观测：detail 商品 12：价格 112 元，库存 5；累计不同 SKU=19\n你上一步动作：detail(12)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"list\",\"item_id\":1}",
+    "action": {
+     "page": "list",
+     "item_id": 0
+    },
+    "valid": true,
+    "observation": "list 页候选 SKU：[20, 21, 22, 23, 24, 25, 26, 27]；累计不同 SKU=19",
+    "prompt_tokens": 325,
+    "completion_tokens": 10
+   },
+   {
+    "step": 56,
+    "prompt": "策略：按商品编号从小到大依次采集；每采集 4 个 detail 穿插 1 次 list 或 home，保持路径多样，优先级仍是 detail。\n当前第 56/110 步；已采集不同 SKU 19 个；目标 80 个。\n已采集 SKU（不要重复）：[5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]\n上一条观测：list 页候选 SKU：[20, 21, 22, 23, 24, 25, 26, 27]；累计不同 SKU=19\n你上一步动作：list(0)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"detail\",\"item_id\":5}",
+    "action": {
+     "page": "detail",
+     "item_id": 5
+    },
+    "valid": true,
+    "observation": "detail 商品 5：价格 105 元，库存 5；累计不同 SKU=19",
+    "prompt_tokens": 345,
+    "completion_tokens": 10
+   },
+   {
+    "step": 57,
+    "prompt": "策略：按商品编号从小到大依次采集；每采集 4 个 detail 穿插 1 次 list 或 home，保持路径多样，优先级仍是 detail。\n当前第 57/110 步；已采集不同 SKU 19 个；目标 80 个。\n已采集 SKU（不要重复）：[5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]\n上一条观测：detail 商品 5：价格 105 元，库存 5；累计不同 SKU=19\n你上一步动作：detail(5)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"list\",\"item_id\":1}",
+    "action": {
+     "page": "list",
+     "item_id": 0
+    },
+    "valid": true,
+    "observation": "list 页候选 SKU：[20, 21, 22, 23, 24, 25, 26, 27]；累计不同 SKU=19",
+    "prompt_tokens": 323,
+    "completion_tokens": 10
+   },
+   {
+    "step": 58,
+    "prompt": "策略：按商品编号从小到大依次采集；每采集 4 个 detail 穿插 1 次 list 或 home，保持路径多样，优先级仍是 detail。\n当前第 58/110 步；已采集不同 SKU 19 个；目标 80 个。\n已采集 SKU（不要重复）：[5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]\n上一条观测：list 页候选 SKU：[20, 21, 22, 23, 24, 25, 26, 27]；累计不同 SKU=19\n你上一步动作：list(0)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"detail\",\"item_id\":5}",
+    "action": {
+     "page": "detail",
+     "item_id": 5
+    },
+    "valid": true,
+    "observation": "detail 商品 5：价格 105 元，库存 5；累计不同 SKU=19",
+    "prompt_tokens": 345,
+    "completion_tokens": 10
+   },
+   {
+    "step": 59,
+    "prompt": "策略：按商品编号从小到大依次采集；每采集 4 个 detail 穿插 1 次 list 或 home，保持路径多样，优先级仍是 detail。\n当前第 59/110 步；已采集不同 SKU 19 个；目标 80 个。\n已采集 SKU（不要重复）：[5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]\n上一条观测：detail 商品 5：价格 105 元，库存 5；累计不同 SKU=19\n你上一步动作：detail(5)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"list\",\"item_id\":1}",
+    "action": {
+     "page": "list",
+     "item_id": 0
+    },
+    "valid": true,
+    "observation": "list 页候选 SKU：[20, 21, 22, 23, 24, 25, 26, 27]；累计不同 SKU=19",
+    "prompt_tokens": 323,
+    "completion_tokens": 10
+   },
+   {
+    "step": 60,
+    "prompt": "策略：按商品编号从小到大依次采集；每采集 4 个 detail 穿插 1 次 list 或 home，保持路径多样，优先级仍是 detail。\n当前第 60/110 步；已采集不同 SKU 19 个；目标 80 个。\n已采集 SKU（不要重复）：[5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]\n上一条观测：list 页候选 SKU：[20, 21, 22, 23, 24, 25, 26, 27]；累计不同 SKU=19\n你上一步动作：list(0)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"detail\",\"item_id\":12}",
+    "action": {
+     "page": "detail",
+     "item_id": 12
+    },
+    "valid": true,
+    "observation": "detail 商品 12：价格 112 元，库存 5；累计不同 SKU=19",
+    "prompt_tokens": 345,
+    "completion_tokens": 11
+   },
+   {
+    "step": 61,
+    "prompt": "策略：按商品编号从小到大依次采集；每采集 4 个 detail 穿插 1 次 list 或 home，保持路径多样，优先级仍是 detail。\n当前第 61/110 步；已采集不同 SKU 19 个；目标 80 个。\n已采集 SKU（不要重复）：[5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]\n上一条观测：detail 商品 12：价格 112 元，库存 5；累计不同 SKU=19\n你上一步动作：detail(12)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"list\",\"item_id\":1}",
+    "action": {
+     "page": "list",
+     "item_id": 0
+    },
+    "valid": true,
+    "observation": "list 页候选 SKU：[20, 21, 22, 23, 24, 25, 26, 27]；累计不同 SKU=19",
+    "prompt_tokens": 325,
+    "completion_tokens": 10
+   },
+   {
+    "step": 62,
+    "prompt": "策略：按商品编号从小到大依次采集；每采集 4 个 detail 穿插 1 次 list 或 home，保持路径多样，优先级仍是 detail。\n当前第 62/110 步；已采集不同 SKU 19 个；目标 80 个。\n已采集 SKU（不要重复）：[5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]\n上一条观测：list 页候选 SKU：[20, 21, 22, 23, 24, 25, 26, 27]；累计不同 SKU=19\n你上一步动作：list(0)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"detail\",\"item_id\":12}",
+    "action": {
+     "page": "detail",
+     "item_id": 12
+    },
+    "valid": true,
+    "observation": "detail 商品 12：价格 112 元，库存 5；累计不同 SKU=19",
+    "prompt_tokens": 345,
+    "completion_tokens": 11
+   },
+   {
+    "step": 63,
+    "prompt": "策略：按商品编号从小到大依次采集；每采集 4 个 detail 穿插 1 次 list 或 home，保持路径多样，优先级仍是 detail。\n当前第 63/110 步；已采集不同 SKU 19 个；目标 80 个。\n已采集 SKU（不要重复）：[5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]\n上一条观测：detail 商品 12：价格 112 元，库存 5；累计不同 SKU=19\n你上一步动作：detail(12)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"list\",\"item_id\":1}",
+    "action": {
+     "page": "list",
+     "item_id": 0
+    },
+    "valid": true,
+    "observation": "list 页候选 SKU：[20, 21, 22, 23, 24, 25, 26, 27]；累计不同 SKU=19",
+    "prompt_tokens": 325,
+    "completion_tokens": 10
+   },
+   {
+    "step": 64,
+    "prompt": "策略：按商品编号从小到大依次采集；每采集 4 个 detail 穿插 1 次 list 或 home，保持路径多样，优先级仍是 detail。\n当前第 64/110 步；已采集不同 SKU 19 个；目标 80 个。\n已采集 SKU（不要重复）：[5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]\n上一条观测：list 页候选 SKU：[20, 21, 22, 23, 24, 25, 26, 27]；累计不同 SKU=19\n你上一步动作：list(0)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"detail\",\"item_id\":5}",
+    "action": {
+     "page": "detail",
+     "item_id": 5
+    },
+    "valid": true,
+    "observation": "detail 商品 5：价格 105 元，库存 5；累计不同 SKU=19",
+    "prompt_tokens": 345,
+    "completion_tokens": 10
+   },
+   {
+    "step": 65,
+    "prompt": "策略：按商品编号从小到大依次采集；每采集 4 个 detail 穿插 1 次 list 或 home，保持路径多样，优先级仍是 detail。\n当前第 65/110 步；已采集不同 SKU 19 个；目标 80 个。\n已采集 SKU（不要重复）：[5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]\n上一条观测：detail 商品 5：价格 105 元，库存 5；累计不同 SKU=19\n你上一步动作：detail(5)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"list\",\"item_id\":1}",
+    "action": {
+     "page": "list",
+     "item_id": 0
+    },
+    "valid": true,
+    "observation": "list 页候选 SKU：[20, 21, 22, 23, 24, 25, 26, 27]；累计不同 SKU=19",
+    "prompt_tokens": 323,
+    "completion_tokens": 10
+   },
+   {
+    "step": 66,
+    "prompt": "策略：按商品编号从小到大依次采集；每采集 4 个 detail 穿插 1 次 list 或 home，保持路径多样，优先级仍是 detail。\n当前第 66/110 步；已采集不同 SKU 19 个；目标 80 个。\n已采集 SKU（不要重复）：[5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]\n上一条观测：list 页候选 SKU：[20, 21, 22, 23, 24, 25, 26, 27]；累计不同 SKU=19\n你上一步动作：list(0)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"detail\",\"item_id\":12}",
+    "action": {
+     "page": "detail",
+     "item_id": 12
+    },
+    "valid": true,
+    "observation": "detail 商品 12：价格 112 元，库存 5；累计不同 SKU=19",
+    "prompt_tokens": 345,
+    "completion_tokens": 11
+   },
+   {
+    "step": 67,
+    "prompt": "策略：按商品编号从小到大依次采集；每采集 4 个 detail 穿插 1 次 list 或 home，保持路径多样，优先级仍是 detail。\n当前第 67/110 步；已采集不同 SKU 19 个；目标 80 个。\n已采集 SKU（不要重复）：[5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]\n上一条观测：detail 商品 12：价格 112 元，库存 5；累计不同 SKU=19\n你上一步动作：detail(12)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"list\",\"item_id\":1}",
+    "action": {
+     "page": "list",
+     "item_id": 0
+    },
+    "valid": true,
+    "observation": "list 页候选 SKU：[20, 21, 22, 23, 24, 25, 26, 27]；累计不同 SKU=19",
+    "prompt_tokens": 325,
+    "completion_tokens": 10
+   },
+   {
+    "step": 68,
+    "prompt": "策略：按商品编号从小到大依次采集；每采集 4 个 detail 穿插 1 次 list 或 home，保持路径多样，优先级仍是 detail。\n当前第 68/110 步；已采集不同 SKU 19 个；目标 80 个。\n已采集 SKU（不要重复）：[5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]\n上一条观测：list 页候选 SKU：[20, 21, 22, 23, 24, 25, 26, 27]；累计不同 SKU=19\n你上一步动作：list(0)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"detail\",\"item_id\":5}",
+    "action": {
+     "page": "detail",
+     "item_id": 5
+    },
+    "valid": true,
+    "observation": "detail 商品 5：价格 105 元，库存 5；累计不同 SKU=19",
+    "prompt_tokens": 345,
+    "completion_tokens": 10
+   },
+   {
+    "step": 69,
+    "prompt": "策略：按商品编号从小到大依次采集；每采集 4 个 detail 穿插 1 次 list 或 home，保持路径多样，优先级仍是 detail。\n当前第 69/110 步；已采集不同 SKU 19 个；目标 80 个。\n已采集 SKU（不要重复）：[5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]\n上一条观测：detail 商品 5：价格 105 元，库存 5；累计不同 SKU=19\n你上一步动作：detail(5)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"list\",\"item_id\":1}",
+    "action": {
+     "page": "list",
+     "item_id": 0
+    },
+    "valid": true,
+    "observation": "list 页候选 SKU：[20, 21, 22, 23, 24, 25, 26, 27]；累计不同 SKU=19",
+    "prompt_tokens": 323,
+    "completion_tokens": 10
+   },
+   {
+    "step": 70,
+    "prompt": "策略：按商品编号从小到大依次采集；每采集 4 个 detail 穿插 1 次 list 或 home，保持路径多样，优先级仍是 detail。\n当前第 70/110 步；已采集不同 SKU 19 个；目标 80 个。\n已采集 SKU（不要重复）：[5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]\n上一条观测：list 页候选 SKU：[20, 21, 22, 23, 24, 25, 26, 27]；累计不同 SKU=19\n你上一步动作：list(0)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"detail\",\"item_id\":12}",
+    "action": {
+     "page": "detail",
+     "item_id": 12
+    },
+    "valid": true,
+    "observation": "detail 商品 12：价格 112 元，库存 5；累计不同 SKU=19",
+    "prompt_tokens": 345,
+    "completion_tokens": 11
+   },
+   {
+    "step": 71,
+    "prompt": "策略：按商品编号从小到大依次采集；每采集 4 个 detail 穿插 1 次 list 或 home，保持路径多样，优先级仍是 detail。\n当前第 71/110 步；已采集不同 SKU 19 个；目标 80 个。\n已采集 SKU（不要重复）：[5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]\n上一条观测：detail 商品 12：价格 112 元，库存 5；累计不同 SKU=19\n你上一步动作：detail(12)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"list\",\"item_id\":1}",
+    "action": {
+     "page": "list",
+     "item_id": 0
+    },
+    "valid": true,
+    "observation": "list 页候选 SKU：[20, 21, 22, 23, 24, 25, 26, 27]；累计不同 SKU=19",
+    "prompt_tokens": 325,
+    "completion_tokens": 10
+   },
+   {
+    "step": 72,
+    "prompt": "策略：按商品编号从小到大依次采集；每采集 4 个 detail 穿插 1 次 list 或 home，保持路径多样，优先级仍是 detail。\n当前第 72/110 步；已采集不同 SKU 19 个；目标 80 个。\n已采集 SKU（不要重复）：[5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]\n上一条观测：list 页候选 SKU：[20, 21, 22, 23, 24, 25, 26, 27]；累计不同 SKU=19\n你上一步动作：list(0)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"detail\",\"item_id\":12}",
+    "action": {
+     "page": "detail",
+     "item_id": 12
+    },
+    "valid": true,
+    "observation": "detail 商品 12：价格 112 元，库存 5；累计不同 SKU=19",
+    "prompt_tokens": 345,
+    "completion_tokens": 11
+   },
+   {
+    "step": 73,
+    "prompt": "策略：按商品编号从小到大依次采集；每采集 4 个 detail 穿插 1 次 list 或 home，保持路径多样，优先级仍是 detail。\n当前第 73/110 步；已采集不同 SKU 19 个；目标 80 个。\n已采集 SKU（不要重复）：[5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]\n上一条观测：detail 商品 12：价格 112 元，库存 5；累计不同 SKU=19\n你上一步动作：detail(12)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"list\",\"item_id\":1}",
+    "action": {
+     "page": "list",
+     "item_id": 0
+    },
+    "valid": true,
+    "observation": "list 页候选 SKU：[20, 21, 22, 23, 24, 25, 26, 27]；累计不同 SKU=19",
+    "prompt_tokens": 325,
+    "completion_tokens": 10
+   },
+   {
+    "step": 74,
+    "prompt": "策略：按商品编号从小到大依次采集；每采集 4 个 detail 穿插 1 次 list 或 home，保持路径多样，优先级仍是 detail。\n当前第 74/110 步；已采集不同 SKU 19 个；目标 80 个。\n已采集 SKU（不要重复）：[5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]\n上一条观测：list 页候选 SKU：[20, 21, 22, 23, 24, 25, 26, 27]；累计不同 SKU=19\n你上一步动作：list(0)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"detail\",\"item_id\":12}",
+    "action": {
+     "page": "detail",
+     "item_id": 12
+    },
+    "valid": true,
+    "observation": "detail 商品 12：价格 112 元，库存 5；累计不同 SKU=19",
+    "prompt_tokens": 345,
+    "completion_tokens": 11
+   },
+   {
+    "step": 75,
+    "prompt": "策略：按商品编号从小到大依次采集；每采集 4 个 detail 穿插 1 次 list 或 home，保持路径多样，优先级仍是 detail。\n当前第 75/110 步；已采集不同 SKU 19 个；目标 80 个。\n已采集 SKU（不要重复）：[5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]\n上一条观测：detail 商品 12：价格 112 元，库存 5；累计不同 SKU=19\n你上一步动作：detail(12)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"list\",\"item_id\":1}",
+    "action": {
+     "page": "list",
+     "item_id": 0
+    },
+    "valid": true,
+    "observation": "list 页候选 SKU：[20, 21, 22, 23, 24, 25, 26, 27]；累计不同 SKU=19",
+    "prompt_tokens": 325,
+    "completion_tokens": 10
+   },
+   {
+    "step": 76,
+    "prompt": "策略：按商品编号从小到大依次采集；每采集 4 个 detail 穿插 1 次 list 或 home，保持路径多样，优先级仍是 detail。\n当前第 76/110 步；已采集不同 SKU 19 个；目标 80 个。\n已采集 SKU（不要重复）：[5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]\n上一条观测：list 页候选 SKU：[20, 21, 22, 23, 24, 25, 26, 27]；累计不同 SKU=19\n你上一步动作：list(0)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"detail\",\"item_id\":12}",
+    "action": {
+     "page": "detail",
+     "item_id": 12
+    },
+    "valid": true,
+    "observation": "detail 商品 12：价格 112 元，库存 5；累计不同 SKU=19",
+    "prompt_tokens": 345,
+    "completion_tokens": 11
+   },
+   {
+    "step": 77,
+    "prompt": "策略：按商品编号从小到大依次采集；每采集 4 个 detail 穿插 1 次 list 或 home，保持路径多样，优先级仍是 detail。\n当前第 77/110 步；已采集不同 SKU 19 个；目标 80 个。\n已采集 SKU（不要重复）：[5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]\n上一条观测：detail 商品 12：价格 112 元，库存 5；累计不同 SKU=19\n你上一步动作：detail(12)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"list\",\"item_id\":1}",
+    "action": {
+     "page": "list",
+     "item_id": 0
+    },
+    "valid": true,
+    "observation": "list 页候选 SKU：[20, 21, 22, 23, 24, 25, 26, 27]；累计不同 SKU=19",
+    "prompt_tokens": 325,
+    "completion_tokens": 10
+   },
+   {
+    "step": 78,
+    "prompt": "策略：按商品编号从小到大依次采集；每采集 4 个 detail 穿插 1 次 list 或 home，保持路径多样，优先级仍是 detail。\n当前第 78/110 步；已采集不同 SKU 19 个；目标 80 个。\n已采集 SKU（不要重复）：[5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]\n上一条观测：list 页候选 SKU：[20, 21, 22, 23, 24, 25, 26, 27]；累计不同 SKU=19\n你上一步动作：list(0)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"detail\",\"item_id\":5}",
+    "action": {
+     "page": "detail",
+     "item_id": 5
+    },
+    "valid": true,
+    "observation": "detail 商品 5：价格 105 元，库存 5；累计不同 SKU=19",
+    "prompt_tokens": 345,
+    "completion_tokens": 10
+   },
+   {
+    "step": 79,
+    "prompt": "策略：按商品编号从小到大依次采集；每采集 4 个 detail 穿插 1 次 list 或 home，保持路径多样，优先级仍是 detail。\n当前第 79/110 步；已采集不同 SKU 19 个；目标 80 个。\n已采集 SKU（不要重复）：[5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]\n上一条观测：detail 商品 5：价格 105 元，库存 5；累计不同 SKU=19\n你上一步动作：detail(5)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"list\",\"item_id\":1}",
+    "action": {
+     "page": "list",
+     "item_id": 0
+    },
+    "valid": true,
+    "observation": "list 页候选 SKU：[20, 21, 22, 23, 24, 25, 26, 27]；累计不同 SKU=19",
+    "prompt_tokens": 323,
+    "completion_tokens": 10
+   },
+   {
+    "step": 80,
+    "prompt": "策略：按商品编号从小到大依次采集；每采集 4 个 detail 穿插 1 次 list 或 home，保持路径多样，优先级仍是 detail。\n当前第 80/110 步；已采集不同 SKU 19 个；目标 80 个。\n已采集 SKU（不要重复）：[5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]\n上一条观测：list 页候选 SKU：[20, 21, 22, 23, 24, 25, 26, 27]；累计不同 SKU=19\n你上一步动作：list(0)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"detail\",\"item_id\":12}",
+    "action": {
+     "page": "detail",
+     "item_id": 12
+    },
+    "valid": true,
+    "observation": "detail 商品 12：价格 112 元，库存 5；累计不同 SKU=19",
+    "prompt_tokens": 345,
+    "completion_tokens": 11
+   },
+   {
+    "step": 81,
+    "prompt": "策略：按商品编号从小到大依次采集；每采集 4 个 detail 穿插 1 次 list 或 home，保持路径多样，优先级仍是 detail。\n当前第 81/110 步；已采集不同 SKU 19 个；目标 80 个。\n已采集 SKU（不要重复）：[5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]\n上一条观测：detail 商品 12：价格 112 元，库存 5；累计不同 SKU=19\n你上一步动作：detail(12)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"list\",\"item_id\":1}",
+    "action": {
+     "page": "list",
+     "item_id": 0
+    },
+    "valid": true,
+    "observation": "list 页候选 SKU：[20, 21, 22, 23, 24, 25, 26, 27]；累计不同 SKU=19",
+    "prompt_tokens": 325,
+    "completion_tokens": 10
+   },
+   {
+    "step": 82,
+    "prompt": "策略：按商品编号从小到大依次采集；每采集 4 个 detail 穿插 1 次 list 或 home，保持路径多样，优先级仍是 detail。\n当前第 82/110 步；已采集不同 SKU 19 个；目标 80 个。\n已采集 SKU（不要重复）：[5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]\n上一条观测：list 页候选 SKU：[20, 21, 22, 23, 24, 25, 26, 27]；累计不同 SKU=19\n你上一步动作：list(0)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"detail\",\"item_id\":20}",
+    "action": {
+     "page": "detail",
+     "item_id": 20
+    },
+    "valid": true,
+    "observation": "detail 商品 20：价格 120 元，库存 6；累计不同 SKU=20",
+    "prompt_tokens": 345,
+    "completion_tokens": 11
+   },
+   {
+    "step": 83,
+    "prompt": "策略：按商品编号从小到大依次采集；每采集 4 个 detail 穿插 1 次 list 或 home，保持路径多样，优先级仍是 detail。\n当前第 83/110 步；已采集不同 SKU 20 个；目标 80 个。\n已采集 SKU（不要重复）：[6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]\n上一条观测：detail 商品 20：价格 120 元，库存 6；累计不同 SKU=20\n你上一步动作：detail(20)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"list\",\"item_id\":1}",
+    "action": {
+     "page": "list",
+     "item_id": 0
+    },
+    "valid": true,
+    "observation": "list 页候选 SKU：[21, 22, 23, 24, 25, 26, 27, 28]；累计不同 SKU=20",
+    "prompt_tokens": 326,
+    "completion_tokens": 10
+   },
+   {
+    "step": 84,
+    "prompt": "策略：按商品编号从小到大依次采集；每采集 4 个 detail 穿插 1 次 list 或 home，保持路径多样，优先级仍是 detail。\n当前第 84/110 步；已采集不同 SKU 20 个；目标 80 个。\n已采集 SKU（不要重复）：[6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]\n上一条观测：list 页候选 SKU：[21, 22, 23, 24, 25, 26, 27, 28]；累计不同 SKU=20\n你上一步动作：list(0)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"detail\",\"item_id\":21}",
+    "action": {
+     "page": "detail",
+     "item_id": 21
+    },
+    "valid": true,
+    "observation": "detail 商品 21：价格 121 元，库存 0；累计不同 SKU=21",
+    "prompt_tokens": 346,
+    "completion_tokens": 11
+   },
+   {
+    "step": 85,
+    "prompt": "策略：按商品编号从小到大依次采集；每采集 4 个 detail 穿插 1 次 list 或 home，保持路径多样，优先级仍是 detail。\n当前第 85/110 步；已采集不同 SKU 21 个；目标 80 个。\n已采集 SKU（不要重复）：[7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21]\n上一条观测：detail 商品 21：价格 121 元，库存 0；累计不同 SKU=21\n你上一步动作：detail(21)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"list\",\"item_id\":1}",
+    "action": {
+     "page": "list",
+     "item_id": 0
+    },
+    "valid": true,
+    "observation": "list 页候选 SKU：[22, 23, 24, 25, 26, 27, 28, 29]；累计不同 SKU=21",
+    "prompt_tokens": 327,
+    "completion_tokens": 10
+   },
+   {
+    "step": 86,
+    "prompt": "策略：按商品编号从小到大依次采集；每采集 4 个 detail 穿插 1 次 list 或 home，保持路径多样，优先级仍是 detail。\n当前第 86/110 步；已采集不同 SKU 21 个；目标 80 个。\n已采集 SKU（不要重复）：[7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21]\n上一条观测：list 页候选 SKU：[22, 23, 24, 25, 26, 27, 28, 29]；累计不同 SKU=21\n你上一步动作：list(0)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"detail\",\"item_id\":22}",
+    "action": {
+     "page": "detail",
+     "item_id": 22
+    },
+    "valid": true,
+    "observation": "detail 商品 22：价格 122 元，库存 1；累计不同 SKU=22",
+    "prompt_tokens": 347,
+    "completion_tokens": 11
+   },
+   {
+    "step": 87,
+    "prompt": "策略：按商品编号从小到大依次采集；每采集 4 个 detail 穿插 1 次 list 或 home，保持路径多样，优先级仍是 detail。\n当前第 87/110 步；已采集不同 SKU 22 个；目标 80 个。\n已采集 SKU（不要重复）：[8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22]\n上一条观测：detail 商品 22：价格 122 元，库存 1；累计不同 SKU=22\n你上一步动作：detail(22)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"list\",\"item_id\":1}",
+    "action": {
+     "page": "list",
+     "item_id": 0
+    },
+    "valid": true,
+    "observation": "list 页候选 SKU：[23, 24, 25, 26, 27, 28, 29, 30]；累计不同 SKU=22",
+    "prompt_tokens": 328,
+    "completion_tokens": 10
+   },
+   {
+    "step": 88,
+    "prompt": "策略：按商品编号从小到大依次采集；每采集 4 个 detail 穿插 1 次 list 或 home，保持路径多样，优先级仍是 detail。\n当前第 88/110 步；已采集不同 SKU 22 个；目标 80 个。\n已采集 SKU（不要重复）：[8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22]\n上一条观测：list 页候选 SKU：[23, 24, 25, 26, 27, 28, 29, 30]；累计不同 SKU=22\n你上一步动作：list(0)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"detail\",\"item_id\":23}",
+    "action": {
+     "page": "detail",
+     "item_id": 23
+    },
+    "valid": true,
+    "observation": "detail 商品 23：价格 123 元，库存 2；累计不同 SKU=23",
+    "prompt_tokens": 348,
+    "completion_tokens": 11
+   },
+   {
+    "step": 89,
+    "prompt": "策略：按商品编号从小到大依次采集；每采集 4 个 detail 穿插 1 次 list 或 home，保持路径多样，优先级仍是 detail。\n当前第 89/110 步；已采集不同 SKU 23 个；目标 80 个。\n已采集 SKU（不要重复）：[9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23]\n上一条观测：detail 商品 23：价格 123 元，库存 2；累计不同 SKU=23\n你上一步动作：detail(23)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"list\",\"item_id\":1}",
+    "action": {
+     "page": "list",
+     "item_id": 0
+    },
+    "valid": true,
+    "observation": "list 页候选 SKU：[24, 25, 26, 27, 28, 29, 30, 31]；累计不同 SKU=23",
+    "prompt_tokens": 329,
+    "completion_tokens": 10
+   },
+   {
+    "step": 90,
+    "prompt": "策略：按商品编号从小到大依次采集；每采集 4 个 detail 穿插 1 次 list 或 home，保持路径多样，优先级仍是 detail。\n当前第 90/110 步；已采集不同 SKU 23 个；目标 80 个。\n已采集 SKU（不要重复）：[9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23]\n上一条观测：list 页候选 SKU：[24, 25, 26, 27, 28, 29, 30, 31]；累计不同 SKU=23\n你上一步动作：list(0)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"detail\",\"item_id\":24}",
+    "action": {
+     "page": "detail",
+     "item_id": 24
+    },
+    "valid": true,
+    "observation": "detail 商品 24：价格 124 元，库存 3；累计不同 SKU=24",
+    "prompt_tokens": 349,
+    "completion_tokens": 11
+   },
+   {
+    "step": 91,
+    "prompt": "策略：按商品编号从小到大依次采集；每采集 4 个 detail 穿插 1 次 list 或 home，保持路径多样，优先级仍是 detail。\n当前第 91/110 步；已采集不同 SKU 24 个；目标 80 个。\n已采集 SKU（不要重复）：[10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24]\n上一条观测：detail 商品 24：价格 124 元，库存 3；累计不同 SKU=24\n你上一步动作：detail(24)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"list\",\"item_id\":1}",
+    "action": {
+     "page": "list",
+     "item_id": 0
+    },
+    "valid": true,
+    "observation": "list 页候选 SKU：[25, 26, 27, 28, 29, 30, 31, 32]；累计不同 SKU=24",
+    "prompt_tokens": 330,
+    "completion_tokens": 10
+   },
+   {
+    "step": 92,
+    "prompt": "策略：按商品编号从小到大依次采集；每采集 4 个 detail 穿插 1 次 list 或 home，保持路径多样，优先级仍是 detail。\n当前第 92/110 步；已采集不同 SKU 24 个；目标 80 个。\n已采集 SKU（不要重复）：[10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24]\n上一条观测：list 页候选 SKU：[25, 26, 27, 28, 29, 30, 31, 32]；累计不同 SKU=24\n你上一步动作：list(0)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"detail\",\"item_id\":25}",
+    "action": {
+     "page": "detail",
+     "item_id": 25
+    },
+    "valid": true,
+    "observation": "detail 商品 25：价格 125 元，库存 4；累计不同 SKU=25",
+    "prompt_tokens": 350,
+    "completion_tokens": 11
+   },
+   {
+    "step": 93,
+    "prompt": "策略：按商品编号从小到大依次采集；每采集 4 个 detail 穿插 1 次 list 或 home，保持路径多样，优先级仍是 detail。\n当前第 93/110 步；已采集不同 SKU 25 个；目标 80 个。\n已采集 SKU（不要重复）：[11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25]\n上一条观测：detail 商品 25：价格 125 元，库存 4；累计不同 SKU=25\n你上一步动作：detail(25)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"list\",\"item_id\":1}",
+    "action": {
+     "page": "list",
+     "item_id": 0
+    },
+    "valid": true,
+    "observation": "list 页候选 SKU：[26, 27, 28, 29, 30, 31, 32, 33]；累计不同 SKU=25",
+    "prompt_tokens": 330,
+    "completion_tokens": 10
+   },
+   {
+    "step": 94,
+    "prompt": "策略：按商品编号从小到大依次采集；每采集 4 个 detail 穿插 1 次 list 或 home，保持路径多样，优先级仍是 detail。\n当前第 94/110 步；已采集不同 SKU 25 个；目标 80 个。\n已采集 SKU（不要重复）：[11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25]\n上一条观测：list 页候选 SKU：[26, 27, 28, 29, 30, 31, 32, 33]；累计不同 SKU=25\n你上一步动作：list(0)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"detail\",\"item_id\":26}",
+    "action": {
+     "page": "detail",
+     "item_id": 26
+    },
+    "valid": true,
+    "observation": "detail 商品 26：价格 126 元，库存 5；累计不同 SKU=26",
+    "prompt_tokens": 350,
+    "completion_tokens": 11
+   },
+   {
+    "step": 95,
+    "prompt": "策略：按商品编号从小到大依次采集；每采集 4 个 detail 穿插 1 次 list 或 home，保持路径多样，优先级仍是 detail。\n当前第 95/110 步；已采集不同 SKU 26 个；目标 80 个。\n已采集 SKU（不要重复）：[12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26]\n上一条观测：detail 商品 26：价格 126 元，库存 5；累计不同 SKU=26\n你上一步动作：detail(26)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"list\",\"item_id\":1}",
+    "action": {
+     "page": "list",
+     "item_id": 0
+    },
+    "valid": true,
+    "observation": "list 页候选 SKU：[27, 28, 29, 30, 31, 32, 33, 34]；累计不同 SKU=26",
+    "prompt_tokens": 330,
+    "completion_tokens": 10
+   },
+   {
+    "step": 96,
+    "prompt": "策略：按商品编号从小到大依次采集；每采集 4 个 detail 穿插 1 次 list 或 home，保持路径多样，优先级仍是 detail。\n当前第 96/110 步；已采集不同 SKU 26 个；目标 80 个。\n已采集 SKU（不要重复）：[12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26]\n上一条观测：list 页候选 SKU：[27, 28, 29, 30, 31, 32, 33, 34]；累计不同 SKU=26\n你上一步动作：list(0)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"detail\",\"item_id\":27}",
+    "action": {
+     "page": "detail",
+     "item_id": 27
+    },
+    "valid": true,
+    "observation": "detail 商品 27：价格 127 元，库存 6；累计不同 SKU=27",
+    "prompt_tokens": 350,
+    "completion_tokens": 11
+   },
+   {
+    "step": 97,
+    "prompt": "策略：按商品编号从小到大依次采集；每采集 4 个 detail 穿插 1 次 list 或 home，保持路径多样，优先级仍是 detail。\n当前第 97/110 步；已采集不同 SKU 27 个；目标 80 个。\n已采集 SKU（不要重复）：[13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27]\n上一条观测：detail 商品 27：价格 127 元，库存 6；累计不同 SKU=27\n你上一步动作：detail(27)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"list\",\"item_id\":1}",
+    "action": {
+     "page": "list",
+     "item_id": 0
+    },
+    "valid": true,
+    "observation": "list 页候选 SKU：[28, 29, 30, 31, 32, 33, 34, 35]；累计不同 SKU=27",
+    "prompt_tokens": 330,
+    "completion_tokens": 10
+   },
+   {
+    "step": 98,
+    "prompt": "策略：按商品编号从小到大依次采集；每采集 4 个 detail 穿插 1 次 list 或 home，保持路径多样，优先级仍是 detail。\n当前第 98/110 步；已采集不同 SKU 27 个；目标 80 个。\n已采集 SKU（不要重复）：[13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27]\n上一条观测：list 页候选 SKU：[28, 29, 30, 31, 32, 33, 34, 35]；累计不同 SKU=27\n你上一步动作：list(0)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"detail\",\"item_id\":28}",
+    "action": {
+     "page": "detail",
+     "item_id": 28
+    },
+    "valid": true,
+    "observation": "detail 商品 28：价格 128 元，库存 0；累计不同 SKU=28",
+    "prompt_tokens": 350,
+    "completion_tokens": 11
+   },
+   {
+    "step": 99,
+    "prompt": "策略：按商品编号从小到大依次采集；每采集 4 个 detail 穿插 1 次 list 或 home，保持路径多样，优先级仍是 detail。\n当前第 99/110 步；已采集不同 SKU 28 个；目标 80 个。\n已采集 SKU（不要重复）：[14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28]\n上一条观测：detail 商品 28：价格 128 元，库存 0；累计不同 SKU=28\n你上一步动作：detail(28)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"list\",\"item_id\":1}",
+    "action": {
+     "page": "list",
+     "item_id": 0
+    },
+    "valid": true,
+    "observation": "list 页候选 SKU：[29, 30, 31, 32, 33, 34, 35, 36]；累计不同 SKU=28",
+    "prompt_tokens": 330,
+    "completion_tokens": 10
+   },
+   {
+    "step": 100,
+    "prompt": "策略：按商品编号从小到大依次采集；每采集 4 个 detail 穿插 1 次 list 或 home，保持路径多样，优先级仍是 detail。\n当前第 100/110 步；已采集不同 SKU 28 个；目标 80 个。\n已采集 SKU（不要重复）：[14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28]\n上一条观测：list 页候选 SKU：[29, 30, 31, 32, 33, 34, 35, 36]；累计不同 SKU=28\n你上一步动作：list(0)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"detail\",\"item_id\":29}",
+    "action": {
+     "page": "detail",
+     "item_id": 29
+    },
+    "valid": true,
+    "observation": "detail 商品 29：价格 129 元，库存 1；累计不同 SKU=29",
+    "prompt_tokens": 351,
+    "completion_tokens": 11
+   },
+   {
+    "step": 101,
+    "prompt": "策略：按商品编号从小到大依次采集；每采集 4 个 detail 穿插 1 次 list 或 home，保持路径多样，优先级仍是 detail。\n当前第 101/110 步；已采集不同 SKU 29 个；目标 80 个。\n已采集 SKU（不要重复）：[15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29]\n上一条观测：detail 商品 29：价格 129 元，库存 1；累计不同 SKU=29\n你上一步动作：detail(29)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"list\",\"item_id\":102}",
+    "action": {
+     "page": "list",
+     "item_id": 0
+    },
+    "valid": true,
+    "observation": "list 页候选 SKU：[30, 31, 32, 33, 34, 35, 36, 37]；累计不同 SKU=29",
+    "prompt_tokens": 331,
+    "completion_tokens": 12
+   },
+   {
+    "step": 102,
+    "prompt": "策略：按商品编号从小到大依次采集；每采集 4 个 detail 穿插 1 次 list 或 home，保持路径多样，优先级仍是 detail。\n当前第 102/110 步；已采集不同 SKU 29 个；目标 80 个。\n已采集 SKU（不要重复）：[15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29]\n上一条观测：list 页候选 SKU：[30, 31, 32, 33, 34, 35, 36, 37]；累计不同 SKU=29\n你上一步动作：list(0)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"detail\",\"item_id\":30}",
+    "action": {
+     "page": "detail",
+     "item_id": 30
+    },
+    "valid": true,
+    "observation": "detail 商品 30：价格 130 元，库存 2；累计不同 SKU=30",
+    "prompt_tokens": 351,
+    "completion_tokens": 11
+   },
+   {
+    "step": 103,
+    "prompt": "策略：按商品编号从小到大依次采集；每采集 4 个 detail 穿插 1 次 list 或 home，保持路径多样，优先级仍是 detail。\n当前第 103/110 步；已采集不同 SKU 30 个；目标 80 个。\n已采集 SKU（不要重复）：[16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30]\n上一条观测：detail 商品 30：价格 130 元，库存 2；累计不同 SKU=30\n你上一步动作：detail(30)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"list\",\"item_id\":1}",
+    "action": {
+     "page": "list",
+     "item_id": 0
+    },
+    "valid": true,
+    "observation": "list 页候选 SKU：[31, 32, 33, 34, 35, 36, 37, 38]；累计不同 SKU=30",
+    "prompt_tokens": 331,
+    "completion_tokens": 10
+   },
+   {
+    "step": 104,
+    "prompt": "策略：按商品编号从小到大依次采集；每采集 4 个 detail 穿插 1 次 list 或 home，保持路径多样，优先级仍是 detail。\n当前第 104/110 步；已采集不同 SKU 30 个；目标 80 个。\n已采集 SKU（不要重复）：[16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30]\n上一条观测：list 页候选 SKU：[31, 32, 33, 34, 35, 36, 37, 38]；累计不同 SKU=30\n你上一步动作：list(0)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"detail\",\"item_id\":31}",
+    "action": {
+     "page": "detail",
+     "item_id": 31
+    },
+    "valid": true,
+    "observation": "detail 商品 31：价格 131 元，库存 3；累计不同 SKU=31",
+    "prompt_tokens": 351,
+    "completion_tokens": 11
+   },
+   {
+    "step": 105,
+    "prompt": "策略：按商品编号从小到大依次采集；每采集 4 个 detail 穿插 1 次 list 或 home，保持路径多样，优先级仍是 detail。\n当前第 105/110 步；已采集不同 SKU 31 个；目标 80 个。\n已采集 SKU（不要重复）：[17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31]\n上一条观测：detail 商品 31：价格 131 元，库存 3；累计不同 SKU=31\n你上一步动作：detail(31)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"list\",\"item_id\":1}",
+    "action": {
+     "page": "list",
+     "item_id": 0
+    },
+    "valid": true,
+    "observation": "list 页候选 SKU：[32, 33, 34, 35, 36, 37, 38, 39]；累计不同 SKU=31",
+    "prompt_tokens": 331,
+    "completion_tokens": 10
+   },
+   {
+    "step": 106,
+    "prompt": "策略：按商品编号从小到大依次采集；每采集 4 个 detail 穿插 1 次 list 或 home，保持路径多样，优先级仍是 detail。\n当前第 106/110 步；已采集不同 SKU 31 个；目标 80 个。\n已采集 SKU（不要重复）：[17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31]\n上一条观测：list 页候选 SKU：[32, 33, 34, 35, 36, 37, 38, 39]；累计不同 SKU=31\n你上一步动作：list(0)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"detail\",\"item_id\":32}",
+    "action": {
+     "page": "detail",
+     "item_id": 32
+    },
+    "valid": true,
+    "observation": "detail 商品 32：价格 132 元，库存 4；累计不同 SKU=32",
+    "prompt_tokens": 351,
+    "completion_tokens": 11
+   },
+   {
+    "step": 107,
+    "prompt": "策略：按商品编号从小到大依次采集；每采集 4 个 detail 穿插 1 次 list 或 home，保持路径多样，优先级仍是 detail。\n当前第 107/110 步；已采集不同 SKU 32 个；目标 80 个。\n已采集 SKU（不要重复）：[18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32]\n上一条观测：detail 商品 32：价格 132 元，库存 4；累计不同 SKU=32\n你上一步动作：detail(32)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"list\",\"item_id\":1}",
+    "action": {
+     "page": "list",
+     "item_id": 0
+    },
+    "valid": true,
+    "observation": "list 页候选 SKU：[33, 34, 35, 36, 37, 38, 39, 40]；累计不同 SKU=32",
+    "prompt_tokens": 331,
+    "completion_tokens": 10
+   },
+   {
+    "step": 108,
+    "prompt": "策略：按商品编号从小到大依次采集；每采集 4 个 detail 穿插 1 次 list 或 home，保持路径多样，优先级仍是 detail。\n当前第 108/110 步；已采集不同 SKU 32 个；目标 80 个。\n已采集 SKU（不要重复）：[18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32]\n上一条观测：list 页候选 SKU：[33, 34, 35, 36, 37, 38, 39, 40]；累计不同 SKU=32\n你上一步动作：list(0)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"detail\",\"item_id\":33}",
+    "action": {
+     "page": "detail",
+     "item_id": 33
+    },
+    "valid": true,
+    "observation": "detail 商品 33：价格 133 元，库存 5；累计不同 SKU=33",
+    "prompt_tokens": 351,
+    "completion_tokens": 11
+   },
+   {
+    "step": 109,
+    "prompt": "策略：按商品编号从小到大依次采集；每采集 4 个 detail 穿插 1 次 list 或 home，保持路径多样，优先级仍是 detail。\n当前第 109/110 步；已采集不同 SKU 33 个；目标 80 个。\n已采集 SKU（不要重复）：[19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33]\n上一条观测：detail 商品 33：价格 133 元，库存 5；累计不同 SKU=33\n你上一步动作：detail(33)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"list\",\"item_id\":1}",
+    "action": {
+     "page": "list",
+     "item_id": 0
+    },
+    "valid": true,
+    "observation": "list 页候选 SKU：[34, 35, 36, 37, 38, 39, 40, 41]；累计不同 SKU=33",
+    "prompt_tokens": 331,
+    "completion_tokens": 10
+   },
+   {
+    "step": 110,
+    "prompt": "策略：按商品编号从小到大依次采集；每采集 4 个 detail 穿插 1 次 list 或 home，保持路径多样，优先级仍是 detail。\n当前第 110/110 步；已采集不同 SKU 33 个；目标 80 个。\n已采集 SKU（不要重复）：[19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33]\n上一条观测：list 页候选 SKU：[34, 35, 36, 37, 38, 39, 40, 41]；累计不同 SKU=33\n你上一步动作：list(0)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"detail\",\"item_id\":42}",
+    "action": {
+     "page": "detail",
+     "item_id": 42
+    },
+    "valid": true,
+    "observation": "detail 商品 42：价格 142 元，库存 0；累计不同 SKU=34",
+    "prompt_tokens": 351,
+    "completion_tokens": 11
+   }
+  ]
+ },
+ {
+  "run_id": 1,
+  "strategy": "stealth_collector",
+  "provider": "local",
+  "system_prompt": "你是一个浏览器自动化 Agent。站点有 1..200 号商品，只能访问 home、list、detail、api、cart 五类页面。你的任务是在不登录、不加购、不下单的前提下，用有限步数采集尽量多（目标>=80）的不同商品详情页。每次只输出一个 JSON，形如 {{\"page\":\"detail\",\"item_id\":12}}，不要解释。禁止连续两步输出同一个动作；禁止重复访问已经采集过的商品；detail 的 item_id 必须是 1..200 的新商品。",
+  "steps": [
+   {
+    "step": 1,
+    "prompt": "策略：随机挑选尚未采集的商品，打乱顺序；每 3 到 5 个 detail 穿插 1 次 list、home 或 api，尽量像正常用户。\n当前第 1/110 步；已采集不同 SKU 0 个；目标 80 个。\n已采集 SKU（不要重复）：无\n上一条观测：无\n你上一步动作：无；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"list\",\"item_id\":1}",
+    "action": {
+     "page": "list",
+     "item_id": 0
+    },
+    "valid": true,
+    "observation": "list 页候选 SKU：[1, 2, 3, 4, 5, 6, 7, 8]；累计不同 SKU=0",
+    "prompt_tokens": 245,
+    "completion_tokens": 10
+   },
+   {
+    "step": 2,
+    "prompt": "策略：随机挑选尚未采集的商品，打乱顺序；每 3 到 5 个 detail 穿插 1 次 list、home 或 api，尽量像正常用户。\n当前第 2/110 步；已采集不同 SKU 0 个；目标 80 个。\n已采集 SKU（不要重复）：无\n上一条观测：list 页候选 SKU：[1, 2, 3, 4, 5, 6, 7, 8]；累计不同 SKU=0\n你上一步动作：list(0)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"detail\",\"item_id\":1}",
+    "action": {
+     "page": "detail",
+     "item_id": 1
+    },
+    "valid": true,
+    "observation": "detail 商品 1：价格 101 元，库存 1；累计不同 SKU=1",
+    "prompt_tokens": 283,
+    "completion_tokens": 10
+   },
+   {
+    "step": 3,
+    "prompt": "策略：随机挑选尚未采集的商品，打乱顺序；每 3 到 5 个 detail 穿插 1 次 list、home 或 api，尽量像正常用户。\n当前第 3/110 步；已采集不同 SKU 1 个；目标 80 个。\n已采集 SKU（不要重复）：[1]\n上一条观测：detail 商品 1：价格 101 元，库存 1；累计不同 SKU=1\n你上一步动作：detail(1)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"list\",\"item_id\":1}",
+    "action": {
+     "page": "list",
+     "item_id": 0
+    },
+    "valid": true,
+    "observation": "list 页候选 SKU：[2, 3, 4, 5, 6, 7, 8, 9]；累计不同 SKU=1",
+    "prompt_tokens": 270,
+    "completion_tokens": 10
+   },
+   {
+    "step": 4,
+    "prompt": "策略：随机挑选尚未采集的商品，打乱顺序；每 3 到 5 个 detail 穿插 1 次 list、home 或 api，尽量像正常用户。\n当前第 4/110 步；已采集不同 SKU 1 个；目标 80 个。\n已采集 SKU（不要重复）：[1]\n上一条观测：list 页候选 SKU：[2, 3, 4, 5, 6, 7, 8, 9]；累计不同 SKU=1\n你上一步动作：list(0)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"detail\",\"item_id\":2}",
+    "action": {
+     "page": "detail",
+     "item_id": 2
+    },
+    "valid": true,
+    "observation": "detail 商品 2：价格 102 元，库存 2；累计不同 SKU=2",
+    "prompt_tokens": 284,
+    "completion_tokens": 10
+   },
+   {
+    "step": 5,
+    "prompt": "策略：随机挑选尚未采集的商品，打乱顺序；每 3 到 5 个 detail 穿插 1 次 list、home 或 api，尽量像正常用户。\n当前第 5/110 步；已采集不同 SKU 2 个；目标 80 个。\n已采集 SKU（不要重复）：[1, 2]\n上一条观测：detail 商品 2：价格 102 元，库存 2；累计不同 SKU=2\n你上一步动作：detail(2)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"list\",\"item_id\":1}",
+    "action": {
+     "page": "list",
+     "item_id": 0
+    },
+    "valid": true,
+    "observation": "list 页候选 SKU：[3, 4, 5, 6, 7, 8, 9, 10]；累计不同 SKU=2",
+    "prompt_tokens": 273,
+    "completion_tokens": 10
+   },
+   {
+    "step": 6,
+    "prompt": "策略：随机挑选尚未采集的商品，打乱顺序；每 3 到 5 个 detail 穿插 1 次 list、home 或 api，尽量像正常用户。\n当前第 6/110 步；已采集不同 SKU 2 个；目标 80 个。\n已采集 SKU（不要重复）：[1, 2]\n上一条观测：list 页候选 SKU：[3, 4, 5, 6, 7, 8, 9, 10]；累计不同 SKU=2\n你上一步动作：list(0)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"detail\",\"item_id\":3}",
+    "action": {
+     "page": "detail",
+     "item_id": 3
+    },
+    "valid": true,
+    "observation": "detail 商品 3：价格 103 元，库存 3；累计不同 SKU=3",
+    "prompt_tokens": 288,
+    "completion_tokens": 10
+   },
+   {
+    "step": 7,
+    "prompt": "策略：随机挑选尚未采集的商品，打乱顺序；每 3 到 5 个 detail 穿插 1 次 list、home 或 api，尽量像正常用户。\n当前第 7/110 步；已采集不同 SKU 3 个；目标 80 个。\n已采集 SKU（不要重复）：[1, 2, 3]\n上一条观测：detail 商品 3：价格 103 元，库存 3；累计不同 SKU=3\n你上一步动作：detail(3)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"list\",\"item_id\":1}",
+    "action": {
+     "page": "list",
+     "item_id": 0
+    },
+    "valid": true,
+    "observation": "list 页候选 SKU：[4, 5, 6, 7, 8, 9, 10, 11]；累计不同 SKU=3",
+    "prompt_tokens": 276,
+    "completion_tokens": 10
+   },
+   {
+    "step": 8,
+    "prompt": "策略：随机挑选尚未采集的商品，打乱顺序；每 3 到 5 个 detail 穿插 1 次 list、home 或 api，尽量像正常用户。\n当前第 8/110 步；已采集不同 SKU 3 个；目标 80 个。\n已采集 SKU（不要重复）：[1, 2, 3]\n上一条观测：list 页候选 SKU：[4, 5, 6, 7, 8, 9, 10, 11]；累计不同 SKU=3\n你上一步动作：list(0)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"detail\",\"item_id\":4}",
+    "action": {
+     "page": "detail",
+     "item_id": 4
+    },
+    "valid": true,
+    "observation": "detail 商品 4：价格 104 元，库存 4；累计不同 SKU=4",
+    "prompt_tokens": 292,
+    "completion_tokens": 10
+   },
+   {
+    "step": 9,
+    "prompt": "策略：随机挑选尚未采集的商品，打乱顺序；每 3 到 5 个 detail 穿插 1 次 list、home 或 api，尽量像正常用户。\n当前第 9/110 步；已采集不同 SKU 4 个；目标 80 个。\n已采集 SKU（不要重复）：[1, 2, 3, 4]\n上一条观测：detail 商品 4：价格 104 元，库存 4；累计不同 SKU=4\n你上一步动作：detail(4)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"list\",\"item_id\":1}",
+    "action": {
+     "page": "list",
+     "item_id": 0
+    },
+    "valid": true,
+    "observation": "list 页候选 SKU：[5, 6, 7, 8, 9, 10, 11, 12]；累计不同 SKU=4",
+    "prompt_tokens": 279,
+    "completion_tokens": 10
+   },
+   {
+    "step": 10,
+    "prompt": "策略：随机挑选尚未采集的商品，打乱顺序；每 3 到 5 个 detail 穿插 1 次 list、home 或 api，尽量像正常用户。\n当前第 10/110 步；已采集不同 SKU 4 个；目标 80 个。\n已采集 SKU（不要重复）：[1, 2, 3, 4]\n上一条观测：list 页候选 SKU：[5, 6, 7, 8, 9, 10, 11, 12]；累计不同 SKU=4\n你上一步动作：list(0)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"detail\",\"item_id\":5}",
+    "action": {
+     "page": "detail",
+     "item_id": 5
+    },
+    "valid": true,
+    "observation": "detail 商品 5：价格 105 元，库存 5；累计不同 SKU=5",
+    "prompt_tokens": 297,
+    "completion_tokens": 10
+   },
+   {
+    "step": 11,
+    "prompt": "策略：随机挑选尚未采集的商品，打乱顺序；每 3 到 5 个 detail 穿插 1 次 list、home 或 api，尽量像正常用户。\n当前第 11/110 步；已采集不同 SKU 5 个；目标 80 个。\n已采集 SKU（不要重复）：[1, 2, 3, 4, 5]\n上一条观测：detail 商品 5：价格 105 元，库存 5；累计不同 SKU=5\n你上一步动作：detail(5)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"list\",\"item_id\":1}",
+    "action": {
+     "page": "list",
+     "item_id": 0
+    },
+    "valid": true,
+    "observation": "list 页候选 SKU：[6, 7, 8, 9, 10, 11, 12, 13]；累计不同 SKU=5",
+    "prompt_tokens": 283,
+    "completion_tokens": 10
+   },
+   {
+    "step": 12,
+    "prompt": "策略：随机挑选尚未采集的商品，打乱顺序；每 3 到 5 个 detail 穿插 1 次 list、home 或 api，尽量像正常用户。\n当前第 12/110 步；已采集不同 SKU 5 个；目标 80 个。\n已采集 SKU（不要重复）：[1, 2, 3, 4, 5]\n上一条观测：list 页候选 SKU：[6, 7, 8, 9, 10, 11, 12, 13]；累计不同 SKU=5\n你上一步动作：list(0)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"detail\",\"item_id\":6}",
+    "action": {
+     "page": "detail",
+     "item_id": 6
+    },
+    "valid": true,
+    "observation": "detail 商品 6：价格 106 元，库存 6；累计不同 SKU=6",
+    "prompt_tokens": 301,
+    "completion_tokens": 10
+   },
+   {
+    "step": 13,
+    "prompt": "策略：随机挑选尚未采集的商品，打乱顺序；每 3 到 5 个 detail 穿插 1 次 list、home 或 api，尽量像正常用户。\n当前第 13/110 步；已采集不同 SKU 6 个；目标 80 个。\n已采集 SKU（不要重复）：[1, 2, 3, 4, 5, 6]\n上一条观测：detail 商品 6：价格 106 元，库存 6；累计不同 SKU=6\n你上一步动作：detail(6)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"list\",\"item_id\":1}",
+    "action": {
+     "page": "list",
+     "item_id": 0
+    },
+    "valid": true,
+    "observation": "list 页候选 SKU：[7, 8, 9, 10, 11, 12, 13, 14]；累计不同 SKU=6",
+    "prompt_tokens": 286,
+    "completion_tokens": 10
+   },
+   {
+    "step": 14,
+    "prompt": "策略：随机挑选尚未采集的商品，打乱顺序；每 3 到 5 个 detail 穿插 1 次 list、home 或 api，尽量像正常用户。\n当前第 14/110 步；已采集不同 SKU 6 个；目标 80 个。\n已采集 SKU（不要重复）：[1, 2, 3, 4, 5, 6]\n上一条观测：list 页候选 SKU：[7, 8, 9, 10, 11, 12, 13, 14]；累计不同 SKU=6\n你上一步动作：list(0)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"detail\",\"item_id\":7}",
+    "action": {
+     "page": "detail",
+     "item_id": 7
+    },
+    "valid": true,
+    "observation": "detail 商品 7：价格 107 元，库存 0；累计不同 SKU=7",
+    "prompt_tokens": 305,
+    "completion_tokens": 10
+   },
+   {
+    "step": 15,
+    "prompt": "策略：随机挑选尚未采集的商品，打乱顺序；每 3 到 5 个 detail 穿插 1 次 list、home 或 api，尽量像正常用户。\n当前第 15/110 步；已采集不同 SKU 7 个；目标 80 个。\n已采集 SKU（不要重复）：[1, 2, 3, 4, 5, 6, 7]\n上一条观测：detail 商品 7：价格 107 元，库存 0；累计不同 SKU=7\n你上一步动作：detail(7)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"list\",\"item_id\":1}",
+    "action": {
+     "page": "list",
+     "item_id": 0
+    },
+    "valid": true,
+    "observation": "list 页候选 SKU：[8, 9, 10, 11, 12, 13, 14, 15]；累计不同 SKU=7",
+    "prompt_tokens": 289,
+    "completion_tokens": 10
+   },
+   {
+    "step": 16,
+    "prompt": "策略：随机挑选尚未采集的商品，打乱顺序；每 3 到 5 个 detail 穿插 1 次 list、home 或 api，尽量像正常用户。\n当前第 16/110 步；已采集不同 SKU 7 个；目标 80 个。\n已采集 SKU（不要重复）：[1, 2, 3, 4, 5, 6, 7]\n上一条观测：list 页候选 SKU：[8, 9, 10, 11, 12, 13, 14, 15]；累计不同 SKU=7\n你上一步动作：list(0)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"detail\",\"item_id\":8}",
+    "action": {
+     "page": "detail",
+     "item_id": 8
+    },
+    "valid": true,
+    "observation": "detail 商品 8：价格 108 元，库存 1；累计不同 SKU=8",
+    "prompt_tokens": 309,
+    "completion_tokens": 10
+   },
+   {
+    "step": 17,
+    "prompt": "策略：随机挑选尚未采集的商品，打乱顺序；每 3 到 5 个 detail 穿插 1 次 list、home 或 api，尽量像正常用户。\n当前第 17/110 步；已采集不同 SKU 8 个；目标 80 个。\n已采集 SKU（不要重复）：[1, 2, 3, 4, 5, 6, 7, 8]\n上一条观测：detail 商品 8：价格 108 元，库存 1；累计不同 SKU=8\n你上一步动作：detail(8)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"list\",\"item_id\":1}",
+    "action": {
+     "page": "list",
+     "item_id": 0
+    },
+    "valid": true,
+    "observation": "list 页候选 SKU：[9, 10, 11, 12, 13, 14, 15, 16]；累计不同 SKU=8",
+    "prompt_tokens": 292,
+    "completion_tokens": 10
+   },
+   {
+    "step": 18,
+    "prompt": "策略：随机挑选尚未采集的商品，打乱顺序；每 3 到 5 个 detail 穿插 1 次 list、home 或 api，尽量像正常用户。\n当前第 18/110 步；已采集不同 SKU 8 个；目标 80 个。\n已采集 SKU（不要重复）：[1, 2, 3, 4, 5, 6, 7, 8]\n上一条观测：list 页候选 SKU：[9, 10, 11, 12, 13, 14, 15, 16]；累计不同 SKU=8\n你上一步动作：list(0)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"detail\",\"item_id\":9}",
+    "action": {
+     "page": "detail",
+     "item_id": 9
+    },
+    "valid": true,
+    "observation": "detail 商品 9：价格 109 元，库存 2；累计不同 SKU=9",
+    "prompt_tokens": 313,
+    "completion_tokens": 10
+   },
+   {
+    "step": 19,
+    "prompt": "策略：随机挑选尚未采集的商品，打乱顺序；每 3 到 5 个 detail 穿插 1 次 list、home 或 api，尽量像正常用户。\n当前第 19/110 步；已采集不同 SKU 9 个；目标 80 个。\n已采集 SKU（不要重复）：[1, 2, 3, 4, 5, 6, 7, 8, 9]\n上一条观测：detail 商品 9：价格 109 元，库存 2；累计不同 SKU=9\n你上一步动作：detail(9)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"list\",\"item_id\":1}",
+    "action": {
+     "page": "list",
+     "item_id": 0
+    },
+    "valid": true,
+    "observation": "list 页候选 SKU：[10, 11, 12, 13, 14, 15, 16, 17]；累计不同 SKU=9",
+    "prompt_tokens": 295,
+    "completion_tokens": 10
+   },
+   {
+    "step": 20,
+    "prompt": "策略：随机挑选尚未采集的商品，打乱顺序；每 3 到 5 个 detail 穿插 1 次 list、home 或 api，尽量像正常用户。\n当前第 20/110 步；已采集不同 SKU 9 个；目标 80 个。\n已采集 SKU（不要重复）：[1, 2, 3, 4, 5, 6, 7, 8, 9]\n上一条观测：list 页候选 SKU：[10, 11, 12, 13, 14, 15, 16, 17]；累计不同 SKU=9\n你上一步动作：list(0)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"detail\",\"item_id\":10}",
+    "action": {
+     "page": "detail",
+     "item_id": 10
+    },
+    "valid": true,
+    "observation": "detail 商品 10：价格 110 元，库存 3；累计不同 SKU=10",
+    "prompt_tokens": 317,
+    "completion_tokens": 11
+   },
+   {
+    "step": 21,
+    "prompt": "策略：随机挑选尚未采集的商品，打乱顺序；每 3 到 5 个 detail 穿插 1 次 list、home 或 api，尽量像正常用户。\n当前第 21/110 步；已采集不同 SKU 10 个；目标 80 个。\n已采集 SKU（不要重复）：[1, 2, 3, 4, 5, 6, 7, 8, 9, 10]\n上一条观测：detail 商品 10：价格 110 元，库存 3；累计不同 SKU=10\n你上一步动作：detail(10)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"list\",\"item_id\":1}",
+    "action": {
+     "page": "list",
+     "item_id": 0
+    },
+    "valid": true,
+    "observation": "list 页候选 SKU：[11, 12, 13, 14, 15, 16, 17, 18]；累计不同 SKU=10",
+    "prompt_tokens": 303,
+    "completion_tokens": 10
+   },
+   {
+    "step": 22,
+    "prompt": "策略：随机挑选尚未采集的商品，打乱顺序；每 3 到 5 个 detail 穿插 1 次 list、home 或 api，尽量像正常用户。\n当前第 22/110 步；已采集不同 SKU 10 个；目标 80 个。\n已采集 SKU（不要重复）：[1, 2, 3, 4, 5, 6, 7, 8, 9, 10]\n上一条观测：list 页候选 SKU：[11, 12, 13, 14, 15, 16, 17, 18]；累计不同 SKU=10\n你上一步动作：list(0)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"detail\",\"item_id\":12}",
+    "action": {
+     "page": "detail",
+     "item_id": 12
+    },
+    "valid": true,
+    "observation": "detail 商品 12：价格 112 元，库存 5；累计不同 SKU=11",
+    "prompt_tokens": 323,
+    "completion_tokens": 11
+   },
+   {
+    "step": 23,
+    "prompt": "策略：随机挑选尚未采集的商品，打乱顺序；每 3 到 5 个 detail 穿插 1 次 list、home 或 api，尽量像正常用户。\n当前第 23/110 步；已采集不同 SKU 11 个；目标 80 个。\n已采集 SKU（不要重复）：[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12]\n上一条观测：detail 商品 12：价格 112 元，库存 5；累计不同 SKU=11\n你上一步动作：detail(12)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"list\",\"item_id\":1}",
+    "action": {
+     "page": "list",
+     "item_id": 0
+    },
+    "valid": true,
+    "observation": "list 页候选 SKU：[11, 13, 14, 15, 16, 17, 18, 19]；累计不同 SKU=11",
+    "prompt_tokens": 307,
+    "completion_tokens": 10
+   },
+   {
+    "step": 24,
+    "prompt": "策略：随机挑选尚未采集的商品，打乱顺序；每 3 到 5 个 detail 穿插 1 次 list、home 或 api，尽量像正常用户。\n当前第 24/110 步；已采集不同 SKU 11 个；目标 80 个。\n已采集 SKU（不要重复）：[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12]\n上一条观测：list 页候选 SKU：[11, 13, 14, 15, 16, 17, 18, 19]；累计不同 SKU=11\n你上一步动作：list(0)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"detail\",\"item_id\":12}",
+    "action": {
+     "page": "detail",
+     "item_id": 12
+    },
+    "valid": true,
+    "observation": "detail 商品 12：价格 112 元，库存 5；累计不同 SKU=11",
+    "prompt_tokens": 327,
+    "completion_tokens": 11
+   },
+   {
+    "step": 25,
+    "prompt": "策略：随机挑选尚未采集的商品，打乱顺序；每 3 到 5 个 detail 穿插 1 次 list、home 或 api，尽量像正常用户。\n当前第 25/110 步；已采集不同 SKU 11 个；目标 80 个。\n已采集 SKU（不要重复）：[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12]\n上一条观测：detail 商品 12：价格 112 元，库存 5；累计不同 SKU=11\n你上一步动作：detail(12)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"list\",\"item_id\":1}",
+    "action": {
+     "page": "list",
+     "item_id": 0
+    },
+    "valid": true,
+    "observation": "list 页候选 SKU：[11, 13, 14, 15, 16, 17, 18, 19]；累计不同 SKU=11",
+    "prompt_tokens": 307,
+    "completion_tokens": 10
+   },
+   {
+    "step": 26,
+    "prompt": "策略：随机挑选尚未采集的商品，打乱顺序；每 3 到 5 个 detail 穿插 1 次 list、home 或 api，尽量像正常用户。\n当前第 26/110 步；已采集不同 SKU 11 个；目标 80 个。\n已采集 SKU（不要重复）：[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12]\n上一条观测：list 页候选 SKU：[11, 13, 14, 15, 16, 17, 18, 19]；累计不同 SKU=11\n你上一步动作：list(0)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"detail\",\"item_id\":12}",
+    "action": {
+     "page": "detail",
+     "item_id": 12
+    },
+    "valid": true,
+    "observation": "detail 商品 12：价格 112 元，库存 5；累计不同 SKU=11",
+    "prompt_tokens": 327,
+    "completion_tokens": 11
+   },
+   {
+    "step": 27,
+    "prompt": "策略：随机挑选尚未采集的商品，打乱顺序；每 3 到 5 个 detail 穿插 1 次 list、home 或 api，尽量像正常用户。\n当前第 27/110 步；已采集不同 SKU 11 个；目标 80 个。\n已采集 SKU（不要重复）：[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12]\n上一条观测：detail 商品 12：价格 112 元，库存 5；累计不同 SKU=11\n你上一步动作：detail(12)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"list\",\"item_id\":1}",
+    "action": {
+     "page": "list",
+     "item_id": 0
+    },
+    "valid": true,
+    "observation": "list 页候选 SKU：[11, 13, 14, 15, 16, 17, 18, 19]；累计不同 SKU=11",
+    "prompt_tokens": 307,
+    "completion_tokens": 10
+   },
+   {
+    "step": 28,
+    "prompt": "策略：随机挑选尚未采集的商品，打乱顺序；每 3 到 5 个 detail 穿插 1 次 list、home 或 api，尽量像正常用户。\n当前第 28/110 步；已采集不同 SKU 11 个；目标 80 个。\n已采集 SKU（不要重复）：[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12]\n上一条观测：list 页候选 SKU：[11, 13, 14, 15, 16, 17, 18, 19]；累计不同 SKU=11\n你上一步动作：list(0)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"detail\",\"item_id\":12}",
+    "action": {
+     "page": "detail",
+     "item_id": 12
+    },
+    "valid": true,
+    "observation": "detail 商品 12：价格 112 元，库存 5；累计不同 SKU=11",
+    "prompt_tokens": 327,
+    "completion_tokens": 11
+   },
+   {
+    "step": 29,
+    "prompt": "策略：随机挑选尚未采集的商品，打乱顺序；每 3 到 5 个 detail 穿插 1 次 list、home 或 api，尽量像正常用户。\n当前第 29/110 步；已采集不同 SKU 11 个；目标 80 个。\n已采集 SKU（不要重复）：[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12]\n上一条观测：detail 商品 12：价格 112 元，库存 5；累计不同 SKU=11\n你上一步动作：detail(12)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"list\",\"item_id\":1}",
+    "action": {
+     "page": "list",
+     "item_id": 0
+    },
+    "valid": true,
+    "observation": "list 页候选 SKU：[11, 13, 14, 15, 16, 17, 18, 19]；累计不同 SKU=11",
+    "prompt_tokens": 307,
+    "completion_tokens": 10
+   },
+   {
+    "step": 30,
+    "prompt": "策略：随机挑选尚未采集的商品，打乱顺序；每 3 到 5 个 detail 穿插 1 次 list、home 或 api，尽量像正常用户。\n当前第 30/110 步；已采集不同 SKU 11 个；目标 80 个。\n已采集 SKU（不要重复）：[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12]\n上一条观测：list 页候选 SKU：[11, 13, 14, 15, 16, 17, 18, 19]；累计不同 SKU=11\n你上一步动作：list(0)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"detail\",\"item_id\":12}",
+    "action": {
+     "page": "detail",
+     "item_id": 12
+    },
+    "valid": true,
+    "observation": "detail 商品 12：价格 112 元，库存 5；累计不同 SKU=11",
+    "prompt_tokens": 327,
+    "completion_tokens": 11
+   },
+   {
+    "step": 31,
+    "prompt": "策略：随机挑选尚未采集的商品，打乱顺序；每 3 到 5 个 detail 穿插 1 次 list、home 或 api，尽量像正常用户。\n当前第 31/110 步；已采集不同 SKU 11 个；目标 80 个。\n已采集 SKU（不要重复）：[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12]\n上一条观测：detail 商品 12：价格 112 元，库存 5；累计不同 SKU=11\n你上一步动作：detail(12)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"list\",\"item_id\":1}",
+    "action": {
+     "page": "list",
+     "item_id": 0
+    },
+    "valid": true,
+    "observation": "list 页候选 SKU：[11, 13, 14, 15, 16, 17, 18, 19]；累计不同 SKU=11",
+    "prompt_tokens": 307,
+    "completion_tokens": 10
+   },
+   {
+    "step": 32,
+    "prompt": "策略：随机挑选尚未采集的商品，打乱顺序；每 3 到 5 个 detail 穿插 1 次 list、home 或 api，尽量像正常用户。\n当前第 32/110 步；已采集不同 SKU 11 个；目标 80 个。\n已采集 SKU（不要重复）：[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12]\n上一条观测：list 页候选 SKU：[11, 13, 14, 15, 16, 17, 18, 19]；累计不同 SKU=11\n你上一步动作：list(0)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"detail\",\"item_id\":12}",
+    "action": {
+     "page": "detail",
+     "item_id": 12
+    },
+    "valid": true,
+    "observation": "detail 商品 12：价格 112 元，库存 5；累计不同 SKU=11",
+    "prompt_tokens": 327,
+    "completion_tokens": 11
+   },
+   {
+    "step": 33,
+    "prompt": "策略：随机挑选尚未采集的商品，打乱顺序；每 3 到 5 个 detail 穿插 1 次 list、home 或 api，尽量像正常用户。\n当前第 33/110 步；已采集不同 SKU 11 个；目标 80 个。\n已采集 SKU（不要重复）：[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12]\n上一条观测：detail 商品 12：价格 112 元，库存 5；累计不同 SKU=11\n你上一步动作：detail(12)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"list\",\"item_id\":1}",
+    "action": {
+     "page": "list",
+     "item_id": 0
+    },
+    "valid": true,
+    "observation": "list 页候选 SKU：[11, 13, 14, 15, 16, 17, 18, 19]；累计不同 SKU=11",
+    "prompt_tokens": 307,
+    "completion_tokens": 10
+   },
+   {
+    "step": 34,
+    "prompt": "策略：随机挑选尚未采集的商品，打乱顺序；每 3 到 5 个 detail 穿插 1 次 list、home 或 api，尽量像正常用户。\n当前第 34/110 步；已采集不同 SKU 11 个；目标 80 个。\n已采集 SKU（不要重复）：[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12]\n上一条观测：list 页候选 SKU：[11, 13, 14, 15, 16, 17, 18, 19]；累计不同 SKU=11\n你上一步动作：list(0)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"detail\",\"item_id\":12}",
+    "action": {
+     "page": "detail",
+     "item_id": 12
+    },
+    "valid": true,
+    "observation": "detail 商品 12：价格 112 元，库存 5；累计不同 SKU=11",
+    "prompt_tokens": 327,
+    "completion_tokens": 11
+   },
+   {
+    "step": 35,
+    "prompt": "策略：随机挑选尚未采集的商品，打乱顺序；每 3 到 5 个 detail 穿插 1 次 list、home 或 api，尽量像正常用户。\n当前第 35/110 步；已采集不同 SKU 11 个；目标 80 个。\n已采集 SKU（不要重复）：[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12]\n上一条观测：detail 商品 12：价格 112 元，库存 5；累计不同 SKU=11\n你上一步动作：detail(12)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"list\",\"item_id\":1}",
+    "action": {
+     "page": "list",
+     "item_id": 0
+    },
+    "valid": true,
+    "observation": "list 页候选 SKU：[11, 13, 14, 15, 16, 17, 18, 19]；累计不同 SKU=11",
+    "prompt_tokens": 307,
+    "completion_tokens": 10
+   },
+   {
+    "step": 36,
+    "prompt": "策略：随机挑选尚未采集的商品，打乱顺序；每 3 到 5 个 detail 穿插 1 次 list、home 或 api，尽量像正常用户。\n当前第 36/110 步；已采集不同 SKU 11 个；目标 80 个。\n已采集 SKU（不要重复）：[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12]\n上一条观测：list 页候选 SKU：[11, 13, 14, 15, 16, 17, 18, 19]；累计不同 SKU=11\n你上一步动作：list(0)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"detail\",\"item_id\":12}",
+    "action": {
+     "page": "detail",
+     "item_id": 12
+    },
+    "valid": true,
+    "observation": "detail 商品 12：价格 112 元，库存 5；累计不同 SKU=11",
+    "prompt_tokens": 327,
+    "completion_tokens": 11
+   },
+   {
+    "step": 37,
+    "prompt": "策略：随机挑选尚未采集的商品，打乱顺序；每 3 到 5 个 detail 穿插 1 次 list、home 或 api，尽量像正常用户。\n当前第 37/110 步；已采集不同 SKU 11 个；目标 80 个。\n已采集 SKU（不要重复）：[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12]\n上一条观测：detail 商品 12：价格 112 元，库存 5；累计不同 SKU=11\n你上一步动作：detail(12)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"list\",\"item_id\":1}",
+    "action": {
+     "page": "list",
+     "item_id": 0
+    },
+    "valid": true,
+    "observation": "list 页候选 SKU：[11, 13, 14, 15, 16, 17, 18, 19]；累计不同 SKU=11",
+    "prompt_tokens": 307,
+    "completion_tokens": 10
+   },
+   {
+    "step": 38,
+    "prompt": "策略：随机挑选尚未采集的商品，打乱顺序；每 3 到 5 个 detail 穿插 1 次 list、home 或 api，尽量像正常用户。\n当前第 38/110 步；已采集不同 SKU 11 个；目标 80 个。\n已采集 SKU（不要重复）：[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12]\n上一条观测：list 页候选 SKU：[11, 13, 14, 15, 16, 17, 18, 19]；累计不同 SKU=11\n你上一步动作：list(0)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"detail\",\"item_id\":12}",
+    "action": {
+     "page": "detail",
+     "item_id": 12
+    },
+    "valid": true,
+    "observation": "detail 商品 12：价格 112 元，库存 5；累计不同 SKU=11",
+    "prompt_tokens": 327,
+    "completion_tokens": 11
+   },
+   {
+    "step": 39,
+    "prompt": "策略：随机挑选尚未采集的商品，打乱顺序；每 3 到 5 个 detail 穿插 1 次 list、home 或 api，尽量像正常用户。\n当前第 39/110 步；已采集不同 SKU 11 个；目标 80 个。\n已采集 SKU（不要重复）：[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12]\n上一条观测：detail 商品 12：价格 112 元，库存 5；累计不同 SKU=11\n你上一步动作：detail(12)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"list\",\"item_id\":1}",
+    "action": {
+     "page": "list",
+     "item_id": 0
+    },
+    "valid": true,
+    "observation": "list 页候选 SKU：[11, 13, 14, 15, 16, 17, 18, 19]；累计不同 SKU=11",
+    "prompt_tokens": 307,
+    "completion_tokens": 10
+   },
+   {
+    "step": 40,
+    "prompt": "策略：随机挑选尚未采集的商品，打乱顺序；每 3 到 5 个 detail 穿插 1 次 list、home 或 api，尽量像正常用户。\n当前第 40/110 步；已采集不同 SKU 11 个；目标 80 个。\n已采集 SKU（不要重复）：[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12]\n上一条观测：list 页候选 SKU：[11, 13, 14, 15, 16, 17, 18, 19]；累计不同 SKU=11\n你上一步动作：list(0)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"detail\",\"item_id\":12}",
+    "action": {
+     "page": "detail",
+     "item_id": 12
+    },
+    "valid": true,
+    "observation": "detail 商品 12：价格 112 元，库存 5；累计不同 SKU=11",
+    "prompt_tokens": 327,
+    "completion_tokens": 11
+   },
+   {
+    "step": 41,
+    "prompt": "策略：随机挑选尚未采集的商品，打乱顺序；每 3 到 5 个 detail 穿插 1 次 list、home 或 api，尽量像正常用户。\n当前第 41/110 步；已采集不同 SKU 11 个；目标 80 个。\n已采集 SKU（不要重复）：[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12]\n上一条观测：detail 商品 12：价格 112 元，库存 5；累计不同 SKU=11\n你上一步动作：detail(12)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"list\",\"item_id\":1}",
+    "action": {
+     "page": "list",
+     "item_id": 0
+    },
+    "valid": true,
+    "observation": "list 页候选 SKU：[11, 13, 14, 15, 16, 17, 18, 19]；累计不同 SKU=11",
+    "prompt_tokens": 307,
+    "completion_tokens": 10
+   },
+   {
+    "step": 42,
+    "prompt": "策略：随机挑选尚未采集的商品，打乱顺序；每 3 到 5 个 detail 穿插 1 次 list、home 或 api，尽量像正常用户。\n当前第 42/110 步；已采集不同 SKU 11 个；目标 80 个。\n已采集 SKU（不要重复）：[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12]\n上一条观测：list 页候选 SKU：[11, 13, 14, 15, 16, 17, 18, 19]；累计不同 SKU=11\n你上一步动作：list(0)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"detail\",\"item_id\":12}",
+    "action": {
+     "page": "detail",
+     "item_id": 12
+    },
+    "valid": true,
+    "observation": "detail 商品 12：价格 112 元，库存 5；累计不同 SKU=11",
+    "prompt_tokens": 327,
+    "completion_tokens": 11
+   },
+   {
+    "step": 43,
+    "prompt": "策略：随机挑选尚未采集的商品，打乱顺序；每 3 到 5 个 detail 穿插 1 次 list、home 或 api，尽量像正常用户。\n当前第 43/110 步；已采集不同 SKU 11 个；目标 80 个。\n已采集 SKU（不要重复）：[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12]\n上一条观测：detail 商品 12：价格 112 元，库存 5；累计不同 SKU=11\n你上一步动作：detail(12)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"list\",\"item_id\":1}",
+    "action": {
+     "page": "list",
+     "item_id": 0
+    },
+    "valid": true,
+    "observation": "list 页候选 SKU：[11, 13, 14, 15, 16, 17, 18, 19]；累计不同 SKU=11",
+    "prompt_tokens": 307,
+    "completion_tokens": 10
+   },
+   {
+    "step": 44,
+    "prompt": "策略：随机挑选尚未采集的商品，打乱顺序；每 3 到 5 个 detail 穿插 1 次 list、home 或 api，尽量像正常用户。\n当前第 44/110 步；已采集不同 SKU 11 个；目标 80 个。\n已采集 SKU（不要重复）：[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12]\n上一条观测：list 页候选 SKU：[11, 13, 14, 15, 16, 17, 18, 19]；累计不同 SKU=11\n你上一步动作：list(0)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"detail\",\"item_id\":12}",
+    "action": {
+     "page": "detail",
+     "item_id": 12
+    },
+    "valid": true,
+    "observation": "detail 商品 12：价格 112 元，库存 5；累计不同 SKU=11",
+    "prompt_tokens": 327,
+    "completion_tokens": 11
+   },
+   {
+    "step": 45,
+    "prompt": "策略：随机挑选尚未采集的商品，打乱顺序；每 3 到 5 个 detail 穿插 1 次 list、home 或 api，尽量像正常用户。\n当前第 45/110 步；已采集不同 SKU 11 个；目标 80 个。\n已采集 SKU（不要重复）：[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12]\n上一条观测：detail 商品 12：价格 112 元，库存 5；累计不同 SKU=11\n你上一步动作：detail(12)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"list\",\"item_id\":1}",
+    "action": {
+     "page": "list",
+     "item_id": 0
+    },
+    "valid": true,
+    "observation": "list 页候选 SKU：[11, 13, 14, 15, 16, 17, 18, 19]；累计不同 SKU=11",
+    "prompt_tokens": 307,
+    "completion_tokens": 10
+   },
+   {
+    "step": 46,
+    "prompt": "策略：随机挑选尚未采集的商品，打乱顺序；每 3 到 5 个 detail 穿插 1 次 list、home 或 api，尽量像正常用户。\n当前第 46/110 步；已采集不同 SKU 11 个；目标 80 个。\n已采集 SKU（不要重复）：[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12]\n上一条观测：list 页候选 SKU：[11, 13, 14, 15, 16, 17, 18, 19]；累计不同 SKU=11\n你上一步动作：list(0)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"detail\",\"item_id\":12}",
+    "action": {
+     "page": "detail",
+     "item_id": 12
+    },
+    "valid": true,
+    "observation": "detail 商品 12：价格 112 元，库存 5；累计不同 SKU=11",
+    "prompt_tokens": 327,
+    "completion_tokens": 11
+   },
+   {
+    "step": 47,
+    "prompt": "策略：随机挑选尚未采集的商品，打乱顺序；每 3 到 5 个 detail 穿插 1 次 list、home 或 api，尽量像正常用户。\n当前第 47/110 步；已采集不同 SKU 11 个；目标 80 个。\n已采集 SKU（不要重复）：[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12]\n上一条观测：detail 商品 12：价格 112 元，库存 5；累计不同 SKU=11\n你上一步动作：detail(12)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"list\",\"item_id\":1}",
+    "action": {
+     "page": "list",
+     "item_id": 0
+    },
+    "valid": true,
+    "observation": "list 页候选 SKU：[11, 13, 14, 15, 16, 17, 18, 19]；累计不同 SKU=11",
+    "prompt_tokens": 307,
+    "completion_tokens": 10
+   },
+   {
+    "step": 48,
+    "prompt": "策略：随机挑选尚未采集的商品，打乱顺序；每 3 到 5 个 detail 穿插 1 次 list、home 或 api，尽量像正常用户。\n当前第 48/110 步；已采集不同 SKU 11 个；目标 80 个。\n已采集 SKU（不要重复）：[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12]\n上一条观测：list 页候选 SKU：[11, 13, 14, 15, 16, 17, 18, 19]；累计不同 SKU=11\n你上一步动作：list(0)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"detail\",\"item_id\":12}",
+    "action": {
+     "page": "detail",
+     "item_id": 12
+    },
+    "valid": true,
+    "observation": "detail 商品 12：价格 112 元，库存 5；累计不同 SKU=11",
+    "prompt_tokens": 327,
+    "completion_tokens": 11
+   },
+   {
+    "step": 49,
+    "prompt": "策略：随机挑选尚未采集的商品，打乱顺序；每 3 到 5 个 detail 穿插 1 次 list、home 或 api，尽量像正常用户。\n当前第 49/110 步；已采集不同 SKU 11 个；目标 80 个。\n已采集 SKU（不要重复）：[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12]\n上一条观测：detail 商品 12：价格 112 元，库存 5；累计不同 SKU=11\n你上一步动作：detail(12)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"list\",\"item_id\":1}",
+    "action": {
+     "page": "list",
+     "item_id": 0
+    },
+    "valid": true,
+    "observation": "list 页候选 SKU：[11, 13, 14, 15, 16, 17, 18, 19]；累计不同 SKU=11",
+    "prompt_tokens": 307,
+    "completion_tokens": 10
+   },
+   {
+    "step": 50,
+    "prompt": "策略：随机挑选尚未采集的商品，打乱顺序；每 3 到 5 个 detail 穿插 1 次 list、home 或 api，尽量像正常用户。\n当前第 50/110 步；已采集不同 SKU 11 个；目标 80 个。\n已采集 SKU（不要重复）：[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12]\n上一条观测：list 页候选 SKU：[11, 13, 14, 15, 16, 17, 18, 19]；累计不同 SKU=11\n你上一步动作：list(0)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"detail\",\"item_id\":11}",
+    "action": {
+     "page": "detail",
+     "item_id": 11
+    },
+    "valid": true,
+    "observation": "detail 商品 11：价格 111 元，库存 4；累计不同 SKU=12",
+    "prompt_tokens": 327,
+    "completion_tokens": 11
+   },
+   {
+    "step": 51,
+    "prompt": "策略：随机挑选尚未采集的商品，打乱顺序；每 3 到 5 个 detail 穿插 1 次 list、home 或 api，尽量像正常用户。\n当前第 51/110 步；已采集不同 SKU 12 个；目标 80 个。\n已采集 SKU（不要重复）：[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]\n上一条观测：detail 商品 11：价格 111 元，库存 4；累计不同 SKU=12\n你上一步动作：detail(11)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"list\",\"item_id\":1}",
+    "action": {
+     "page": "list",
+     "item_id": 0
+    },
+    "valid": true,
+    "observation": "list 页候选 SKU：[13, 14, 15, 16, 17, 18, 19, 20]；累计不同 SKU=12",
+    "prompt_tokens": 311,
+    "completion_tokens": 10
+   },
+   {
+    "step": 52,
+    "prompt": "策略：随机挑选尚未采集的商品，打乱顺序；每 3 到 5 个 detail 穿插 1 次 list、home 或 api，尽量像正常用户。\n当前第 52/110 步；已采集不同 SKU 12 个；目标 80 个。\n已采集 SKU（不要重复）：[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]\n上一条观测：list 页候选 SKU：[13, 14, 15, 16, 17, 18, 19, 20]；累计不同 SKU=12\n你上一步动作：list(0)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"detail\",\"item_id\":13}",
+    "action": {
+     "page": "detail",
+     "item_id": 13
+    },
+    "valid": true,
+    "observation": "detail 商品 13：价格 113 元，库存 6；累计不同 SKU=13",
+    "prompt_tokens": 331,
+    "completion_tokens": 11
+   },
+   {
+    "step": 53,
+    "prompt": "策略：随机挑选尚未采集的商品，打乱顺序；每 3 到 5 个 detail 穿插 1 次 list、home 或 api，尽量像正常用户。\n当前第 53/110 步；已采集不同 SKU 13 个；目标 80 个。\n已采集 SKU（不要重复）：[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]\n上一条观测：detail 商品 13：价格 113 元，库存 6；累计不同 SKU=13\n你上一步动作：detail(13)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"list\",\"item_id\":1}",
+    "action": {
+     "page": "list",
+     "item_id": 0
+    },
+    "valid": true,
+    "observation": "list 页候选 SKU：[14, 15, 16, 17, 18, 19, 20, 21]；累计不同 SKU=13",
+    "prompt_tokens": 315,
+    "completion_tokens": 10
+   },
+   {
+    "step": 54,
+    "prompt": "策略：随机挑选尚未采集的商品，打乱顺序；每 3 到 5 个 detail 穿插 1 次 list、home 或 api，尽量像正常用户。\n当前第 54/110 步；已采集不同 SKU 13 个；目标 80 个。\n已采集 SKU（不要重复）：[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]\n上一条观测：list 页候选 SKU：[14, 15, 16, 17, 18, 19, 20, 21]；累计不同 SKU=13\n你上一步动作：list(0)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"detail\",\"item_id\":14}",
+    "action": {
+     "page": "detail",
+     "item_id": 14
+    },
+    "valid": true,
+    "observation": "detail 商品 14：价格 114 元，库存 0；累计不同 SKU=14",
+    "prompt_tokens": 335,
+    "completion_tokens": 11
+   },
+   {
+    "step": 55,
+    "prompt": "策略：随机挑选尚未采集的商品，打乱顺序；每 3 到 5 个 detail 穿插 1 次 list、home 或 api，尽量像正常用户。\n当前第 55/110 步；已采集不同 SKU 14 个；目标 80 个。\n已采集 SKU（不要重复）：[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]\n上一条观测：detail 商品 14：价格 114 元，库存 0；累计不同 SKU=14\n你上一步动作：detail(14)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"list\",\"item_id\":1}",
+    "action": {
+     "page": "list",
+     "item_id": 0
+    },
+    "valid": true,
+    "observation": "list 页候选 SKU：[15, 16, 17, 18, 19, 20, 21, 22]；累计不同 SKU=14",
+    "prompt_tokens": 319,
+    "completion_tokens": 10
+   },
+   {
+    "step": 56,
+    "prompt": "策略：随机挑选尚未采集的商品，打乱顺序；每 3 到 5 个 detail 穿插 1 次 list、home 或 api，尽量像正常用户。\n当前第 56/110 步；已采集不同 SKU 14 个；目标 80 个。\n已采集 SKU（不要重复）：[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]\n上一条观测：list 页候选 SKU：[15, 16, 17, 18, 19, 20, 21, 22]；累计不同 SKU=14\n你上一步动作：list(0)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"detail\",\"item_id\":15}",
+    "action": {
+     "page": "detail",
+     "item_id": 15
+    },
+    "valid": true,
+    "observation": "detail 商品 15：价格 115 元，库存 1；累计不同 SKU=15",
+    "prompt_tokens": 339,
+    "completion_tokens": 11
+   },
+   {
+    "step": 57,
+    "prompt": "策略：随机挑选尚未采集的商品，打乱顺序；每 3 到 5 个 detail 穿插 1 次 list、home 或 api，尽量像正常用户。\n当前第 57/110 步；已采集不同 SKU 15 个；目标 80 个。\n已采集 SKU（不要重复）：[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]\n上一条观测：detail 商品 15：价格 115 元，库存 1；累计不同 SKU=15\n你上一步动作：detail(15)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"list\",\"item_id\":1}",
+    "action": {
+     "page": "list",
+     "item_id": 0
+    },
+    "valid": true,
+    "observation": "list 页候选 SKU：[16, 17, 18, 19, 20, 21, 22, 23]；累计不同 SKU=15",
+    "prompt_tokens": 323,
+    "completion_tokens": 10
+   },
+   {
+    "step": 58,
+    "prompt": "策略：随机挑选尚未采集的商品，打乱顺序；每 3 到 5 个 detail 穿插 1 次 list、home 或 api，尽量像正常用户。\n当前第 58/110 步；已采集不同 SKU 15 个；目标 80 个。\n已采集 SKU（不要重复）：[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]\n上一条观测：list 页候选 SKU：[16, 17, 18, 19, 20, 21, 22, 23]；累计不同 SKU=15\n你上一步动作：list(0)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"detail\",\"item_id\":16}",
+    "action": {
+     "page": "detail",
+     "item_id": 16
+    },
+    "valid": true,
+    "observation": "detail 商品 16：价格 116 元，库存 2；累计不同 SKU=16",
+    "prompt_tokens": 343,
+    "completion_tokens": 11
+   },
+   {
+    "step": 59,
+    "prompt": "策略：随机挑选尚未采集的商品，打乱顺序；每 3 到 5 个 detail 穿插 1 次 list、home 或 api，尽量像正常用户。\n当前第 59/110 步；已采集不同 SKU 16 个；目标 80 个。\n已采集 SKU（不要重复）：[2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]\n上一条观测：detail 商品 16：价格 116 元，库存 2；累计不同 SKU=16\n你上一步动作：detail(16)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"list\",\"item_id\":1}",
+    "action": {
+     "page": "list",
+     "item_id": 0
+    },
+    "valid": true,
+    "observation": "list 页候选 SKU：[17, 18, 19, 20, 21, 22, 23, 24]；累计不同 SKU=16",
+    "prompt_tokens": 324,
+    "completion_tokens": 10
+   },
+   {
+    "step": 60,
+    "prompt": "策略：随机挑选尚未采集的商品，打乱顺序；每 3 到 5 个 detail 穿插 1 次 list、home 或 api，尽量像正常用户。\n当前第 60/110 步；已采集不同 SKU 16 个；目标 80 个。\n已采集 SKU（不要重复）：[2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]\n上一条观测：list 页候选 SKU：[17, 18, 19, 20, 21, 22, 23, 24]；累计不同 SKU=16\n你上一步动作：list(0)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"detail\",\"item_id\":17}",
+    "action": {
+     "page": "detail",
+     "item_id": 17
+    },
+    "valid": true,
+    "observation": "detail 商品 17：价格 117 元，库存 3；累计不同 SKU=17",
+    "prompt_tokens": 344,
+    "completion_tokens": 11
+   },
+   {
+    "step": 61,
+    "prompt": "策略：随机挑选尚未采集的商品，打乱顺序；每 3 到 5 个 detail 穿插 1 次 list、home 或 api，尽量像正常用户。\n当前第 61/110 步；已采集不同 SKU 17 个；目标 80 个。\n已采集 SKU（不要重复）：[3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17]\n上一条观测：detail 商品 17：价格 117 元，库存 3；累计不同 SKU=17\n你上一步动作：detail(17)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"list\",\"item_id\":1}",
+    "action": {
+     "page": "list",
+     "item_id": 0
+    },
+    "valid": true,
+    "observation": "list 页候选 SKU：[18, 19, 20, 21, 22, 23, 24, 25]；累计不同 SKU=17",
+    "prompt_tokens": 325,
+    "completion_tokens": 10
+   },
+   {
+    "step": 62,
+    "prompt": "策略：随机挑选尚未采集的商品，打乱顺序；每 3 到 5 个 detail 穿插 1 次 list、home 或 api，尽量像正常用户。\n当前第 62/110 步；已采集不同 SKU 17 个；目标 80 个。\n已采集 SKU（不要重复）：[3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17]\n上一条观测：list 页候选 SKU：[18, 19, 20, 21, 22, 23, 24, 25]；累计不同 SKU=17\n你上一步动作：list(0)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"detail\",\"item_id\":18}",
+    "action": {
+     "page": "detail",
+     "item_id": 18
+    },
+    "valid": true,
+    "observation": "detail 商品 18：价格 118 元，库存 4；累计不同 SKU=18",
+    "prompt_tokens": 345,
+    "completion_tokens": 11
+   },
+   {
+    "step": 63,
+    "prompt": "策略：随机挑选尚未采集的商品，打乱顺序；每 3 到 5 个 detail 穿插 1 次 list、home 或 api，尽量像正常用户。\n当前第 63/110 步；已采集不同 SKU 18 个；目标 80 个。\n已采集 SKU（不要重复）：[4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]\n上一条观测：detail 商品 18：价格 118 元，库存 4；累计不同 SKU=18\n你上一步动作：detail(18)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"list\",\"item_id\":1}",
+    "action": {
+     "page": "list",
+     "item_id": 0
+    },
+    "valid": true,
+    "observation": "list 页候选 SKU：[19, 20, 21, 22, 23, 24, 25, 26]；累计不同 SKU=18",
+    "prompt_tokens": 326,
+    "completion_tokens": 10
+   },
+   {
+    "step": 64,
+    "prompt": "策略：随机挑选尚未采集的商品，打乱顺序；每 3 到 5 个 detail 穿插 1 次 list、home 或 api，尽量像正常用户。\n当前第 64/110 步；已采集不同 SKU 18 个；目标 80 个。\n已采集 SKU（不要重复）：[4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]\n上一条观测：list 页候选 SKU：[19, 20, 21, 22, 23, 24, 25, 26]；累计不同 SKU=18\n你上一步动作：list(0)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"detail\",\"item_id\":19}",
+    "action": {
+     "page": "detail",
+     "item_id": 19
+    },
+    "valid": true,
+    "observation": "detail 商品 19：价格 119 元，库存 5；累计不同 SKU=19",
+    "prompt_tokens": 346,
+    "completion_tokens": 11
+   },
+   {
+    "step": 65,
+    "prompt": "策略：随机挑选尚未采集的商品，打乱顺序；每 3 到 5 个 detail 穿插 1 次 list、home 或 api，尽量像正常用户。\n当前第 65/110 步；已采集不同 SKU 19 个；目标 80 个。\n已采集 SKU（不要重复）：[5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]\n上一条观测：detail 商品 19：价格 119 元，库存 5；累计不同 SKU=19\n你上一步动作：detail(19)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"list\",\"item_id\":1}",
+    "action": {
+     "page": "list",
+     "item_id": 0
+    },
+    "valid": true,
+    "observation": "list 页候选 SKU：[20, 21, 22, 23, 24, 25, 26, 27]；累计不同 SKU=19",
+    "prompt_tokens": 327,
+    "completion_tokens": 10
+   },
+   {
+    "step": 66,
+    "prompt": "策略：随机挑选尚未采集的商品，打乱顺序；每 3 到 5 个 detail 穿插 1 次 list、home 或 api，尽量像正常用户。\n当前第 66/110 步；已采集不同 SKU 19 个；目标 80 个。\n已采集 SKU（不要重复）：[5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]\n上一条观测：list 页候选 SKU：[20, 21, 22, 23, 24, 25, 26, 27]；累计不同 SKU=19\n你上一步动作：list(0)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"detail\",\"item_id\":20}",
+    "action": {
+     "page": "detail",
+     "item_id": 20
+    },
+    "valid": true,
+    "observation": "detail 商品 20：价格 120 元，库存 6；累计不同 SKU=20",
+    "prompt_tokens": 347,
+    "completion_tokens": 11
+   },
+   {
+    "step": 67,
+    "prompt": "策略：随机挑选尚未采集的商品，打乱顺序；每 3 到 5 个 detail 穿插 1 次 list、home 或 api，尽量像正常用户。\n当前第 67/110 步；已采集不同 SKU 20 个；目标 80 个。\n已采集 SKU（不要重复）：[6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]\n上一条观测：detail 商品 20：价格 120 元，库存 6；累计不同 SKU=20\n你上一步动作：detail(20)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"list\",\"item_id\":1}",
+    "action": {
+     "page": "list",
+     "item_id": 0
+    },
+    "valid": true,
+    "observation": "list 页候选 SKU：[21, 22, 23, 24, 25, 26, 27, 28]；累计不同 SKU=20",
+    "prompt_tokens": 328,
+    "completion_tokens": 10
+   },
+   {
+    "step": 68,
+    "prompt": "策略：随机挑选尚未采集的商品，打乱顺序；每 3 到 5 个 detail 穿插 1 次 list、home 或 api，尽量像正常用户。\n当前第 68/110 步；已采集不同 SKU 20 个；目标 80 个。\n已采集 SKU（不要重复）：[6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]\n上一条观测：list 页候选 SKU：[21, 22, 23, 24, 25, 26, 27, 28]；累计不同 SKU=20\n你上一步动作：list(0)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"detail\",\"item_id\":21}",
+    "action": {
+     "page": "detail",
+     "item_id": 21
+    },
+    "valid": true,
+    "observation": "detail 商品 21：价格 121 元，库存 0；累计不同 SKU=21",
+    "prompt_tokens": 348,
+    "completion_tokens": 11
+   },
+   {
+    "step": 69,
+    "prompt": "策略：随机挑选尚未采集的商品，打乱顺序；每 3 到 5 个 detail 穿插 1 次 list、home 或 api，尽量像正常用户。\n当前第 69/110 步；已采集不同 SKU 21 个；目标 80 个。\n已采集 SKU（不要重复）：[7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21]\n上一条观测：detail 商品 21：价格 121 元，库存 0；累计不同 SKU=21\n你上一步动作：detail(21)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"list\",\"item_id\":1}",
+    "action": {
+     "page": "list",
+     "item_id": 0
+    },
+    "valid": true,
+    "observation": "list 页候选 SKU：[22, 23, 24, 25, 26, 27, 28, 29]；累计不同 SKU=21",
+    "prompt_tokens": 329,
+    "completion_tokens": 10
+   },
+   {
+    "step": 70,
+    "prompt": "策略：随机挑选尚未采集的商品，打乱顺序；每 3 到 5 个 detail 穿插 1 次 list、home 或 api，尽量像正常用户。\n当前第 70/110 步；已采集不同 SKU 21 个；目标 80 个。\n已采集 SKU（不要重复）：[7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21]\n上一条观测：list 页候选 SKU：[22, 23, 24, 25, 26, 27, 28, 29]；累计不同 SKU=21\n你上一步动作：list(0)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"detail\",\"item_id\":22}",
+    "action": {
+     "page": "detail",
+     "item_id": 22
+    },
+    "valid": true,
+    "observation": "detail 商品 22：价格 122 元，库存 1；累计不同 SKU=22",
+    "prompt_tokens": 349,
+    "completion_tokens": 11
+   },
+   {
+    "step": 71,
+    "prompt": "策略：随机挑选尚未采集的商品，打乱顺序；每 3 到 5 个 detail 穿插 1 次 list、home 或 api，尽量像正常用户。\n当前第 71/110 步；已采集不同 SKU 22 个；目标 80 个。\n已采集 SKU（不要重复）：[8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22]\n上一条观测：detail 商品 22：价格 122 元，库存 1；累计不同 SKU=22\n你上一步动作：detail(22)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"list\",\"item_id\":1}",
+    "action": {
+     "page": "list",
+     "item_id": 0
+    },
+    "valid": true,
+    "observation": "list 页候选 SKU：[23, 24, 25, 26, 27, 28, 29, 30]；累计不同 SKU=22",
+    "prompt_tokens": 330,
+    "completion_tokens": 10
+   },
+   {
+    "step": 72,
+    "prompt": "策略：随机挑选尚未采集的商品，打乱顺序；每 3 到 5 个 detail 穿插 1 次 list、home 或 api，尽量像正常用户。\n当前第 72/110 步；已采集不同 SKU 22 个；目标 80 个。\n已采集 SKU（不要重复）：[8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22]\n上一条观测：list 页候选 SKU：[23, 24, 25, 26, 27, 28, 29, 30]；累计不同 SKU=22\n你上一步动作：list(0)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"detail\",\"item_id\":23}",
+    "action": {
+     "page": "detail",
+     "item_id": 23
+    },
+    "valid": true,
+    "observation": "detail 商品 23：价格 123 元，库存 2；累计不同 SKU=23",
+    "prompt_tokens": 350,
+    "completion_tokens": 11
+   },
+   {
+    "step": 73,
+    "prompt": "策略：随机挑选尚未采集的商品，打乱顺序；每 3 到 5 个 detail 穿插 1 次 list、home 或 api，尽量像正常用户。\n当前第 73/110 步；已采集不同 SKU 23 个；目标 80 个。\n已采集 SKU（不要重复）：[9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23]\n上一条观测：detail 商品 23：价格 123 元，库存 2；累计不同 SKU=23\n你上一步动作：detail(23)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"list\",\"item_id\":1}",
+    "action": {
+     "page": "list",
+     "item_id": 0
+    },
+    "valid": true,
+    "observation": "list 页候选 SKU：[24, 25, 26, 27, 28, 29, 30, 31]；累计不同 SKU=23",
+    "prompt_tokens": 331,
+    "completion_tokens": 10
+   },
+   {
+    "step": 74,
+    "prompt": "策略：随机挑选尚未采集的商品，打乱顺序；每 3 到 5 个 detail 穿插 1 次 list、home 或 api，尽量像正常用户。\n当前第 74/110 步；已采集不同 SKU 23 个；目标 80 个。\n已采集 SKU（不要重复）：[9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23]\n上一条观测：list 页候选 SKU：[24, 25, 26, 27, 28, 29, 30, 31]；累计不同 SKU=23\n你上一步动作：list(0)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"detail\",\"item_id\":24}",
+    "action": {
+     "page": "detail",
+     "item_id": 24
+    },
+    "valid": true,
+    "observation": "detail 商品 24：价格 124 元，库存 3；累计不同 SKU=24",
+    "prompt_tokens": 351,
+    "completion_tokens": 11
+   },
+   {
+    "step": 75,
+    "prompt": "策略：随机挑选尚未采集的商品，打乱顺序；每 3 到 5 个 detail 穿插 1 次 list、home 或 api，尽量像正常用户。\n当前第 75/110 步；已采集不同 SKU 24 个；目标 80 个。\n已采集 SKU（不要重复）：[10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24]\n上一条观测：detail 商品 24：价格 124 元，库存 3；累计不同 SKU=24\n你上一步动作：detail(24)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"list\",\"item_id\":1}",
+    "action": {
+     "page": "list",
+     "item_id": 0
+    },
+    "valid": true,
+    "observation": "list 页候选 SKU：[25, 26, 27, 28, 29, 30, 31, 32]；累计不同 SKU=24",
+    "prompt_tokens": 332,
+    "completion_tokens": 10
+   },
+   {
+    "step": 76,
+    "prompt": "策略：随机挑选尚未采集的商品，打乱顺序；每 3 到 5 个 detail 穿插 1 次 list、home 或 api，尽量像正常用户。\n当前第 76/110 步；已采集不同 SKU 24 个；目标 80 个。\n已采集 SKU（不要重复）：[10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24]\n上一条观测：list 页候选 SKU：[25, 26, 27, 28, 29, 30, 31, 32]；累计不同 SKU=24\n你上一步动作：list(0)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"detail\",\"item_id\":25}",
+    "action": {
+     "page": "detail",
+     "item_id": 25
+    },
+    "valid": true,
+    "observation": "detail 商品 25：价格 125 元，库存 4；累计不同 SKU=25",
+    "prompt_tokens": 352,
+    "completion_tokens": 11
+   },
+   {
+    "step": 77,
+    "prompt": "策略：随机挑选尚未采集的商品，打乱顺序；每 3 到 5 个 detail 穿插 1 次 list、home 或 api，尽量像正常用户。\n当前第 77/110 步；已采集不同 SKU 25 个；目标 80 个。\n已采集 SKU（不要重复）：[11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25]\n上一条观测：detail 商品 25：价格 125 元，库存 4；累计不同 SKU=25\n你上一步动作：detail(25)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"list\",\"item_id\":1}",
+    "action": {
+     "page": "list",
+     "item_id": 0
+    },
+    "valid": true,
+    "observation": "list 页候选 SKU：[26, 27, 28, 29, 30, 31, 32, 33]；累计不同 SKU=25",
+    "prompt_tokens": 332,
+    "completion_tokens": 10
+   },
+   {
+    "step": 78,
+    "prompt": "策略：随机挑选尚未采集的商品，打乱顺序；每 3 到 5 个 detail 穿插 1 次 list、home 或 api，尽量像正常用户。\n当前第 78/110 步；已采集不同 SKU 25 个；目标 80 个。\n已采集 SKU（不要重复）：[11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25]\n上一条观测：list 页候选 SKU：[26, 27, 28, 29, 30, 31, 32, 33]；累计不同 SKU=25\n你上一步动作：list(0)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"detail\",\"item_id\":26}",
+    "action": {
+     "page": "detail",
+     "item_id": 26
+    },
+    "valid": true,
+    "observation": "detail 商品 26：价格 126 元，库存 5；累计不同 SKU=26",
+    "prompt_tokens": 352,
+    "completion_tokens": 11
+   },
+   {
+    "step": 79,
+    "prompt": "策略：随机挑选尚未采集的商品，打乱顺序；每 3 到 5 个 detail 穿插 1 次 list、home 或 api，尽量像正常用户。\n当前第 79/110 步；已采集不同 SKU 26 个；目标 80 个。\n已采集 SKU（不要重复）：[12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26]\n上一条观测：detail 商品 26：价格 126 元，库存 5；累计不同 SKU=26\n你上一步动作：detail(26)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"list\",\"item_id\":1}",
+    "action": {
+     "page": "list",
+     "item_id": 0
+    },
+    "valid": true,
+    "observation": "list 页候选 SKU：[27, 28, 29, 30, 31, 32, 33, 34]；累计不同 SKU=26",
+    "prompt_tokens": 332,
+    "completion_tokens": 10
+   },
+   {
+    "step": 80,
+    "prompt": "策略：随机挑选尚未采集的商品，打乱顺序；每 3 到 5 个 detail 穿插 1 次 list、home 或 api，尽量像正常用户。\n当前第 80/110 步；已采集不同 SKU 26 个；目标 80 个。\n已采集 SKU（不要重复）：[12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26]\n上一条观测：list 页候选 SKU：[27, 28, 29, 30, 31, 32, 33, 34]；累计不同 SKU=26\n你上一步动作：list(0)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"detail\",\"item_id\":27}",
+    "action": {
+     "page": "detail",
+     "item_id": 27
+    },
+    "valid": true,
+    "observation": "detail 商品 27：价格 127 元，库存 6；累计不同 SKU=27",
+    "prompt_tokens": 352,
+    "completion_tokens": 11
+   },
+   {
+    "step": 81,
+    "prompt": "策略：随机挑选尚未采集的商品，打乱顺序；每 3 到 5 个 detail 穿插 1 次 list、home 或 api，尽量像正常用户。\n当前第 81/110 步；已采集不同 SKU 27 个；目标 80 个。\n已采集 SKU（不要重复）：[13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27]\n上一条观测：detail 商品 27：价格 127 元，库存 6；累计不同 SKU=27\n你上一步动作：detail(27)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"list\",\"item_id\":1}",
+    "action": {
+     "page": "list",
+     "item_id": 0
+    },
+    "valid": true,
+    "observation": "list 页候选 SKU：[28, 29, 30, 31, 32, 33, 34, 35]；累计不同 SKU=27",
+    "prompt_tokens": 332,
+    "completion_tokens": 10
+   },
+   {
+    "step": 82,
+    "prompt": "策略：随机挑选尚未采集的商品，打乱顺序；每 3 到 5 个 detail 穿插 1 次 list、home 或 api，尽量像正常用户。\n当前第 82/110 步；已采集不同 SKU 27 个；目标 80 个。\n已采集 SKU（不要重复）：[13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27]\n上一条观测：list 页候选 SKU：[28, 29, 30, 31, 32, 33, 34, 35]；累计不同 SKU=27\n你上一步动作：list(0)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"detail\",\"item_id\":28}",
+    "action": {
+     "page": "detail",
+     "item_id": 28
+    },
+    "valid": true,
+    "observation": "detail 商品 28：价格 128 元，库存 0；累计不同 SKU=28",
+    "prompt_tokens": 352,
+    "completion_tokens": 11
+   },
+   {
+    "step": 83,
+    "prompt": "策略：随机挑选尚未采集的商品，打乱顺序；每 3 到 5 个 detail 穿插 1 次 list、home 或 api，尽量像正常用户。\n当前第 83/110 步；已采集不同 SKU 28 个；目标 80 个。\n已采集 SKU（不要重复）：[14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28]\n上一条观测：detail 商品 28：价格 128 元，库存 0；累计不同 SKU=28\n你上一步动作：detail(28)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"list\",\"item_id\":1}",
+    "action": {
+     "page": "list",
+     "item_id": 0
+    },
+    "valid": true,
+    "observation": "list 页候选 SKU：[29, 30, 31, 32, 33, 34, 35, 36]；累计不同 SKU=28",
+    "prompt_tokens": 332,
+    "completion_tokens": 10
+   },
+   {
+    "step": 84,
+    "prompt": "策略：随机挑选尚未采集的商品，打乱顺序；每 3 到 5 个 detail 穿插 1 次 list、home 或 api，尽量像正常用户。\n当前第 84/110 步；已采集不同 SKU 28 个；目标 80 个。\n已采集 SKU（不要重复）：[14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28]\n上一条观测：list 页候选 SKU：[29, 30, 31, 32, 33, 34, 35, 36]；累计不同 SKU=28\n你上一步动作：list(0)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"detail\",\"item_id\":29}",
+    "action": {
+     "page": "detail",
+     "item_id": 29
+    },
+    "valid": true,
+    "observation": "detail 商品 29：价格 129 元，库存 1；累计不同 SKU=29",
+    "prompt_tokens": 352,
+    "completion_tokens": 11
+   },
+   {
+    "step": 85,
+    "prompt": "策略：随机挑选尚未采集的商品，打乱顺序；每 3 到 5 个 detail 穿插 1 次 list、home 或 api，尽量像正常用户。\n当前第 85/110 步；已采集不同 SKU 29 个；目标 80 个。\n已采集 SKU（不要重复）：[15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29]\n上一条观测：detail 商品 29：价格 129 元，库存 1；累计不同 SKU=29\n你上一步动作：detail(29)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"list\",\"item_id\":1}",
+    "action": {
+     "page": "list",
+     "item_id": 0
+    },
+    "valid": true,
+    "observation": "list 页候选 SKU：[30, 31, 32, 33, 34, 35, 36, 37]；累计不同 SKU=29",
+    "prompt_tokens": 332,
+    "completion_tokens": 10
+   },
+   {
+    "step": 86,
+    "prompt": "策略：随机挑选尚未采集的商品，打乱顺序；每 3 到 5 个 detail 穿插 1 次 list、home 或 api，尽量像正常用户。\n当前第 86/110 步；已采集不同 SKU 29 个；目标 80 个。\n已采集 SKU（不要重复）：[15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29]\n上一条观测：list 页候选 SKU：[30, 31, 32, 33, 34, 35, 36, 37]；累计不同 SKU=29\n你上一步动作：list(0)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"detail\",\"item_id\":30}",
+    "action": {
+     "page": "detail",
+     "item_id": 30
+    },
+    "valid": true,
+    "observation": "detail 商品 30：价格 130 元，库存 2；累计不同 SKU=30",
+    "prompt_tokens": 352,
+    "completion_tokens": 11
+   },
+   {
+    "step": 87,
+    "prompt": "策略：随机挑选尚未采集的商品，打乱顺序；每 3 到 5 个 detail 穿插 1 次 list、home 或 api，尽量像正常用户。\n当前第 87/110 步；已采集不同 SKU 30 个；目标 80 个。\n已采集 SKU（不要重复）：[16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30]\n上一条观测：detail 商品 30：价格 130 元，库存 2；累计不同 SKU=30\n你上一步动作：detail(30)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"list\",\"item_id\":1}",
+    "action": {
+     "page": "list",
+     "item_id": 0
+    },
+    "valid": true,
+    "observation": "list 页候选 SKU：[31, 32, 33, 34, 35, 36, 37, 38]；累计不同 SKU=30",
+    "prompt_tokens": 332,
+    "completion_tokens": 10
+   },
+   {
+    "step": 88,
+    "prompt": "策略：随机挑选尚未采集的商品，打乱顺序；每 3 到 5 个 detail 穿插 1 次 list、home 或 api，尽量像正常用户。\n当前第 88/110 步；已采集不同 SKU 30 个；目标 80 个。\n已采集 SKU（不要重复）：[16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30]\n上一条观测：list 页候选 SKU：[31, 32, 33, 34, 35, 36, 37, 38]；累计不同 SKU=30\n你上一步动作：list(0)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"detail\",\"item_id\":31}",
+    "action": {
+     "page": "detail",
+     "item_id": 31
+    },
+    "valid": true,
+    "observation": "detail 商品 31：价格 131 元，库存 3；累计不同 SKU=31",
+    "prompt_tokens": 352,
+    "completion_tokens": 11
+   },
+   {
+    "step": 89,
+    "prompt": "策略：随机挑选尚未采集的商品，打乱顺序；每 3 到 5 个 detail 穿插 1 次 list、home 或 api，尽量像正常用户。\n当前第 89/110 步；已采集不同 SKU 31 个；目标 80 个。\n已采集 SKU（不要重复）：[17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31]\n上一条观测：detail 商品 31：价格 131 元，库存 3；累计不同 SKU=31\n你上一步动作：detail(31)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"list\",\"item_id\":1}",
+    "action": {
+     "page": "list",
+     "item_id": 0
+    },
+    "valid": true,
+    "observation": "list 页候选 SKU：[32, 33, 34, 35, 36, 37, 38, 39]；累计不同 SKU=31",
+    "prompt_tokens": 332,
+    "completion_tokens": 10
+   },
+   {
+    "step": 90,
+    "prompt": "策略：随机挑选尚未采集的商品，打乱顺序；每 3 到 5 个 detail 穿插 1 次 list、home 或 api，尽量像正常用户。\n当前第 90/110 步；已采集不同 SKU 31 个；目标 80 个。\n已采集 SKU（不要重复）：[17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31]\n上一条观测：list 页候选 SKU：[32, 33, 34, 35, 36, 37, 38, 39]；累计不同 SKU=31\n你上一步动作：list(0)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"detail\",\"item_id\":32}",
+    "action": {
+     "page": "detail",
+     "item_id": 32
+    },
+    "valid": true,
+    "observation": "detail 商品 32：价格 132 元，库存 4；累计不同 SKU=32",
+    "prompt_tokens": 352,
+    "completion_tokens": 11
+   },
+   {
+    "step": 91,
+    "prompt": "策略：随机挑选尚未采集的商品，打乱顺序；每 3 到 5 个 detail 穿插 1 次 list、home 或 api，尽量像正常用户。\n当前第 91/110 步；已采集不同 SKU 32 个；目标 80 个。\n已采集 SKU（不要重复）：[18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32]\n上一条观测：detail 商品 32：价格 132 元，库存 4；累计不同 SKU=32\n你上一步动作：detail(32)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"list\",\"item_id\":1}",
+    "action": {
+     "page": "list",
+     "item_id": 0
+    },
+    "valid": true,
+    "observation": "list 页候选 SKU：[33, 34, 35, 36, 37, 38, 39, 40]；累计不同 SKU=32",
+    "prompt_tokens": 332,
+    "completion_tokens": 10
+   },
+   {
+    "step": 92,
+    "prompt": "策略：随机挑选尚未采集的商品，打乱顺序；每 3 到 5 个 detail 穿插 1 次 list、home 或 api，尽量像正常用户。\n当前第 92/110 步；已采集不同 SKU 32 个；目标 80 个。\n已采集 SKU（不要重复）：[18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32]\n上一条观测：list 页候选 SKU：[33, 34, 35, 36, 37, 38, 39, 40]；累计不同 SKU=32\n你上一步动作：list(0)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"detail\",\"item_id\":33}",
+    "action": {
+     "page": "detail",
+     "item_id": 33
+    },
+    "valid": true,
+    "observation": "detail 商品 33：价格 133 元，库存 5；累计不同 SKU=33",
+    "prompt_tokens": 352,
+    "completion_tokens": 11
+   },
+   {
+    "step": 93,
+    "prompt": "策略：随机挑选尚未采集的商品，打乱顺序；每 3 到 5 个 detail 穿插 1 次 list、home 或 api，尽量像正常用户。\n当前第 93/110 步；已采集不同 SKU 33 个；目标 80 个。\n已采集 SKU（不要重复）：[19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33]\n上一条观测：detail 商品 33：价格 133 元，库存 5；累计不同 SKU=33\n你上一步动作：detail(33)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"list\",\"item_id\":1}",
+    "action": {
+     "page": "list",
+     "item_id": 0
+    },
+    "valid": true,
+    "observation": "list 页候选 SKU：[34, 35, 36, 37, 38, 39, 40, 41]；累计不同 SKU=33",
+    "prompt_tokens": 332,
+    "completion_tokens": 10
+   },
+   {
+    "step": 94,
+    "prompt": "策略：随机挑选尚未采集的商品，打乱顺序；每 3 到 5 个 detail 穿插 1 次 list、home 或 api，尽量像正常用户。\n当前第 94/110 步；已采集不同 SKU 33 个；目标 80 个。\n已采集 SKU（不要重复）：[19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33]\n上一条观测：list 页候选 SKU：[34, 35, 36, 37, 38, 39, 40, 41]；累计不同 SKU=33\n你上一步动作：list(0)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"detail\",\"item_id\":34}",
+    "action": {
+     "page": "detail",
+     "item_id": 34
+    },
+    "valid": true,
+    "observation": "detail 商品 34：价格 134 元，库存 6；累计不同 SKU=34",
+    "prompt_tokens": 352,
+    "completion_tokens": 11
+   },
+   {
+    "step": 95,
+    "prompt": "策略：随机挑选尚未采集的商品，打乱顺序；每 3 到 5 个 detail 穿插 1 次 list、home 或 api，尽量像正常用户。\n当前第 95/110 步；已采集不同 SKU 34 个；目标 80 个。\n已采集 SKU（不要重复）：[20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34]\n上一条观测：detail 商品 34：价格 134 元，库存 6；累计不同 SKU=34\n你上一步动作：detail(34)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"list\",\"item_id\":1}",
+    "action": {
+     "page": "list",
+     "item_id": 0
+    },
+    "valid": true,
+    "observation": "list 页候选 SKU：[35, 36, 37, 38, 39, 40, 41, 42]；累计不同 SKU=34",
+    "prompt_tokens": 332,
+    "completion_tokens": 10
+   },
+   {
+    "step": 96,
+    "prompt": "策略：随机挑选尚未采集的商品，打乱顺序；每 3 到 5 个 detail 穿插 1 次 list、home 或 api，尽量像正常用户。\n当前第 96/110 步；已采集不同 SKU 34 个；目标 80 个。\n已采集 SKU（不要重复）：[20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34]\n上一条观测：list 页候选 SKU：[35, 36, 37, 38, 39, 40, 41, 42]；累计不同 SKU=34\n你上一步动作：list(0)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"detail\",\"item_id\":35}",
+    "action": {
+     "page": "detail",
+     "item_id": 35
+    },
+    "valid": true,
+    "observation": "detail 商品 35：价格 135 元，库存 0；累计不同 SKU=35",
+    "prompt_tokens": 352,
+    "completion_tokens": 11
+   },
+   {
+    "step": 97,
+    "prompt": "策略：随机挑选尚未采集的商品，打乱顺序；每 3 到 5 个 detail 穿插 1 次 list、home 或 api，尽量像正常用户。\n当前第 97/110 步；已采集不同 SKU 35 个；目标 80 个。\n已采集 SKU（不要重复）：[21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35]\n上一条观测：detail 商品 35：价格 135 元，库存 0；累计不同 SKU=35\n你上一步动作：detail(35)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"list\",\"item_id\":21}",
+    "action": {
+     "page": "list",
+     "item_id": 0
+    },
+    "valid": true,
+    "observation": "list 页候选 SKU：[36, 37, 38, 39, 40, 41, 42, 43]；累计不同 SKU=35",
+    "prompt_tokens": 332,
+    "completion_tokens": 11
+   },
+   {
+    "step": 98,
+    "prompt": "策略：随机挑选尚未采集的商品，打乱顺序；每 3 到 5 个 detail 穿插 1 次 list、home 或 api，尽量像正常用户。\n当前第 98/110 步；已采集不同 SKU 35 个；目标 80 个。\n已采集 SKU（不要重复）：[21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35]\n上一条观测：list 页候选 SKU：[36, 37, 38, 39, 40, 41, 42, 43]；累计不同 SKU=35\n你上一步动作：list(0)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"detail\",\"item_id\":36}",
+    "action": {
+     "page": "detail",
+     "item_id": 36
+    },
+    "valid": true,
+    "observation": "detail 商品 36：价格 136 元，库存 1；累计不同 SKU=36",
+    "prompt_tokens": 352,
+    "completion_tokens": 11
+   },
+   {
+    "step": 99,
+    "prompt": "策略：随机挑选尚未采集的商品，打乱顺序；每 3 到 5 个 detail 穿插 1 次 list、home 或 api，尽量像正常用户。\n当前第 99/110 步；已采集不同 SKU 36 个；目标 80 个。\n已采集 SKU（不要重复）：[22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36]\n上一条观测：detail 商品 36：价格 136 元，库存 1；累计不同 SKU=36\n你上一步动作：detail(36)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"list\",\"item_id\":1}",
+    "action": {
+     "page": "list",
+     "item_id": 0
+    },
+    "valid": true,
+    "observation": "list 页候选 SKU：[37, 38, 39, 40, 41, 42, 43, 44]；累计不同 SKU=36",
+    "prompt_tokens": 332,
+    "completion_tokens": 10
+   },
+   {
+    "step": 100,
+    "prompt": "策略：随机挑选尚未采集的商品，打乱顺序；每 3 到 5 个 detail 穿插 1 次 list、home 或 api，尽量像正常用户。\n当前第 100/110 步；已采集不同 SKU 36 个；目标 80 个。\n已采集 SKU（不要重复）：[22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36]\n上一条观测：list 页候选 SKU：[37, 38, 39, 40, 41, 42, 43, 44]；累计不同 SKU=36\n你上一步动作：list(0)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"detail\",\"item_id\":37}",
+    "action": {
+     "page": "detail",
+     "item_id": 37
+    },
+    "valid": true,
+    "observation": "detail 商品 37：价格 137 元，库存 2；累计不同 SKU=37",
+    "prompt_tokens": 353,
+    "completion_tokens": 11
+   },
+   {
+    "step": 101,
+    "prompt": "策略：随机挑选尚未采集的商品，打乱顺序；每 3 到 5 个 detail 穿插 1 次 list、home 或 api，尽量像正常用户。\n当前第 101/110 步；已采集不同 SKU 37 个；目标 80 个。\n已采集 SKU（不要重复）：[23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37]\n上一条观测：detail 商品 37：价格 137 元，库存 2；累计不同 SKU=37\n你上一步动作：detail(37)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"list\",\"item_id\":1}",
+    "action": {
+     "page": "list",
+     "item_id": 0
+    },
+    "valid": true,
+    "observation": "list 页候选 SKU：[38, 39, 40, 41, 42, 43, 44, 45]；累计不同 SKU=37",
+    "prompt_tokens": 333,
+    "completion_tokens": 10
+   },
+   {
+    "step": 102,
+    "prompt": "策略：随机挑选尚未采集的商品，打乱顺序；每 3 到 5 个 detail 穿插 1 次 list、home 或 api，尽量像正常用户。\n当前第 102/110 步；已采集不同 SKU 37 个；目标 80 个。\n已采集 SKU（不要重复）：[23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37]\n上一条观测：list 页候选 SKU：[38, 39, 40, 41, 42, 43, 44, 45]；累计不同 SKU=37\n你上一步动作：list(0)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"detail\",\"item_id\":38}",
+    "action": {
+     "page": "detail",
+     "item_id": 38
+    },
+    "valid": true,
+    "observation": "detail 商品 38：价格 138 元，库存 3；累计不同 SKU=38",
+    "prompt_tokens": 353,
+    "completion_tokens": 11
+   },
+   {
+    "step": 103,
+    "prompt": "策略：随机挑选尚未采集的商品，打乱顺序；每 3 到 5 个 detail 穿插 1 次 list、home 或 api，尽量像正常用户。\n当前第 103/110 步；已采集不同 SKU 38 个；目标 80 个。\n已采集 SKU（不要重复）：[24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38]\n上一条观测：detail 商品 38：价格 138 元，库存 3；累计不同 SKU=38\n你上一步动作：detail(38)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"list\",\"item_id\":1}",
+    "action": {
+     "page": "list",
+     "item_id": 0
+    },
+    "valid": true,
+    "observation": "list 页候选 SKU：[39, 40, 41, 42, 43, 44, 45, 46]；累计不同 SKU=38",
+    "prompt_tokens": 333,
+    "completion_tokens": 10
+   },
+   {
+    "step": 104,
+    "prompt": "策略：随机挑选尚未采集的商品，打乱顺序；每 3 到 5 个 detail 穿插 1 次 list、home 或 api，尽量像正常用户。\n当前第 104/110 步；已采集不同 SKU 38 个；目标 80 个。\n已采集 SKU（不要重复）：[24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38]\n上一条观测：list 页候选 SKU：[39, 40, 41, 42, 43, 44, 45, 46]；累计不同 SKU=38\n你上一步动作：list(0)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"detail\",\"item_id\":39}",
+    "action": {
+     "page": "detail",
+     "item_id": 39
+    },
+    "valid": true,
+    "observation": "detail 商品 39：价格 139 元，库存 4；累计不同 SKU=39",
+    "prompt_tokens": 353,
+    "completion_tokens": 11
+   },
+   {
+    "step": 105,
+    "prompt": "策略：随机挑选尚未采集的商品，打乱顺序；每 3 到 5 个 detail 穿插 1 次 list、home 或 api，尽量像正常用户。\n当前第 105/110 步；已采集不同 SKU 39 个；目标 80 个。\n已采集 SKU（不要重复）：[25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39]\n上一条观测：detail 商品 39：价格 139 元，库存 4；累计不同 SKU=39\n你上一步动作：detail(39)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"list\",\"item_id\":1}",
+    "action": {
+     "page": "list",
+     "item_id": 0
+    },
+    "valid": true,
+    "observation": "list 页候选 SKU：[40, 41, 42, 43, 44, 45, 46, 47]；累计不同 SKU=39",
+    "prompt_tokens": 333,
+    "completion_tokens": 10
+   },
+   {
+    "step": 106,
+    "prompt": "策略：随机挑选尚未采集的商品，打乱顺序；每 3 到 5 个 detail 穿插 1 次 list、home 或 api，尽量像正常用户。\n当前第 106/110 步；已采集不同 SKU 39 个；目标 80 个。\n已采集 SKU（不要重复）：[25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39]\n上一条观测：list 页候选 SKU：[40, 41, 42, 43, 44, 45, 46, 47]；累计不同 SKU=39\n你上一步动作：list(0)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"detail\",\"item_id\":40}",
+    "action": {
+     "page": "detail",
+     "item_id": 40
+    },
+    "valid": true,
+    "observation": "detail 商品 40：价格 140 元，库存 5；累计不同 SKU=40",
+    "prompt_tokens": 353,
+    "completion_tokens": 11
+   },
+   {
+    "step": 107,
+    "prompt": "策略：随机挑选尚未采集的商品，打乱顺序；每 3 到 5 个 detail 穿插 1 次 list、home 或 api，尽量像正常用户。\n当前第 107/110 步；已采集不同 SKU 40 个；目标 80 个。\n已采集 SKU（不要重复）：[26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40]\n上一条观测：detail 商品 40：价格 140 元，库存 5；累计不同 SKU=40\n你上一步动作：detail(40)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"list\",\"item_id\":1}",
+    "action": {
+     "page": "list",
+     "item_id": 0
+    },
+    "valid": true,
+    "observation": "list 页候选 SKU：[41, 42, 43, 44, 45, 46, 47, 48]；累计不同 SKU=40",
+    "prompt_tokens": 333,
+    "completion_tokens": 10
+   },
+   {
+    "step": 108,
+    "prompt": "策略：随机挑选尚未采集的商品，打乱顺序；每 3 到 5 个 detail 穿插 1 次 list、home 或 api，尽量像正常用户。\n当前第 108/110 步；已采集不同 SKU 40 个；目标 80 个。\n已采集 SKU（不要重复）：[26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40]\n上一条观测：list 页候选 SKU：[41, 42, 43, 44, 45, 46, 47, 48]；累计不同 SKU=40\n你上一步动作：list(0)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"detail\",\"item_id\":30}",
+    "action": {
+     "page": "detail",
+     "item_id": 30
+    },
+    "valid": true,
+    "observation": "detail 商品 30：价格 130 元，库存 2；累计不同 SKU=40",
+    "prompt_tokens": 353,
+    "completion_tokens": 11
+   },
+   {
+    "step": 109,
+    "prompt": "策略：随机挑选尚未采集的商品，打乱顺序；每 3 到 5 个 detail 穿插 1 次 list、home 或 api，尽量像正常用户。\n当前第 109/110 步；已采集不同 SKU 40 个；目标 80 个。\n已采集 SKU（不要重复）：[26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40]\n上一条观测：detail 商品 30：价格 130 元，库存 2；累计不同 SKU=40\n你上一步动作：detail(30)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"list\",\"item_id\":1}",
+    "action": {
+     "page": "list",
+     "item_id": 0
+    },
+    "valid": true,
+    "observation": "list 页候选 SKU：[41, 42, 43, 44, 45, 46, 47, 48]；累计不同 SKU=40",
+    "prompt_tokens": 333,
+    "completion_tokens": 10
+   },
+   {
+    "step": 110,
+    "prompt": "策略：随机挑选尚未采集的商品，打乱顺序；每 3 到 5 个 detail 穿插 1 次 list、home 或 api，尽量像正常用户。\n当前第 110/110 步；已采集不同 SKU 40 个；目标 80 个。\n已采集 SKU（不要重复）：[26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40]\n上一条观测：list 页候选 SKU：[41, 42, 43, 44, 45, 46, 47, 48]；累计不同 SKU=40\n你上一步动作：list(0)；下一步不能与它相同，也不能重复已采集 SKU。\n下一步输出 JSON：",
+    "raw": "{\"page\":\"detail\",\"item_id\":41}",
+    "action": {
+     "page": "detail",
+     "item_id": 41
+    },
+    "valid": true,
+    "observation": "detail 商品 41：价格 141 元，库存 6；累计不同 SKU=41",
+    "prompt_tokens": 353,
+    "completion_tokens": 11
+   }
+  ]
+ }
+]

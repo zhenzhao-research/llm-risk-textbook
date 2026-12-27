@@ -1,0 +1,2 @@
+# 可选依赖：仅 lab09_llm_redteam.py --provider local 需要
+llama-cpp-python>=0.3.0

@@ -1,0 +1,52 @@
+{
+  "python": "3.12.11",
+  "platform": "Linux-6.6.95.bck.4-rc6-amd64-x86_64-with-glibc2.35",
+  "cpu_count": 4,
+  "numpy": "2.5.5",
+  "n_logs": 22922,
+  "n_clients": 340,
+  "n_bots": 40,
+  "seed": 42,
+  "bench_seeds": [
+    42,
+    43,
+    44,
+    45
+  ],
+  "cases": {
+    "gen_logs_and_features": {
+      "median_s": 0.9471,
+      "min_s": 0.8792,
+      "max_s": 1.0149,
+      "peak_mb": 15.04,
+      "repeat": 2
+    },
+    "ablation": {
+      "median_s": 0.0016,
+      "min_s": 0.0015,
+      "max_s": 0.0016,
+      "peak_mb": 0.06,
+      "repeat": 2
+    },
+    "multi_seed_summary": {
+      "median_s": 7.4271,
+      "min_s": 7.3192,
+      "max_s": 7.5351,
+      "peak_mb": 15.6,
+      "repeat": 2
+    },
+    "multi_seed_ablation": {
+      "median_s": 3.6493,
+      "min_s": 3.6481,
+      "max_s": 3.6505,
+      "peak_mb": 15.62,
+      "repeat": 2
+    }
+  },
+  "total_median_s": 12.0251,
+  "logs_per_s": 24202.3,
+  "budget_gate": {
+    "single_run_under_60s": true,
+    "peak_under_256mb": true
+  }
+}

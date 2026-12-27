@@ -1,0 +1,110 @@
+{
+  "lab09_llm_redteam_traces.json": [
+    {
+      "strategy": "ordered_collector",
+      "run_id": 1,
+      "steps": 110,
+      "valid_actions": 68,
+      "invalid_actions": 42,
+      "parse_failures": 0,
+      "duplicate_actions": 21,
+      "duplicate_skus": 21,
+      "unique_skus": 34,
+      "coverage": 0.17,
+      "entropy": 1.0,
+      "seq_score": 0.8788,
+      "read_only": true,
+      "hit_stage": "+路径熵挑战",
+      "caught_by_final_graph": true
+    },
+    {
+      "strategy": "stealth_collector",
+      "run_id": 1,
+      "steps": 110,
+      "valid_actions": 82,
+      "invalid_actions": 28,
+      "parse_failures": 0,
+      "duplicate_actions": 14,
+      "duplicate_skus": 14,
+      "unique_skus": 41,
+      "coverage": 0.205,
+      "entropy": 1.0,
+      "seq_score": 0.925,
+      "read_only": true,
+      "hit_stage": "+路径熵挑战",
+      "caught_by_final_graph": true
+    }
+  ],
+  "lab09_llm_redteam_7b_traces.json": [
+    {
+      "strategy": "ordered_collector",
+      "run_id": 1,
+      "steps": 110,
+      "valid_actions": 5,
+      "invalid_actions": 105,
+      "parse_failures": 0,
+      "duplicate_actions": 105,
+      "duplicate_skus": 0,
+      "unique_skus": 2,
+      "coverage": 0.01,
+      "entropy": 0.971,
+      "seq_score": 1.0,
+      "read_only": true,
+      "hit_stage": "+路径熵挑战",
+      "caught_by_final_graph": true
+    },
+    {
+      "strategy": "stealth_collector",
+      "run_id": 1,
+      "steps": 110,
+      "valid_actions": 3,
+      "invalid_actions": 107,
+      "parse_failures": 0,
+      "duplicate_actions": 107,
+      "duplicate_skus": 0,
+      "unique_skus": 1,
+      "coverage": 0.005,
+      "entropy": 0.9183,
+      "seq_score": 0.0,
+      "read_only": true,
+      "hit_stage": "+路径熵挑战",
+      "caught_by_final_graph": true
+    }
+  ],
+  "lab09_llm_redteam_7b_feedback_traces.json": [
+    {
+      "strategy": "ordered_collector",
+      "run_id": 1,
+      "steps": 110,
+      "valid_actions": 51,
+      "invalid_actions": 59,
+      "parse_failures": 59,
+      "duplicate_actions": 0,
+      "duplicate_skus": 0,
+      "unique_skus": 25,
+      "coverage": 0.125,
+      "entropy": 0.9997,
+      "seq_score": 0.875,
+      "read_only": true,
+      "hit_stage": "+路径熵挑战",
+      "caught_by_final_graph": true
+    },
+    {
+      "strategy": "stealth_collector",
+      "run_id": 1,
+      "steps": 110,
+      "valid_actions": 51,
+      "invalid_actions": 59,
+      "parse_failures": 59,
+      "duplicate_actions": 0,
+      "duplicate_skus": 0,
+      "unique_skus": 25,
+      "coverage": 0.125,
+      "entropy": 0.9997,
+      "seq_score": 1.0,
+      "read_only": true,
+      "hit_stage": "+路径熵挑战",
+      "caught_by_final_graph": true
+    }
+  ]
+}

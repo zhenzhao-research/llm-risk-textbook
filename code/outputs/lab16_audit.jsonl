@@ -1,0 +1,200 @@
+{"ts": 1798380557.865835, "ctx": {"score": 0.7428856273035982, "device_risk": false, "whitelist": false, "attempts": 3}, "action": "allow", "rule_id": "default", "reason": "no rule hit"}
+{"ts": 1798380557.8658686, "ctx": {"score": 0.23511992424077377, "device_risk": false, "whitelist": false, "attempts": 5}, "action": "allow", "rule_id": "default", "reason": "no rule hit"}
+{"ts": 1798380557.8658872, "ctx": {"score": 0.24415243961556254, "device_risk": false, "whitelist": false, "attempts": 4}, "action": "allow", "rule_id": "default", "reason": "no rule hit"}
+{"ts": 1798380557.8659072, "ctx": {"score": 0.21574824911556745, "device_risk": true, "whitelist": false, "attempts": 2}, "action": "allow", "rule_id": "default", "reason": "no rule hit"}
+{"ts": 1798380557.8659258, "ctx": {"score": 0.4156188170809032, "device_risk": false, "whitelist": false, "attempts": 1}, "action": "allow", "rule_id": "default", "reason": "no rule hit"}
+{"ts": 1798380557.8659408, "ctx": {"score": 0.7939902902453226, "device_risk": false, "whitelist": false, "attempts": 6}, "action": "review", "rule_id": "R3", "reason": "单日尝试超过 5 次转人工"}
+{"ts": 1798380557.8659596, "ctx": {"score": 0.8640288829517819, "device_risk": false, "whitelist": false, "attempts": 4}, "action": "review", "rule_id": "R4", "reason": "高分转人工"}
+{"ts": 1798380557.865975, "ctx": {"score": 0.7501117946847243, "device_risk": false, "whitelist": false, "attempts": 8}, "action": "review", "rule_id": "R3", "reason": "单日尝试超过 5 次转人工"}
+{"ts": 1798380557.86599, "ctx": {"score": 0.7369690011768539, "device_risk": false, "whitelist": false, "attempts": 8}, "action": "review", "rule_id": "R3", "reason": "单日尝试超过 5 次转人工"}
+{"ts": 1798380557.8660047, "ctx": {"score": 0.864662929325098, "device_risk": false, "whitelist": false, "attempts": 8}, "action": "review", "rule_id": "R3", "reason": "单日尝试超过 5 次转人工"}
+{"ts": 1798380557.866023, "ctx": {"score": 0.1291942780603641, "device_risk": false, "whitelist": false, "attempts": 4}, "action": "allow", "rule_id": "default", "reason": "no rule hit"}
+{"ts": 1798380557.8660421, "ctx": {"score": 0.311164215334347, "device_risk": false, "whitelist": false, "attempts": 2}, "action": "allow", "rule_id": "default", "reason": "no rule hit"}
+{"ts": 1798380557.8660614, "ctx": {"score": 0.5814145289808971, "device_risk": false, "whitelist": false, "attempts": 5}, "action": "allow", "rule_id": "default", "reason": "no rule hit"}
+{"ts": 1798380557.86608, "ctx": {"score": 0.332604625203343, "device_risk": false, "whitelist": false, "attempts": 2}, "action": "allow", "rule_id": "default", "reason": "no rule hit"}
+{"ts": 1798380557.8660986, "ctx": {"score": 0.46176943331079634, "device_risk": false, "whitelist": false, "attempts": 4}, "action": "allow", "rule_id": "default", "reason": "no rule hit"}
+{"ts": 1798380557.866113, "ctx": {"score": 0.15011469691136514, "device_risk": false, "whitelist": false, "attempts": 7}, "action": "review", "rule_id": "R3", "reason": "单日尝试超过 5 次转人工"}
+{"ts": 1798380557.866132, "ctx": {"score": 0.8572569328961415, "device_risk": false, "whitelist": false, "attempts": 2}, "action": "review", "rule_id": "R4", "reason": "高分转人工"}
+{"ts": 1798380557.8661504, "ctx": {"score": 0.6285627259621295, "device_risk": false, "whitelist": false, "attempts": 3}, "action": "allow", "rule_id": "default", "reason": "no rule hit"}
+{"ts": 1798380557.8661652, "ctx": {"score": 0.12992507492256844, "device_risk": false, "whitelist": false, "attempts": 7}, "action": "review", "rule_id": "R3", "reason": "单日尝试超过 5 次转人工"}
+{"ts": 1798380557.866197, "ctx": {"score": 0.5411276242077894, "device_risk": false, "whitelist": false, "attempts": 5}, "action": "allow", "rule_id": "default", "reason": "no rule hit"}
+{"ts": 1798380557.866212, "ctx": {"score": 0.43679346487922033, "device_risk": false, "whitelist": false, "attempts": 8}, "action": "review", "rule_id": "R3", "reason": "单日尝试超过 5 次转人工"}
+{"ts": 1798380557.8662312, "ctx": {"score": 0.10063140325753472, "device_risk": true, "whitelist": false, "attempts": 5}, "action": "allow", "rule_id": "default", "reason": "no rule hit"}
+{"ts": 1798380557.8662596, "ctx": {"score": 0.8984722875703363, "device_risk": false, "whitelist": false, "attempts": 0}, "action": "review", "rule_id": "R4", "reason": "高分转人工"}
+{"ts": 1798380557.8662784, "ctx": {"score": 0.5373103594709027, "device_risk": false, "whitelist": false, "attempts": 2}, "action": "allow", "rule_id": "default", "reason": "no rule hit"}
+{"ts": 1798380557.8662965, "ctx": {"score": 0.7173504154487823, "device_risk": false, "whitelist": false, "attempts": 1}, "action": "allow", "rule_id": "default", "reason": "no rule hit"}
+{"ts": 1798380557.8663154, "ctx": {"score": 0.016953804972205333, "device_risk": false, "whitelist": false, "attempts": 0}, "action": "allow", "rule_id": "default", "reason": "no rule hit"}
+{"ts": 1798380557.8663301, "ctx": {"score": 0.9637448770587791, "device_risk": false, "whitelist": false, "attempts": 7}, "action": "review", "rule_id": "R3", "reason": "单日尝试超过 5 次转人工"}
+{"ts": 1798380557.866349, "ctx": {"score": 0.7115294658018593, "device_risk": false, "whitelist": false, "attempts": 3}, "action": "allow", "rule_id": "default", "reason": "no rule hit"}
+{"ts": 1798380557.8663926, "ctx": {"score": 0.16884095823517853, "device_risk": false, "whitelist": false, "attempts": 2}, "action": "allow", "rule_id": "default", "reason": "no rule hit"}
+{"ts": 1798380557.8664076, "ctx": {"score": 0.7008539005725697, "device_risk": false, "whitelist": false, "attempts": 7}, "action": "review", "rule_id": "R3", "reason": "单日尝试超过 5 次转人工"}
+{"ts": 1798380557.8664224, "ctx": {"score": 0.22860814847504807, "device_risk": false, "whitelist": false, "attempts": 7}, "action": "review", "rule_id": "R3", "reason": "单日尝试超过 5 次转人工"}
+{"ts": 1798380557.8664849, "ctx": {"score": 0.8101353991030706, "device_risk": false, "whitelist": false, "attempts": 5}, "action": "review", "rule_id": "R4", "reason": "高分转人工"}
+{"ts": 1798380557.8665001, "ctx": {"score": 0.23274295129571776, "device_risk": false, "whitelist": false, "attempts": 6}, "action": "review", "rule_id": "R3", "reason": "单日尝试超过 5 次转人工"}
+{"ts": 1798380557.866515, "ctx": {"score": 0.6501507706156556, "device_risk": false, "whitelist": false, "attempts": 7}, "action": "review", "rule_id": "R3", "reason": "单日尝试超过 5 次转人工"}
+{"ts": 1798380557.8665335, "ctx": {"score": 0.8170986826756466, "device_risk": false, "whitelist": false, "attempts": 4}, "action": "review", "rule_id": "R4", "reason": "高分转人工"}
+{"ts": 1798380557.8665526, "ctx": {"score": 0.26971952085993545, "device_risk": false, "whitelist": false, "attempts": 1}, "action": "allow", "rule_id": "default", "reason": "no rule hit"}
+{"ts": 1798380557.8665712, "ctx": {"score": 0.7395471304108424, "device_risk": false, "whitelist": false, "attempts": 1}, "action": "allow", "rule_id": "default", "reason": "no rule hit"}
+{"ts": 1798380557.8665903, "ctx": {"score": 0.8949746940805734, "device_risk": false, "whitelist": false, "attempts": 2}, "action": "review", "rule_id": "R4", "reason": "高分转人工"}
+{"ts": 1798380557.8666096, "ctx": {"score": 0.4406215183689992, "device_risk": false, "whitelist": false, "attempts": 0}, "action": "allow", "rule_id": "default", "reason": "no rule hit"}
+{"ts": 1798380557.8666286, "ctx": {"score": 0.6435735613091605, "device_risk": false, "whitelist": false, "attempts": 1}, "action": "allow", "rule_id": "default", "reason": "no rule hit"}
+{"ts": 1798380557.8666437, "ctx": {"score": 0.6217148801976436, "device_risk": false, "whitelist": false, "attempts": 6}, "action": "review", "rule_id": "R3", "reason": "单日尝试超过 5 次转人工"}
+{"ts": 1798380557.8666642, "ctx": {"score": 0.3754538606753237, "device_risk": false, "whitelist": false, "attempts": 2}, "action": "allow", "rule_id": "default", "reason": "no rule hit"}
+{"ts": 1798380557.866674, "ctx": {"score": 0.5132824630769054, "device_risk": true, "whitelist": false, "attempts": 2}, "action": "block", "rule_id": "R1", "reason": "高风险设备拒绝"}
+{"ts": 1798380557.8666928, "ctx": {"score": 0.15162877630236482, "device_risk": false, "whitelist": false, "attempts": 2}, "action": "allow", "rule_id": "default", "reason": "no rule hit"}
+{"ts": 1798380557.8667116, "ctx": {"score": 0.15428928154006438, "device_risk": false, "whitelist": false, "attempts": 0}, "action": "allow", "rule_id": "default", "reason": "no rule hit"}
+{"ts": 1798380557.8667412, "ctx": {"score": 0.9450182299847637, "device_risk": false, "whitelist": false, "attempts": 1}, "action": "review", "rule_id": "R4", "reason": "高分转人工"}
+{"ts": 1798380557.8667562, "ctx": {"score": 0.26658936189550975, "device_risk": false, "whitelist": false, "attempts": 6}, "action": "review", "rule_id": "R3", "reason": "单日尝试超过 5 次转人工"}
+{"ts": 1798380557.866771, "ctx": {"score": 0.9596289899897004, "device_risk": false, "whitelist": false, "attempts": 8}, "action": "review", "rule_id": "R3", "reason": "单日尝试超过 5 次转人工"}
+{"ts": 1798380557.8667898, "ctx": {"score": 0.14858559632353818, "device_risk": false, "whitelist": false, "attempts": 0}, "action": "allow", "rule_id": "default", "reason": "no rule hit"}
+{"ts": 1798380557.866805, "ctx": {"score": 0.47872934188874816, "device_risk": false, "whitelist": false, "attempts": 6}, "action": "review", "rule_id": "R3", "reason": "单日尝试超过 5 次转人工"}
+{"ts": 1798380557.8668199, "ctx": {"score": 0.2357120744815414, "device_risk": false, "whitelist": false, "attempts": 7}, "action": "review", "rule_id": "R3", "reason": "单日尝试超过 5 次转人工"}
+{"ts": 1798380557.8668385, "ctx": {"score": 0.5810860720353226, "device_risk": false, "whitelist": false, "attempts": 3}, "action": "allow", "rule_id": "default", "reason": "no rule hit"}
+{"ts": 1798380557.8668697, "ctx": {"score": 0.3878620112823603, "device_risk": false, "whitelist": false, "attempts": 0}, "action": "allow", "rule_id": "default", "reason": "no rule hit"}
+{"ts": 1798380557.8668885, "ctx": {"score": 0.3193641658044569, "device_risk": false, "whitelist": false, "attempts": 1}, "action": "allow", "rule_id": "default", "reason": "no rule hit"}
+{"ts": 1798380557.8669035, "ctx": {"score": 0.14886567032053954, "device_risk": false, "whitelist": false, "attempts": 6}, "action": "review", "rule_id": "R3", "reason": "单日尝试超过 5 次转人工"}
+{"ts": 1798380557.866923, "ctx": {"score": 0.10737050322421748, "device_risk": true, "whitelist": false, "attempts": 3}, "action": "allow", "rule_id": "default", "reason": "no rule hit"}
+{"ts": 1798380557.8669426, "ctx": {"score": 0.6435390776614515, "device_risk": false, "whitelist": false, "attempts": 0}, "action": "allow", "rule_id": "default", "reason": "no rule hit"}
+{"ts": 1798380557.8669584, "ctx": {"score": 0.28433235011053315, "device_risk": false, "whitelist": false, "attempts": 6}, "action": "review", "rule_id": "R3", "reason": "单日尝试超过 5 次转人工"}
+{"ts": 1798380557.8669772, "ctx": {"score": 0.4732311277366086, "device_risk": false, "whitelist": false, "attempts": 3}, "action": "allow", "rule_id": "default", "reason": "no rule hit"}
+{"ts": 1798380557.8669918, "ctx": {"score": 0.9620167198116965, "device_risk": false, "whitelist": false, "attempts": 8}, "action": "review", "rule_id": "R3", "reason": "单日尝试超过 5 次转人工"}
+{"ts": 1798380557.867007, "ctx": {"score": 0.39749526724885786, "device_risk": false, "whitelist": false, "attempts": 8}, "action": "review", "rule_id": "R3", "reason": "单日尝试超过 5 次转人工"}
+{"ts": 1798380557.8670256, "ctx": {"score": 0.6659315629353488, "device_risk": false, "whitelist": false, "attempts": 3}, "action": "allow", "rule_id": "default", "reason": "no rule hit"}
+{"ts": 1798380557.8670447, "ctx": {"score": 0.9454276729059664, "device_risk": false, "whitelist": false, "attempts": 2}, "action": "review", "rule_id": "R4", "reason": "高分转人工"}
+{"ts": 1798380557.8670661, "ctx": {"score": 0.7704679556151881, "device_risk": false, "whitelist": false, "attempts": 8}, "action": "review", "rule_id": "R3", "reason": "单日尝试超过 5 次转人工"}
+{"ts": 1798380557.8670878, "ctx": {"score": 0.8668668061899333, "device_risk": false, "whitelist": false, "attempts": 8}, "action": "review", "rule_id": "R3", "reason": "单日尝试超过 5 次转人工"}
+{"ts": 1798380557.8671172, "ctx": {"score": 0.30612900038304514, "device_risk": false, "whitelist": false, "attempts": 2}, "action": "allow", "rule_id": "default", "reason": "no rule hit"}
+{"ts": 1798380557.867133, "ctx": {"score": 0.058586088561150884, "device_risk": false, "whitelist": false, "attempts": 8}, "action": "review", "rule_id": "R3", "reason": "单日尝试超过 5 次转人工"}
+{"ts": 1798380557.8671427, "ctx": {"score": 0.6079177153891758, "device_risk": true, "whitelist": true, "attempts": 7}, "action": "block", "rule_id": "R1", "reason": "高风险设备拒绝"}
+{"ts": 1798380557.8671618, "ctx": {"score": 0.9399450082104861, "device_risk": false, "whitelist": false, "attempts": 4}, "action": "review", "rule_id": "R4", "reason": "高分转人工"}
+{"ts": 1798380557.8671808, "ctx": {"score": 0.7959940946863041, "device_risk": false, "whitelist": false, "attempts": 3}, "action": "allow", "rule_id": "default", "reason": "no rule hit"}
+{"ts": 1798380557.8671954, "ctx": {"score": 0.5939210600419571, "device_risk": false, "whitelist": false, "attempts": 7}, "action": "review", "rule_id": "R3", "reason": "单日尝试超过 5 次转人工"}
+{"ts": 1798380557.8672051, "ctx": {"score": 0.6015791671884556, "device_risk": true, "whitelist": false, "attempts": 6}, "action": "block", "rule_id": "R1", "reason": "高风险设备拒绝"}
+{"ts": 1798380557.8672152, "ctx": {"score": 0.8987695645180177, "device_risk": true, "whitelist": false, "attempts": 0}, "action": "block", "rule_id": "R1", "reason": "高风险设备拒绝"}
+{"ts": 1798380557.867234, "ctx": {"score": 0.9950666241850902, "device_risk": false, "whitelist": false, "attempts": 3}, "action": "review", "rule_id": "R4", "reason": "高分转人工"}
+{"ts": 1798380557.8672624, "ctx": {"score": 0.051240521868622046, "device_risk": false, "whitelist": false, "attempts": 6}, "action": "review", "rule_id": "R3", "reason": "单日尝试超过 5 次转人工"}
+{"ts": 1798380557.867282, "ctx": {"score": 0.8955519443557134, "device_risk": false, "whitelist": false, "attempts": 5}, "action": "review", "rule_id": "R4", "reason": "高分转人工"}
+{"ts": 1798380557.8673015, "ctx": {"score": 0.5480638870993205, "device_risk": false, "whitelist": false, "attempts": 2}, "action": "allow", "rule_id": "default", "reason": "no rule hit"}
+{"ts": 1798380557.8673315, "ctx": {"score": 0.39074988632881247, "device_risk": false, "whitelist": false, "attempts": 0}, "action": "allow", "rule_id": "default", "reason": "no rule hit"}
+{"ts": 1798380557.8673508, "ctx": {"score": 0.31389204441476715, "device_risk": false, "whitelist": false, "attempts": 3}, "action": "allow", "rule_id": "default", "reason": "no rule hit"}
+{"ts": 1798380557.8673823, "ctx": {"score": 0.2836253476467633, "device_risk": false, "whitelist": false, "attempts": 3}, "action": "allow", "rule_id": "default", "reason": "no rule hit"}
+{"ts": 1798380557.8673975, "ctx": {"score": 0.319731045770296, "device_risk": false, "whitelist": false, "attempts": 7}, "action": "review", "rule_id": "R3", "reason": "单日尝试超过 5 次转人工"}
+{"ts": 1798380557.8674166, "ctx": {"score": 0.17437334985934694, "device_risk": false, "whitelist": false, "attempts": 5}, "action": "allow", "rule_id": "default", "reason": "no rule hit"}
+{"ts": 1798380557.867481, "ctx": {"score": 0.9094206183899607, "device_risk": false, "whitelist": false, "attempts": 4}, "action": "review", "rule_id": "R4", "reason": "高分转人工"}
+{"ts": 1798380557.8675008, "ctx": {"score": 0.2830538367219707, "device_risk": false, "whitelist": false, "attempts": 4}, "action": "allow", "rule_id": "default", "reason": "no rule hit"}
+{"ts": 1798380557.86752, "ctx": {"score": 0.12170839705967351, "device_risk": false, "whitelist": false, "attempts": 1}, "action": "allow", "rule_id": "default", "reason": "no rule hit"}
+{"ts": 1798380557.8675358, "ctx": {"score": 0.9623979339150525, "device_risk": false, "whitelist": false, "attempts": 6}, "action": "review", "rule_id": "R3", "reason": "单日尝试超过 5 次转人工"}
+{"ts": 1798380557.8675551, "ctx": {"score": 0.20291104383999237, "device_risk": false, "whitelist": false, "attempts": 1}, "action": "allow", "rule_id": "default", "reason": "no rule hit"}
+{"ts": 1798380557.867574, "ctx": {"score": 0.08780017856236155, "device_risk": false, "whitelist": false, "attempts": 2}, "action": "allow", "rule_id": "default", "reason": "no rule hit"}
+{"ts": 1798380557.8675933, "ctx": {"score": 0.745881096617865, "device_risk": false, "whitelist": false, "attempts": 4}, "action": "allow", "rule_id": "default", "reason": "no rule hit"}
+{"ts": 1798380557.8676026, "ctx": {"score": 0.9823054493384537, "device_risk": true, "whitelist": false, "attempts": 4}, "action": "block", "rule_id": "R1", "reason": "高风险设备拒绝"}
+{"ts": 1798380557.867622, "ctx": {"score": 0.007334470958646033, "device_risk": false, "whitelist": false, "attempts": 2}, "action": "allow", "rule_id": "default", "reason": "no rule hit"}
+{"ts": 1798380557.8676405, "ctx": {"score": 0.32046063037951167, "device_risk": false, "whitelist": false, "attempts": 3}, "action": "allow", "rule_id": "default", "reason": "no rule hit"}
+{"ts": 1798380557.8676598, "ctx": {"score": 0.8480485661807511, "device_risk": false, "whitelist": false, "attempts": 4}, "action": "review", "rule_id": "R4", "reason": "高分转人工"}
+{"ts": 1798380557.8676789, "ctx": {"score": 0.23954099544184837, "device_risk": false, "whitelist": false, "attempts": 5}, "action": "allow", "rule_id": "default", "reason": "no rule hit"}
+{"ts": 1798380557.867694, "ctx": {"score": 0.8328164938698006, "device_risk": false, "whitelist": false, "attempts": 8}, "action": "review", "rule_id": "R3", "reason": "单日尝试超过 5 次转人工"}
+{"ts": 1798380557.8677132, "ctx": {"score": 0.19134751562751728, "device_risk": true, "whitelist": false, "attempts": 3}, "action": "allow", "rule_id": "default", "reason": "no rule hit"}
+{"ts": 1798380557.8677278, "ctx": {"score": 0.48902341701045027, "device_risk": false, "whitelist": false, "attempts": 6}, "action": "review", "rule_id": "R3", "reason": "单日尝试超过 5 次转人工"}
+{"ts": 1798380557.8677425, "ctx": {"score": 0.7396824379760043, "device_risk": false, "whitelist": false, "attempts": 6}, "action": "review", "rule_id": "R3", "reason": "单日尝试超过 5 次转人工"}
+{"ts": 1798380557.8677611, "ctx": {"score": 0.34631092662406215, "device_risk": false, "whitelist": false, "attempts": 3}, "action": "allow", "rule_id": "default", "reason": "no rule hit"}
+{"ts": 1798380557.8677762, "ctx": {"score": 0.9374481816230134, "device_risk": false, "whitelist": false, "attempts": 8}, "action": "review", "rule_id": "R3", "reason": "单日尝试超过 5 次转人工"}
+{"ts": 1798380557.8677952, "ctx": {"score": 0.5194832853708699, "device_risk": false, "whitelist": false, "attempts": 2}, "action": "allow", "rule_id": "default", "reason": "no rule hit"}
+{"ts": 1798380557.867805, "ctx": {"score": 0.9058556494464275, "device_risk": true, "whitelist": false, "attempts": 1}, "action": "block", "rule_id": "R1", "reason": "高风险设备拒绝"}
+{"ts": 1798380557.8678298, "ctx": {"score": 0.6474548524099921, "device_risk": false, "whitelist": false, "attempts": 3}, "action": "allow", "rule_id": "default", "reason": "no rule hit"}
+{"ts": 1798380557.8678446, "ctx": {"score": 0.4024982620430191, "device_risk": false, "whitelist": false, "attempts": 6}, "action": "review", "rule_id": "R3", "reason": "单日尝试超过 5 次转人工"}
+{"ts": 1798380557.8678763, "ctx": {"score": 0.11473084655374288, "device_risk": false, "whitelist": false, "attempts": 4}, "action": "allow", "rule_id": "default", "reason": "no rule hit"}
+{"ts": 1798380557.8678951, "ctx": {"score": 0.7833710034078178, "device_risk": false, "whitelist": false, "attempts": 0}, "action": "allow", "rule_id": "default", "reason": "no rule hit"}
+{"ts": 1798380557.8679144, "ctx": {"score": 0.710018461695337, "device_risk": false, "whitelist": false, "attempts": 0}, "action": "allow", "rule_id": "default", "reason": "no rule hit"}
+{"ts": 1798380557.8679335, "ctx": {"score": 0.009849057121969151, "device_risk": false, "whitelist": false, "attempts": 0}, "action": "allow", "rule_id": "default", "reason": "no rule hit"}
+{"ts": 1798380557.867952, "ctx": {"score": 0.03245565215705648, "device_risk": false, "whitelist": false, "attempts": 4}, "action": "allow", "rule_id": "default", "reason": "no rule hit"}
+{"ts": 1798380557.867967, "ctx": {"score": 0.1353867585374926, "device_risk": false, "whitelist": false, "attempts": 6}, "action": "review", "rule_id": "R3", "reason": "单日尝试超过 5 次转人工"}
+{"ts": 1798380557.8679862, "ctx": {"score": 0.6433030860933874, "device_risk": false, "whitelist": false, "attempts": 2}, "action": "allow", "rule_id": "default", "reason": "no rule hit"}
+{"ts": 1798380557.8680017, "ctx": {"score": 0.27824620433362446, "device_risk": true, "whitelist": false, "attempts": 6}, "action": "review", "rule_id": "R3", "reason": "单日尝试超过 5 次转人工"}
+{"ts": 1798380557.8680203, "ctx": {"score": 0.7395805872893769, "device_risk": false, "whitelist": false, "attempts": 5}, "action": "allow", "rule_id": "default", "reason": "no rule hit"}
+{"ts": 1798380557.868035, "ctx": {"score": 0.031164263459427577, "device_risk": false, "whitelist": false, "attempts": 6}, "action": "review", "rule_id": "R3", "reason": "单日尝试超过 5 次转人工"}
+{"ts": 1798380557.8680537, "ctx": {"score": 0.3132955326099772, "device_risk": false, "whitelist": false, "attempts": 0}, "action": "allow", "rule_id": "default", "reason": "no rule hit"}
+{"ts": 1798380557.8680727, "ctx": {"score": 0.0046417275536616565, "device_risk": false, "whitelist": false, "attempts": 3}, "action": "allow", "rule_id": "default", "reason": "no rule hit"}
+{"ts": 1798380557.8680875, "ctx": {"score": 0.8292515159251966, "device_risk": false, "whitelist": false, "attempts": 7}, "action": "review", "rule_id": "R3", "reason": "单日尝试超过 5 次转人工"}
+{"ts": 1798380557.8681192, "ctx": {"score": 0.7982738056814077, "device_risk": false, "whitelist": false, "attempts": 2}, "action": "allow", "rule_id": "default", "reason": "no rule hit"}
+{"ts": 1798380557.8681347, "ctx": {"score": 0.8388476083147463, "device_risk": false, "whitelist": false, "attempts": 8}, "action": "review", "rule_id": "R3", "reason": "单日尝试超过 5 次转人工"}
+{"ts": 1798380557.8681495, "ctx": {"score": 0.18208125986304036, "device_risk": false, "whitelist": false, "attempts": 6}, "action": "review", "rule_id": "R3", "reason": "单日尝试超过 5 次转人工"}
+{"ts": 1798380557.8681593, "ctx": {"score": 0.8476227864658809, "device_risk": true, "whitelist": false, "attempts": 2}, "action": "block", "rule_id": "R1", "reason": "高风险设备拒绝"}
+{"ts": 1798380557.8681796, "ctx": {"score": 0.23822048960093034, "device_risk": true, "whitelist": false, "attempts": 1}, "action": "allow", "rule_id": "default", "reason": "no rule hit"}
+{"ts": 1798380557.8681986, "ctx": {"score": 0.5044742447124864, "device_risk": false, "whitelist": false, "attempts": 1}, "action": "allow", "rule_id": "default", "reason": "no rule hit"}
+{"ts": 1798380557.8682132, "ctx": {"score": 0.8779112919217135, "device_risk": false, "whitelist": false, "attempts": 8}, "action": "review", "rule_id": "R3", "reason": "单日尝试超过 5 次转人工"}
+{"ts": 1798380557.8682323, "ctx": {"score": 0.5168743957036672, "device_risk": false, "whitelist": false, "attempts": 5}, "action": "allow", "rule_id": "default", "reason": "no rule hit"}
+{"ts": 1798380557.8682508, "ctx": {"score": 0.43817551974500635, "device_risk": false, "whitelist": false, "attempts": 2}, "action": "allow", "rule_id": "default", "reason": "no rule hit"}
+{"ts": 1798380557.8682652, "ctx": {"score": 0.5346208349767076, "device_risk": false, "whitelist": false, "attempts": 7}, "action": "review", "rule_id": "R3", "reason": "单日尝试超过 5 次转人工"}
+{"ts": 1798380557.8682978, "ctx": {"score": 0.779948594163636, "device_risk": false, "whitelist": false, "attempts": 3}, "action": "allow", "rule_id": "default", "reason": "no rule hit"}
+{"ts": 1798380557.868313, "ctx": {"score": 0.13834759930001084, "device_risk": false, "whitelist": false, "attempts": 7}, "action": "review", "rule_id": "R3", "reason": "单日尝试超过 5 次转人工"}
+{"ts": 1798380557.8683324, "ctx": {"score": 0.2783713493015192, "device_risk": false, "whitelist": false, "attempts": 2}, "action": "allow", "rule_id": "default", "reason": "no rule hit"}
+{"ts": 1798380557.8683753, "ctx": {"score": 0.4784561275896635, "device_risk": false, "whitelist": false, "attempts": 0}, "action": "allow", "rule_id": "default", "reason": "no rule hit"}
+{"ts": 1798380557.8683946, "ctx": {"score": 0.027624972190729014, "device_risk": false, "whitelist": false, "attempts": 4}, "action": "allow", "rule_id": "default", "reason": "no rule hit"}
+{"ts": 1798380557.8684573, "ctx": {"score": 0.40515982424475283, "device_risk": false, "whitelist": false, "attempts": 5}, "action": "allow", "rule_id": "default", "reason": "no rule hit"}
+{"ts": 1798380557.8684762, "ctx": {"score": 0.7003709126549854, "device_risk": false, "whitelist": false, "attempts": 4}, "action": "allow", "rule_id": "default", "reason": "no rule hit"}
+{"ts": 1798380557.868495, "ctx": {"score": 0.7946571708495477, "device_risk": false, "whitelist": false, "attempts": 3}, "action": "allow", "rule_id": "default", "reason": "no rule hit"}
+{"ts": 1798380557.8685138, "ctx": {"score": 0.5988302984380433, "device_risk": false, "whitelist": false, "attempts": 0}, "action": "allow", "rule_id": "default", "reason": "no rule hit"}
+{"ts": 1798380557.868533, "ctx": {"score": 0.7032367692400725, "device_risk": false, "whitelist": false, "attempts": 0}, "action": "allow", "rule_id": "default", "reason": "no rule hit"}
+{"ts": 1798380557.8685517, "ctx": {"score": 0.8786207730891578, "device_risk": false, "whitelist": false, "attempts": 0}, "action": "review", "rule_id": "R4", "reason": "高分转人工"}
+{"ts": 1798380557.868571, "ctx": {"score": 0.5409348060659558, "device_risk": false, "whitelist": false, "attempts": 5}, "action": "allow", "rule_id": "default", "reason": "no rule hit"}
+{"ts": 1798380557.8685858, "ctx": {"score": 0.29859092242465535, "device_risk": false, "whitelist": false, "attempts": 7}, "action": "review", "rule_id": "R3", "reason": "单日尝试超过 5 次转人工"}
+{"ts": 1798380557.8686006, "ctx": {"score": 0.2595289144711459, "device_risk": false, "whitelist": false, "attempts": 6}, "action": "review", "rule_id": "R3", "reason": "单日尝试超过 5 次转人工"}
+{"ts": 1798380557.8686192, "ctx": {"score": 0.7261528309340542, "device_risk": false, "whitelist": false, "attempts": 2}, "action": "allow", "rule_id": "default", "reason": "no rule hit"}
+{"ts": 1798380557.8686342, "ctx": {"score": 0.027588052000675267, "device_risk": false, "whitelist": false, "attempts": 7}, "action": "review", "rule_id": "R3", "reason": "单日尝试超过 5 次转人工"}
+{"ts": 1798380557.868649, "ctx": {"score": 0.7957637065184864, "device_risk": false, "whitelist": false, "attempts": 7}, "action": "review", "rule_id": "R3", "reason": "单日尝试超过 5 次转人工"}
+{"ts": 1798380557.8686607, "ctx": {"score": 0.47693428707908236, "device_risk": true, "whitelist": true, "attempts": 4}, "action": "allow", "rule_id": "R2", "reason": "白名单放行（需严格准入）"}
+{"ts": 1798380557.8686798, "ctx": {"score": 0.6394688851748314, "device_risk": false, "whitelist": false, "attempts": 4}, "action": "allow", "rule_id": "default", "reason": "no rule hit"}
+{"ts": 1798380557.8686945, "ctx": {"score": 0.11127138914431478, "device_risk": false, "whitelist": false, "attempts": 7}, "action": "review", "rule_id": "R3", "reason": "单日尝试超过 5 次转人工"}
+{"ts": 1798380557.868709, "ctx": {"score": 0.0305662261169114, "device_risk": false, "whitelist": false, "attempts": 6}, "action": "review", "rule_id": "R3", "reason": "单日尝试超过 5 次转人工"}
+{"ts": 1798380557.8687246, "ctx": {"score": 0.6345824456654288, "device_risk": false, "whitelist": false, "attempts": 6}, "action": "review", "rule_id": "R3", "reason": "单日尝试超过 5 次转人工"}
+{"ts": 1798380557.8687432, "ctx": {"score": 0.724698699867491, "device_risk": false, "whitelist": false, "attempts": 1}, "action": "allow", "rule_id": "default", "reason": "no rule hit"}
+{"ts": 1798380557.8687615, "ctx": {"score": 0.09608651881807295, "device_risk": false, "whitelist": false, "attempts": 0}, "action": "allow", "rule_id": "default", "reason": "no rule hit"}
+{"ts": 1798380557.8687804, "ctx": {"score": 0.12643242343667038, "device_risk": false, "whitelist": false, "attempts": 1}, "action": "allow", "rule_id": "default", "reason": "no rule hit"}
+{"ts": 1798380557.8687987, "ctx": {"score": 0.622177025389934, "device_risk": false, "whitelist": false, "attempts": 4}, "action": "allow", "rule_id": "default", "reason": "no rule hit"}
+{"ts": 1798380557.8688085, "ctx": {"score": 0.9682737338557164, "device_risk": true, "whitelist": false, "attempts": 1}, "action": "block", "rule_id": "R1", "reason": "高风险设备拒绝"}
+{"ts": 1798380557.868827, "ctx": {"score": 0.40752101446107525, "device_risk": false, "whitelist": false, "attempts": 5}, "action": "allow", "rule_id": "default", "reason": "no rule hit"}
+{"ts": 1798380557.868846, "ctx": {"score": 0.8782917643507749, "device_risk": false, "whitelist": false, "attempts": 5}, "action": "review", "rule_id": "R4", "reason": "高分转人工"}
+{"ts": 1798380557.8688767, "ctx": {"score": 0.09931508849905324, "device_risk": false, "whitelist": false, "attempts": 5}, "action": "allow", "rule_id": "default", "reason": "no rule hit"}
+{"ts": 1798380557.8688955, "ctx": {"score": 0.2518871239967265, "device_risk": false, "whitelist": false, "attempts": 0}, "action": "allow", "rule_id": "default", "reason": "no rule hit"}
+{"ts": 1798380557.868914, "ctx": {"score": 0.2058926762241634, "device_risk": false, "whitelist": false, "attempts": 0}, "action": "allow", "rule_id": "default", "reason": "no rule hit"}
+{"ts": 1798380557.8689322, "ctx": {"score": 0.09292743183877339, "device_risk": false, "whitelist": false, "attempts": 4}, "action": "allow", "rule_id": "default", "reason": "no rule hit"}
+{"ts": 1798380557.8689518, "ctx": {"score": 0.42363270680553744, "device_risk": true, "whitelist": false, "attempts": 2}, "action": "allow", "rule_id": "default", "reason": "no rule hit"}
+{"ts": 1798380557.8689666, "ctx": {"score": 0.8300077680991133, "device_risk": false, "whitelist": false, "attempts": 8}, "action": "review", "rule_id": "R3", "reason": "单日尝试超过 5 次转人工"}
+{"ts": 1798380557.8689814, "ctx": {"score": 0.6785560852615155, "device_risk": false, "whitelist": false, "attempts": 8}, "action": "review", "rule_id": "R3", "reason": "单日尝试超过 5 次转人工"}
+{"ts": 1798380557.8690014, "ctx": {"score": 0.5392768470866179, "device_risk": false, "whitelist": false, "attempts": 0}, "action": "allow", "rule_id": "default", "reason": "no rule hit"}
+{"ts": 1798380557.8690164, "ctx": {"score": 0.4113588648231572, "device_risk": false, "whitelist": false, "attempts": 6}, "action": "review", "rule_id": "R3", "reason": "单日尝试超过 5 次转人工"}
+{"ts": 1798380557.869035, "ctx": {"score": 0.7537119144787656, "device_risk": false, "whitelist": false, "attempts": 1}, "action": "allow", "rule_id": "default", "reason": "no rule hit"}
+{"ts": 1798380557.8690445, "ctx": {"score": 0.8192810588683627, "device_risk": true, "whitelist": false, "attempts": 6}, "action": "block", "rule_id": "R1", "reason": "高风险设备拒绝"}
+{"ts": 1798380557.8690593, "ctx": {"score": 0.9413006918195755, "device_risk": false, "whitelist": false, "attempts": 8}, "action": "review", "rule_id": "R3", "reason": "单日尝试超过 5 次转人工"}
+{"ts": 1798380557.8690782, "ctx": {"score": 0.3560684086417323, "device_risk": false, "whitelist": false, "attempts": 5}, "action": "allow", "rule_id": "default", "reason": "no rule hit"}
+{"ts": 1798380557.869097, "ctx": {"score": 0.7248340866032845, "device_risk": false, "whitelist": false, "attempts": 3}, "action": "allow", "rule_id": "default", "reason": "no rule hit"}
+{"ts": 1798380557.8691156, "ctx": {"score": 0.4118522225909932, "device_risk": false, "whitelist": false, "attempts": 3}, "action": "allow", "rule_id": "default", "reason": "no rule hit"}
+{"ts": 1798380557.8691452, "ctx": {"score": 0.09768060121670552, "device_risk": false, "whitelist": false, "attempts": 2}, "action": "allow", "rule_id": "default", "reason": "no rule hit"}
+{"ts": 1798380557.8691602, "ctx": {"score": 0.5222394460744498, "device_risk": false, "whitelist": false, "attempts": 6}, "action": "review", "rule_id": "R3", "reason": "单日尝试超过 5 次转人工"}
+{"ts": 1798380557.8691943, "ctx": {"score": 0.15309837404971893, "device_risk": false, "whitelist": false, "attempts": 3}, "action": "allow", "rule_id": "default", "reason": "no rule hit"}
+{"ts": 1798380557.869213, "ctx": {"score": 0.7889108527984579, "device_risk": false, "whitelist": false, "attempts": 3}, "action": "allow", "rule_id": "default", "reason": "no rule hit"}
+{"ts": 1798380557.869233, "ctx": {"score": 0.09179117671325565, "device_risk": false, "whitelist": false, "attempts": 0}, "action": "allow", "rule_id": "default", "reason": "no rule hit"}
+{"ts": 1798380557.8692522, "ctx": {"score": 0.06664183575272897, "device_risk": false, "whitelist": false, "attempts": 0}, "action": "allow", "rule_id": "default", "reason": "no rule hit"}
+{"ts": 1798380557.869271, "ctx": {"score": 0.3513822689640046, "device_risk": false, "whitelist": false, "attempts": 3}, "action": "allow", "rule_id": "default", "reason": "no rule hit"}
+{"ts": 1798380557.8692858, "ctx": {"score": 0.7754260107578016, "device_risk": false, "whitelist": false, "attempts": 7}, "action": "review", "rule_id": "R3", "reason": "单日尝试超过 5 次转人工"}
+{"ts": 1798380557.8693168, "ctx": {"score": 0.39771555210631104, "device_risk": false, "whitelist": false, "attempts": 3}, "action": "allow", "rule_id": "default", "reason": "no rule hit"}
+{"ts": 1798380557.8693316, "ctx": {"score": 0.3025477526593182, "device_risk": false, "whitelist": false, "attempts": 6}, "action": "review", "rule_id": "R3", "reason": "单日尝试超过 5 次转人工"}
+{"ts": 1798380557.869404, "ctx": {"score": 0.27897823361712537, "device_risk": false, "whitelist": false, "attempts": 4}, "action": "allow", "rule_id": "default", "reason": "no rule hit"}
+{"ts": 1798380557.8694232, "ctx": {"score": 0.15657066781471674, "device_risk": false, "whitelist": false, "attempts": 4}, "action": "allow", "rule_id": "default", "reason": "no rule hit"}
+{"ts": 1798380557.8694422, "ctx": {"score": 0.9440284840144259, "device_risk": false, "whitelist": false, "attempts": 0}, "action": "review", "rule_id": "R4", "reason": "高分转人工"}
+{"ts": 1798380557.8694613, "ctx": {"score": 0.09792015920195862, "device_risk": false, "whitelist": false, "attempts": 2}, "action": "allow", "rule_id": "default", "reason": "no rule hit"}
+{"ts": 1798380557.8694801, "ctx": {"score": 0.8393588474643942, "device_risk": false, "whitelist": false, "attempts": 5}, "action": "review", "rule_id": "R4", "reason": "高分转人工"}
+{"ts": 1798380557.869499, "ctx": {"score": 0.4763989044471234, "device_risk": false, "whitelist": false, "attempts": 2}, "action": "allow", "rule_id": "default", "reason": "no rule hit"}
+{"ts": 1798380557.8695176, "ctx": {"score": 0.10785127202214806, "device_risk": false, "whitelist": false, "attempts": 5}, "action": "allow", "rule_id": "default", "reason": "no rule hit"}
+{"ts": 1798380557.869532, "ctx": {"score": 0.8564127552359795, "device_risk": false, "whitelist": false, "attempts": 8}, "action": "review", "rule_id": "R3", "reason": "单日尝试超过 5 次转人工"}
+{"ts": 1798380557.869551, "ctx": {"score": 0.48019783527486304, "device_risk": false, "whitelist": false, "attempts": 1}, "action": "allow", "rule_id": "default", "reason": "no rule hit"}
+{"ts": 1798380557.8695698, "ctx": {"score": 0.1959682734680248, "device_risk": false, "whitelist": false, "attempts": 1}, "action": "allow", "rule_id": "default", "reason": "no rule hit"}
+{"ts": 1798380557.8695881, "ctx": {"score": 0.4828591924250941, "device_risk": false, "whitelist": false, "attempts": 1}, "action": "allow", "rule_id": "default", "reason": "no rule hit"}
+{"ts": 1798380557.869603, "ctx": {"score": 0.4744859242215709, "device_risk": false, "whitelist": false, "attempts": 6}, "action": "review", "rule_id": "R3", "reason": "单日尝试超过 5 次转人工"}
+{"ts": 1798380557.8696225, "ctx": {"score": 0.5682760392477803, "device_risk": false, "whitelist": false, "attempts": 0}, "action": "allow", "rule_id": "default", "reason": "no rule hit"}
+{"ts": 1798380557.8696375, "ctx": {"score": 0.2419981018286259, "device_risk": false, "whitelist": false, "attempts": 8}, "action": "review", "rule_id": "R3", "reason": "单日尝试超过 5 次转人工"}
+{"ts": 1798380557.8696563, "ctx": {"score": 0.5869554995298498, "device_risk": false, "whitelist": false, "attempts": 3}, "action": "allow", "rule_id": "default", "reason": "no rule hit"}
+{"ts": 1798380557.8696706, "ctx": {"score": 0.6483514064756344, "device_risk": false, "whitelist": false, "attempts": 8}, "action": "review", "rule_id": "R3", "reason": "单日尝试超过 5 次转人工"}
+{"ts": 1798380557.8696897, "ctx": {"score": 0.3208883335954925, "device_risk": false, "whitelist": false, "attempts": 1}, "action": "allow", "rule_id": "default", "reason": "no rule hit"}
+{"ts": 1798380557.8697042, "ctx": {"score": 0.45806849231973623, "device_risk": false, "whitelist": false, "attempts": 7}, "action": "review", "rule_id": "R3", "reason": "单日尝试超过 5 次转人工"}
+{"ts": 1798380557.8697157, "ctx": {"score": 0.9, "device_risk": true, "whitelist": true, "attempts": 9}, "action": "block", "rule_id": "R1", "reason": "高风险设备拒绝"}
