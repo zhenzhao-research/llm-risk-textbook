@@ -1,10 +1,10 @@
-# 版本页 — 大模型时代的风控：原理、攻防与工程实践 v4.2.32
+# 版本页 — 大模型时代的风控：原理、攻防与工程实践 v4.2.33
 
 - 书名：大模型时代的风控：原理、攻防与工程实践
-- 版本：v4.2.32 教学讲义版（2026 年 12 月修订）
+- 版本：v4.2.33 教学讲义版（2026 年 12 月修订）
 - 发布日期：2026-12-28
 - 交付类型：公开电子教学版（非正式出版）
-- 源仓库与内容 commit：`https://github.com/zhenzhao-research/llm-risk-textbook` @ `449f28b`
+- 源仓库与版本：`https://github.com/zhenzhao-research/llm-risk-textbook`（tag `v4.2.33`）
 - 勘误入口：[code/ERRATA.md](code/ERRATA.md)
 - 版本变更：[RELEASE_NOTES.md](RELEASE_NOTES.md)
 
@@ -12,9 +12,9 @@
 
 | 文件 | 类型 | 字节数 | 页数 | SHA-256 |
 |---|---|---:|---:|---|
-| `book/大模型时代的风控_教材.pdf` | PDF | 5,257,399 | 430 | `8255c128a29211e72597c3b61042f4d78495c00a899b5eab50c2e604bcfba378` |
-| `book/大模型时代的风控_教材.docx` | Word | 2,406,576 | — | `d81e23dcae7be9dc8645a92470ebdd04fbc4436bcd9f0c9bb4c490ee8014a519` |
-| `book/大模型时代的风控_配套代码_v4.2.32.zip` | 配套代码 zip | 179,585 | — | `f132f3c2614c7a71027c3342226e66ab1de2ce400d2f0d7ec4286d509d8bc6dd` |
+| `book/大模型时代的风控_教材.pdf` | PDF | 5,261,614 | 430 | `004473adc931dd7e42f455d0c3f7efd4634e650b82b20a45d0c9c95dffeb2615` |
+| `book/大模型时代的风控_教材.docx` | Word | 2,409,853 | — | `0b17b4086cc436c72a7d939bc89aea41089a32e260f99bb9ea4fc0d2a534ff71` |
+| `book/大模型时代的风控_配套代码_v4.2.33.zip` | 配套代码 zip | 175,403 | — | `5f3bc35badb5ee395aa509ba5e421f45c41d16d9351e9d8bbfd9d7ba299e6621` |
 
 资产校验入口：[SHA256SUMS](SHA256SUMS)。
 
@@ -28,10 +28,10 @@
 
 ## 许可与引用
 
-- 正文许可：© 2026 教材编写组，保留所有权利；完整说明见 [LICENSE.md](LICENSE.md)。
+- 正文许可：© 2026 赵震（Zhen Zhao），保留所有权利；完整说明见 [LICENSE.md](LICENSE.md)。
 - 代码许可：MIT License；完整条款见 [code/LICENSE](code/LICENSE)。
 - 数据说明：教学模拟或公开合成数据，不含真实个人信息。
-- 引用格式：教材编写组. 大模型时代的风控：原理、攻防与工程实践（v4.2.32 教学讲义版）[Z]. 2026.
+- 引用格式：赵震（Zhen Zhao）. 大模型时代的风控：原理、攻防与工程实践（v4.2.33 教学讲义版）[Z]. 2026.
 
 ## 勘误通道
 

@@ -132,9 +132,9 @@ python labs/replay_lab09_valid_actions.py outputs/lab09_llm_redteam_7b_traces.js
 
 ## 7. 许可与引用
 
-本代码包采用 **MIT License**，完整条款见本目录下的 `LICENSE`（在 GitHub 仓库中为 [`code/LICENSE`](LICENSE)）（Copyright © 2026 教材编写组）。引用教材时请注明书名与章节；二次分发请保留 `LICENSE`、本 README 与“教学模拟、非真实数据”的说明。教材正文与图表版权归教材编写组所有，不在 MIT 许可范围内。
+本代码包采用 **MIT License**，完整条款见本目录下的 `LICENSE`（在 GitHub 仓库中为 [`code/LICENSE`](LICENSE)）（Copyright © 2026 赵震（Zhen Zhao））。引用教材时请注明书名与章节；二次分发请保留 `LICENSE`、本 README 与“教学模拟、非真实数据”的说明。教材正文与图表版权归赵震（Zhen Zhao）所有，不在 MIT 许可范围内。
 
 
 ## 8. 版本与勘误
 
-当前配套代码版本为 **v4.2.32**（2026-12-28），与教材 v4.2.32 同步。主要版本修订摘要与已知问题见 [ERRATA.md](ERRATA.md)。本包已通过 41 项 pytest 与 `python run_all.py --no-tests` 19/19 检查。
+当前配套代码版本为 **v4.2.33**（2026-12-28），与教材 v4.2.33 同步。主要版本修订摘要与已知问题见 [ERRATA.md](ERRATA.md)。本包已通过 41 项 pytest 与 `python run_all.py --no-tests` 19/19 检查。
