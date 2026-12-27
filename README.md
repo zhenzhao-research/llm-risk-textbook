@@ -17,6 +17,8 @@
 | [`code/README.md`](code/README.md) | 配套代码使用说明、目录结构、安全与合规声明 |
 | [`code/ERRATA.md`](code/ERRATA.md) | 版本修订摘要与已知问题 |
 | [`code/AI_GENERATION_DISCLOSURE.md`](code/AI_GENERATION_DISCLOSURE.md) | 仓库完整 AI 披露与审阅说明 |
+| [`EDITION.md`](EDITION.md) | 版本页：发布资产、许可、勘误与引用信息 |
+| [`RELEASE_NOTES.md`](RELEASE_NOTES.md) | v4.2.32 发布说明：本版变更、资产与校验入口 |
 | [`LICENSE.md`](LICENSE.md) | 教材与配套代码的分流许可说明 |
 | [`SHA256SUMS`](SHA256SUMS) | PDF、Word、配套代码 zip 的 SHA-256 校验值 |
 
